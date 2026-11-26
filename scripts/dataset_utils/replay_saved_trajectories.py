@@ -75,7 +75,7 @@ def main():
     args = parser.parse_args()
 
     # 1. Initialize our custom OSC_POSE controller.
-    install_prob3_custom_osc()
+    #install_prob3_custom_osc()
 
     # 2. Grab the controllers' configurations.
     joint_config = load_controller_config(default_controller="JOINT_POSITION")

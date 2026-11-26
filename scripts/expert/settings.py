@@ -7,10 +7,10 @@ from scipy.spatial.transform import Rotation as R
 env_name = "CustomTask"
 robot = "PRob3"
 gripper_types = "PRob3Gripper"
-render_on_screen = False    # Set to false for faster simulations
-record = True
-base_env_rand_collect_seed = 15000  # Base dataset: 10000, Lighting dataset: 15000
-base_env_rand_test_seed = 50000
+render_on_screen = True    # Set to false for faster simulations
+record = False
+base_env_rand_collect_seed = 32000  # Base dataset: 10000, Lighting dataset: 15000
+base_env_rand_test_seed = 60000
 
 # Environment variables
 max_reachable_x = 0.55 # It is 60cm, but we take a margin and set it to 55cm
@@ -88,9 +88,11 @@ drop_clearance = 0.005
 # Lower the original front camera without changing its orientation (the following values have been collected by testing)
 # camera_init_pos = [1.6, 0.0, 1.45]
 # camera_init_quat = [0.561, 0.431, 0.431, 0.561]
-camera_target = np.array([-0.04, 0.0, 0.19])
+#camera_target = np.array([-0.30, 0.0, 0.75])   For doc screenshot!
+#camera_pos = np.array([1.20, 0.60, 1.0])
+camera_target = np.array([-0.04, 0.0, 0.16])
 camera_pos = np.array([0.12, -0.66, 0.66])
-dataset_camera_fovy = 32.0
+dataset_camera_fovy = 50.0
 
 #camera_pos = np.array([-1.0, -2.0, -2.0]) Camera for debugging...
 
@@ -155,7 +157,7 @@ n_objects = 1
 
 # RLDS 
 dataset_root = str(Path(__file__).resolve().parents[2] / "hdf5_data")
-dataset_name = "v7.0_no_randomization_better_camera"
+dataset_name = "v9.2_camera_2_frame_gripper"
 
 dataset_fps = 5
 
@@ -173,8 +175,8 @@ dataset_camera_names = [dataset_external_camera_name, f"all-{dataset_wrist_camer
 
 dataset_image_width = 256
 dataset_image_height = 256
-dataset_render_width = 512
-dataset_render_height = 512
+#dataset_render_width = 512
+#dataset_render_height = 512
 
 dataset_crop = (0.20, 0.19, 0.75)
 

@@ -52,8 +52,8 @@ def create_env(joint_config: dict | None = None, init_cond: dict | None = None) 
         has_offscreen_renderer=True,
         use_camera_obs=True,
         camera_names=settings.dataset_camera_names,
-        camera_heights=settings.dataset_render_height,
-        camera_widths=settings.dataset_render_width,
+        camera_heights=settings.dataset_image_height,
+        camera_widths=settings.dataset_image_width,
         camera_depths=False,
         control_freq=settings.dataset_fps,
         controller_configs=joint_config,
@@ -70,8 +70,8 @@ def create_env(joint_config: dict | None = None, init_cond: dict | None = None) 
     if context is not None:
         context.vopt.flags[mujoco.mjtVisFlag.mjVIS_RANGEFINDER] = 0
 
-    env.reset()
-    env.sim.forward()
+    #env.reset()
+    #env.sim.forward()
     return env
 
 def wait_for_server(process, timeout=600):
@@ -89,6 +89,13 @@ def wait_for_server(process, timeout=600):
             pass
         time.sleep(1)
     raise TimeoutError("Timeout avvio server OpenVLA!")
+
+def swap_server_adapter(adapter_path: Path, timeout: float = 300) -> None:
+    """Ask the running server to merge another LoRA adapter into the already loaded base model."""
+    response = requests.post(f"{settings.server_url}/swap",
+                             json={"adapter_path": str(Path(adapter_path).resolve())}, timeout=timeout)
+    response.raise_for_status()
+    print(f"[SERVER] Swapped to adapter: {Path(adapter_path).name}")
 
 def resolve_deploy_config(path: Path) -> DeployConfig:
     if (path / "adapter_config.json").is_file():
@@ -115,6 +122,12 @@ def main():
     parser.add_argument("--skip_done", action=argparse.BooleanOptionalAction, default=True,
                         help="Con --queue, salta i modelli che hanno già evaluation_results.json (default: sì)")
     parser.add_argument("--model", type=str, default=None, help="The path to the singular adapter we want to evaluate.")
+    parser.add_argument("--top_n", type=int, default=None,
+                        help="Con --queue: valuta solo i migliori N checkpoint PER VERSIONE dataset (default: tutti)")
+    parser.add_argument("--versions", nargs="+", default=None,
+                        help="Con --queue: valuta solo queste versioni dataset (es. v4 v3.1)")
+    parser.add_argument("--n_tasks", type=int, default=None,
+                        help="Numero di episodi per modello (se omesso viene chiesto da tastiera)")
     args = parser.parse_args()
 
     #install_prob3_custom_osc()
@@ -135,7 +148,8 @@ def main():
     # 2. If not found, fallback to the checkpoint dir!
 
     if args.queue:
-        models = load_queue(Path(args.queue), args.categories, settings.adapters_root, args.skip_done)
+        models = load_queue(Path(args.queue), args.categories, settings.adapters_root, args.skip_done,
+                            args.top_n, args.versions)
     elif args.model is None:
         models = sorted(
             [p for p in settings.adapters_root.iterdir() if p.is_dir() and "chkpt" in p.name],
@@ -149,31 +163,37 @@ def main():
     if not models:
             print("No model to evaluate was found" + (f" in the queue {args.queue}" if args.queue else f" at: {settings.adapters_root}"))
             return
-    
-    n_tasks = int(input("How many tasks you want to evaluate?"))
+
+    if not (args.hdf5 and overfit_demos):
+        n_tasks = args.n_tasks if args.n_tasks is not None else int(input("How many tasks you want to evaluate? "))
 
     print("=" * 60)
     print(f"Starting evaluation on {len(models)} models")
     print("=" * 60)
 
-    # Models loop
-    for model_path in models:
+    # Models loop: ONE server process for all the checkpoints. The base model is loaded once and every following
+    # checkpoint is hot-swapped through POST /swap (see vla_runtime.SwappableVLA).
+    server_process, client = None, None
+    for model_idx, model_path in enumerate(models):
         print(f"\n>>> Starting evalaution of: {model_path.name} <<<")
-        
-        # 1. Start the server in an independent process
-        current_config = DeployConfig(adapter_path=model_path)
-        server_process = multiprocessing.Process(target=run_server_with_cfg, args=(current_config,))
-        server_process.start()
+        is_last = model_idx == len(models) - 1
+        completed = False
 
         try:
-            wait_for_server(server_process)
-            
-            client = OpenVLAClient(
-                server_url=settings.server_url,
-                unnorm_key=settings.unnorm_key,
-                timeout=settings.server_timeout,
-            )
-            
+            if server_process is None:
+                current_config = DeployConfig(adapter_path=model_path)
+                server_process = multiprocessing.Process(target=run_server_with_cfg, args=(current_config,))
+                server_process.start()
+                wait_for_server(server_process)
+
+                client = OpenVLAClient(
+                    server_url=settings.server_url,
+                    unnorm_key=settings.unnorm_key,
+                    timeout=settings.server_timeout,
+                )
+            else:
+                swap_server_adapter(model_path)
+
             results = []
             n_successes = 0
 
@@ -184,6 +204,7 @@ def main():
                 
                 if args.hdf5 and overfit_demos:
                     demo_name = overfit_demos[task_id]
+                    print(f"Executing demo: {demo_name}")
                     with h5py.File(hdf5_path, "r") as f:
                         expert_steps = len(f['data'][demo_name]['obs']['agentview_rgb'])
                     initial_conditions = get_init_conditions(hdf5_path, demo_name)
@@ -226,39 +247,50 @@ def main():
             save_results(results, model_path)
             print_final_report(n_successes, n_tasks)
             plot_results(results, model_path)
-            client.close()
+            completed = True
 
         finally:
-            # 2. Destroy the model to flush the VRAM
-            print(f"Chiudo il server per liberare VRAM ({model_path.name})...")
-            server_process.kill()
-            server_process.join()
-            time.sleep(3)  # Pause for safety
+            # Kill the server only after the LAST checkpoint, or immediately if something went wrong.
+            if server_process is not None and (is_last or not completed):
+                print("Chiudo il server per liberare VRAM...")
+                if client is not None:
+                    client.close()
+                server_process.kill()
+                server_process.join()
+                time.sleep(3)  # Pause for safety
 
-def load_queue(queue_path: Path, categories: list, checkpoints_base_dir: Path, skip_done: bool = True) -> list:
-    """Legge la coda creata da analyze_checkpoints.py e ritorna i Path degli adapter da valutare,
-    già in ordine di priorità (SICURO -> POTREI -> ...)."""
+def load_queue(queue_path: Path, categories: list, checkpoints_base_dir: Path, skip_done: bool = True,
+               top_n: int | None = None, versions: list | None = None) -> list:
+    """Legge la coda di analyze_checkpoints.py (raggruppata per versione dataset) e ritorna i Path degli adapter
+    da valutare: per ogni versione i migliori `top_n` (gia' in ordine di priorita' SICURO -> POTREI -> ...)."""
     with open(queue_path, encoding="utf-8") as f:
         queue = json.load(f)
 
     wanted = set(categories)
     models = []
-    for entry in queue["models"]:
-        if entry["verdict"] not in wanted:
+    for ver, block in queue.items():
+        if versions and ver not in versions:
             continue
+        picked = 0
+        for entry in block["models"]:
+            if entry["verdict"] not in wanted:
+                continue
+            if top_n is not None and picked >= top_n:
+                break
+            picked += 1          # contato PRIMA di skip_done / controllo su disco: "top N" resta ben definito
 
-        path = Path(entry["adapter_path"]) if entry.get("adapter_path") else None
-        if (path is None or not path.is_dir()) and entry.get("name"):
-            path = checkpoints_base_dir / entry["name"]      # fallback se la coda arriva da un'altra macchina
-        if path is None or not path.is_dir():
-            print(f"[Queue] Checkpoint non trovato su disco, salto: {entry['run']} step {entry['step']}")
-            continue
-        if skip_done and (path / "evaluation_results.json").is_file():
-            print(f"[Queue] Già valutato, salto: {path.name}")
-            continue
+            path = Path(entry["adapter_path"]) if entry.get("adapter_path") else None
+            if (path is None or not path.is_dir()) and entry.get("name"):
+                path = checkpoints_base_dir / entry["name"]      # fallback se la coda arriva da un'altra macchina
+            if path is None or not path.is_dir():
+                print(f"[Queue] Checkpoint non trovato su disco, salto: {entry['run']} step {entry['step']}")
+                continue
+            if skip_done and (path / "evaluation_results.json").is_file():
+                print(f"[Queue] Già valutato, salto: {path.name}")
+                continue
 
-        models.append(path)
-        print(f"[Queue] {entry['verdict']:<7} {path.name}")
+            models.append(path)
+            print(f"[Queue] {ver:<14} {entry['verdict']:<7} {path.name}")
 
     print(f"[Queue] {len(models)} modelli da valutare ({', '.join(categories)})")
     return models
@@ -300,7 +332,7 @@ def execute_task(env: "SingleArmEnv", obs: dict, client: OpenVLAClient, max_step
 
     for step in range(max_steps):
         try:
-            image = prepare_rgb(obs, jpeg=True)
+            image = prepare_rgb(obs, jpeg=False)
 
             prediction = client.predict(image, settings.dataset_task)
 
@@ -314,6 +346,7 @@ def execute_task(env: "SingleArmEnv", obs: dict, client: OpenVLAClient, max_step
             arm_action_norms.append(np.linalg.norm(action[:6]))
 
             if action[6] < 0.5 and not closed:
+                closed = True
                 first_closed_step = step
                 yaw_err_at_grasp, _ = grasp_alignment(obs['robot0_eef_quat'], obj_quat0, r_top, grasp_target)
 
@@ -332,6 +365,13 @@ def execute_task(env: "SingleArmEnv", obs: dict, client: OpenVLAClient, max_step
                 error = float(np.linalg.norm(obj_xy - target_xy))
                 z_error = abs(obj_z - (table_z + obj.size[2]))
 
+                '''
+                dropped = obj_z < table_z - 0.05
+                stalled = step > 100 and np.mean(arm_action_norms[-40:]) < 1e-3
+                if dropped or stalled:
+                    break
+                '''
+                    
                 if z_error > 0.05:
                     has_lifted = True
 
@@ -364,6 +404,8 @@ def execute_task(env: "SingleArmEnv", obs: dict, client: OpenVLAClient, max_step
 def read_observation(env: "SingleArmEnv") -> dict:
     try: return env._get_observations(force_update=True)
     except TypeError: return env._get_observations()
+
+already_saved = False
 
 def prepare_rgb(obs: dict, jpeg: bool = True):
     key = settings.dataset_external_camera_observation_key

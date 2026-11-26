@@ -57,7 +57,7 @@ VAL_MAX_BATCHES = "1000"
 
 # Se True, in caso di errore su una run prosegue comunque con le successive nel weekend
 CONTINUE_ON_ERROR = True
-MIN_FREE_DISK_GB = 135.0
+MIN_FREE_DISK_GB = 20.0
 
 
 @dataclass(frozen=True)
@@ -79,87 +79,17 @@ class TrainExperiment:
 CONFIGURATIONS: List[TrainExperiment] = [
     # 1) Estensione diretta della best run v5.0 (LR=1e-4, BES=32, R=64, A=16, D=0.05) -> 45k step (~18.9h)
     TrainExperiment(
-        note="v5.0_LR1e_4_ACC2_BES32_R64_A16_D005_45k",
+        note="v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k",
         data_dirs=[RLDS_BASE],
         data_weights=[1.0],
-        max_steps=45000,
-        warmup_steps=400,
-        save_steps=1500,
-        lr="1e-4",
-        batch_size=8,
-        grad_accum=2,
-        lora_rank=64,
-        lora_alpha=16,
-    ),
-    # 2) BES=32 con LR moderato (-30%): 7e-5 su 45k step (~18.9h)
-    TrainExperiment(
-        note="v5.0_LR7e_5_ACC2_BES32_R64_A16_D005_45k",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        max_steps=45000,
-        warmup_steps=500,
-        save_steps=1500,
-        lr="7e-5",
-        batch_size=8,
-        grad_accum=2,
-        lora_rank=64,
-        lora_alpha=16,
-    ),
-    # 3) Ricetta forum su BES=32: LR=2e-5, R=32, A=64 (scaling 2.0x), warmup=100 su 48k step (~19.8h)
-    TrainExperiment(
-        note="v5.0_LR2e_5_ACC2_BES32_R32_A64_D005_48k",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        max_steps=48000,
-        warmup_steps=100,
-        save_steps=2000,
-        lr="2e-5",
-        batch_size=8,
-        grad_accum=2,
-        lora_rank=32,
-        lora_alpha=64,
-    ),
-    # 4) ACC=1 (BES=16) con LR=7e-5, R=64, A=16 su 40k step (~8.7h)
-    TrainExperiment(
-        note="v5.0_LR7e_5_ACC1_BES16_R64_A16_D005_40k",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        max_steps=40000,
-        warmup_steps=500,
-        save_steps=2000,
-        lr="7e-5",
-        batch_size=8,
-        grad_accum=1,
-        lora_rank=64,
-        lora_alpha=16,
-    ),
-    # 5) ACC=1 (BES=16) con LR basso 5e-5, R=64, A=16 su 44k step (~9.5h)
-    TrainExperiment(
-        note="v5.0_LR5e_5_ACC1_BES16_R64_A16_D005_44k",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        max_steps=44000,
-        warmup_steps=600,
-        save_steps=2200,
+        max_steps=90000,
+        warmup_steps=900,
+        save_steps=4500,
         lr="5e-5",
         batch_size=8,
         grad_accum=1,
         lora_rank=64,
         lora_alpha=16,
-    ),
-    # 6) Ricetta forum su BES=16: LR=2e-5, R=32, A=64 (scaling 2.0x), warmup=100 su 40k step (~8.7h)
-    TrainExperiment(
-        note="v5.0_LR2e_5_ACC1_BES16_R32_A64_D005_40k",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        max_steps=40000,
-        warmup_steps=100,
-        save_steps=2000,
-        lr="2e-5",
-        batch_size=8,
-        grad_accum=1,
-        lora_rank=32,
-        lora_alpha=64,
     ),
 ]
 

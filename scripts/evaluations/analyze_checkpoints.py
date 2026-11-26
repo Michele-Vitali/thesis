@@ -2,7 +2,6 @@ import argparse
 import json
 import math
 import re
-from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,11 +34,12 @@ def version_key(version: str):
     return (0, tuple(-x for x in parts))
 
 # ---------------------------------------------------------------- POLICY
-# Solo L1 e accuracy decidono il verdetto.
+# L1, validation accuracy e training accuracy decidono il verdetto.
 # (soglia, direzione): "lower" -> passa se valore < soglia ; "higher" -> passa se valore > soglia
 POLICY = {
-    "l1":  (0.03, "lower"),
-    "acc": (0.50, "higher"),
+    "l1":        (0.03, "lower"),
+    "acc":       (0.50, "higher"),
+    "train_acc": (0.95, "higher"),
 }
 
 # Metriche solo informative (mostrate in tabella e salvate nella coda, ma non influenzano il verdetto).
@@ -58,6 +58,11 @@ VAL_KEYS = {
     "rpy": "val/loss_rpy",
     "acc": "val/action_accuracy",
 }
+
+# Chiavi candidate per la training action accuracy nei log wandb
+TRAIN_ACC_KEYS = ("action_accuracy", "train/action_accuracy")
+# Finestra (in gradient step) su cui mediare la training accuracy (0 = valore puntuale allo step)
+TRAIN_ACC_WINDOW = 500
 
 # Chiavi candidate per identificare il checkpoint
 STEP_KEYS = ["step", "_step", "global_step", "epoch"]
@@ -138,12 +143,15 @@ def match_checkpoint(run_name: str, ckpt_step, index):
     return cands[0][2]
 
 
-def load_records(path: Path):
+def load_all_records(path: Path):
     with open(path) as f:
         data = json.load(f)
+    return [r for r in data if isinstance(r, dict)]
+
+
+def is_val_record(record: dict) -> bool:
     # wandb scrive un dict completo ad ogni step: è "validation" solo se contiene i val/...
-    return [r for r in data
-            if isinstance(r, dict) and any(r.get(k) is not None for k in VAL_KEYS.values())]
+    return any(record.get(k) is not None for k in VAL_KEYS.values())
 
 
 def step_of(record: dict):
@@ -153,10 +161,34 @@ def step_of(record: dict):
     return "?"
 
 
-def analyze_file(path: Path, ckpt_index):
+def extract_train_acc(record: dict):
+    for k in TRAIN_ACC_KEYS:
+        v = record.get(k)
+        if isinstance(v, (int, float)) and not math.isnan(v):
+            return float(v)
+    return None
+
+
+def compute_train_acc_at_step(all_records: list, target_step, fallback_record: dict, window: int):
+    """Media mobile di `action_accuracy` su (target_step - window, target_step]; fallback al valore puntuale."""
+    if window > 0 and isinstance(target_step, (int, float)):
+        vals = []
+        for r in all_records:
+            s = step_of(r)
+            if isinstance(s, (int, float)) and (target_step - window) < s <= target_step:
+                v = extract_train_acc(r)
+                if v is not None:
+                    vals.append(v)
+        if vals:
+            return sum(vals) / len(vals)
+    return extract_train_acc(fallback_record)
+
+
+def analyze_file(path: Path, ckpt_index, train_acc_window: int = TRAIN_ACC_WINDOW):
     run_name = path.stem.removesuffix("_log")
-    records = load_records(path)
-    print(f"\n{'=' * 78}\nRUN: {run_name}  [dataset {version_of(run_name)}]  ({len(records)} validation)\n{'=' * 78}")
+    all_records = load_all_records(path)
+    records = [r for r in all_records if is_val_record(r)]
+    print(f"\n{'=' * 90}\nRUN: {run_name}  [dataset {version_of(run_name)}]  ({len(records)} validation)\n{'=' * 90}")
     if not records:
         print("  Nessun record con metriche val/...")
         return []
@@ -165,13 +197,21 @@ def analyze_file(path: Path, ckpt_index):
     missing = [m for m, k in keys.items() if k is None]
     if missing:
         print(f"  [!] Chiavi non trovate per: {missing}. Controlla VAL_KEYS (usa --inspect).")
-    print("  Chiavi usate: " + ", ".join(f"{m}={k}" for m, k in keys.items()))
+    train_key_found = next((k for k in TRAIN_ACC_KEYS if any(k in r for r in all_records)), None)
+    if train_key_found is None:
+        print(f"  [!] Chiave training accuracy non trovata ({TRAIN_ACC_KEYS}).")
+    print(
+        "  Chiavi usate: "
+        + ", ".join(f"{m}={k}" for m, k in keys.items())
+        + f", train_acc={train_key_found} (window={train_acc_window})"
+    )
 
     entries = {}
     for r in records:
-        vals = {m: (r.get(k) if k else None) for m, k in keys.items()}
-        ratings = {m: rate(m, vals[m]) for m in POLICY}   # solo metriche della policy
         step = step_of(r)
+        vals = {m: (r.get(k) if k else None) for m, k in keys.items()}
+        vals["train_acc"] = compute_train_acc_at_step(all_records, step, r, train_acc_window)
+        ratings = {m: rate(m, vals[m]) for m in POLICY}   # solo metriche della policy
         ckpt = match_checkpoint(run_name, step, ckpt_index)
         entries[step] = {
             "run": run_name,
@@ -195,10 +235,10 @@ def analyze_file(path: Path, ckpt_index):
         mark = {"ok": "+", "ko": "-"}.get(e["ratings"].get(m), " ")   # xyz/rpy: nessun segno
         return f"{v:8.4f}{mark} "
 
-    print(f"\n  {'step':>8} | {'L1':>9} | {'ACC':>9} | {'XYZ':>9} | {'RPY':>9} | {'verdetto':<10} | adapter")
-    print("  " + "-" * 78)
+    print(f"\n  {'step':>8} | {'L1':>9} | {'VAL_ACC':>9} | {'TRN_ACC':>9} | {'XYZ':>9} | {'RPY':>9} | {'verdetto':<10} | adapter")
+    print("  " + "-" * 90)
     for e in rows:
-        cells = " | ".join(fmt(e, m) for m in ("l1", "acc", "xyz", "rpy"))
+        cells = " | ".join(fmt(e, m) for m in ("l1", "acc", "train_acc", "xyz", "rpy"))
         print(f"  {str(e['step']):>8} | {cells} | {e['verdict']:<10} | {'ok' if e['on_disk'] else 'NON TROVATO'}")
     print("  (+ = soglia rispettata, - = non rispettata; XYZ/RPY solo informative)")
 
@@ -209,44 +249,43 @@ def analyze_file(path: Path, ckpt_index):
 
 
 def sort_key(e: dict):
-    """Priorità: versione dataset (più recente prima), verdetto, L1 più bassa, accuracy più alta."""
+    """Priorità: versione dataset (più recente prima), verdetto, L1 più bassa, val/train accuracy più alta."""
     l1 = e["metrics"].get("l1")
     acc = e["metrics"].get("acc")
+    train_acc = e["metrics"].get("train_acc")
     return (
         version_key(e["version"]),
         VERDICT_ORDER[e["verdict"]],
         l1 if l1 is not None else float("inf"),
         -acc if acc is not None else float("inf"),
+        -train_acc if train_acc is not None else float("inf"),
     )
 
 
 def save_queue(entries: list, out: Path, adapters_dir: Path):
     entries = sorted(entries, key=sort_key)
     versions = sorted({e["version"] for e in entries}, key=version_key)
-    queue = {
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "adapters_dir": str(adapters_dir),
-        "policy": {
-            "thresholds": {m: {"soglia": t, "direzione": d} for m, (t, d) in POLICY.items()},
-            "info_metrics": list(INFO_METRICS),
-        },
-        "counts": {v: sum(e["verdict"] == v for e in entries) for v in VERDICT_ORDER},
-        "counts_by_version": {
-            ver: {v: sum(e["version"] == ver and e["verdict"] == v for e in entries) for v in VERDICT_ORDER}
-            for ver in versions
-        },
-        # versione -> verdetto -> lista di checkpoint (già ordinati per priorità di valutazione)
-        "by_version": {
-            ver: {v: [e for e in entries if e["version"] == ver and e["verdict"] == v] for v in VERDICT_ORDER}
-            for ver in versions
-        },
-        "models": entries,   # lista piatta: versione più recente prima, poi verdetto
-    }
+    metric_keys = list(VAL_KEYS.keys()) + ["train_acc"]
+
+    def mean(values):
+        vals = [v for v in values if v is not None and not (isinstance(v, float) and math.isnan(v))]
+        return sum(vals) / len(vals) if vals else None
+
+    queue = {}
+    for ver in versions:
+        group = [e for e in entries if e["version"] == ver]
+        queue[ver] = {
+            "n_checkpoints": len(group),
+            "counts": {v: sum(e["verdict"] == v for e in group) for v in VERDICT_ORDER},
+            "average_metrics": {m: mean(e["metrics"][m] for e in group) for m in metric_keys},
+            "models": group,
+        }
+
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(queue, f, indent=4, ensure_ascii=False)
 
-    print(f"\n{'=' * 78}\nCODA DI VALUTAZIONE salvata in: {out}")
+    print(f"\n{'=' * 90}\nCODA DI VALUTAZIONE salvata in: {out}")
     for ver in versions:
         print(f"\n  Dataset {ver}")
         for v in ("SICURO", "POTREI", "NON DOVREI", "INCOMPLETO"):
@@ -257,7 +296,7 @@ def save_queue(entries: list, out: Path, adapters_dir: Path):
 
 
 def inspect(path: Path):
-    records = load_records(path)
+    records = [r for r in load_all_records(path) if is_val_record(r)]
     if not records:
         print(f"{path}: nessun record con val/...")
         return
@@ -273,7 +312,13 @@ def main():
     ap.add_argument("--adapters-dir", "--runs-dir", dest="adapters_dir", type=Path, default=ADAPTER_ROOT,
                     help="Cartella (cercata ricorsivamente) con gli adapter LoRA (contengono adapter_config.json)")
     ap.add_argument("--out", type=Path, default=DEFAULT_QUEUE, help="File JSON di output con la coda")
+    ap.add_argument("--min-train-acc", type=float, default=POLICY["train_acc"][0],
+                    help="Soglia minima di training action accuracy (default: 0.95)")
+    ap.add_argument("--train-acc-window", type=int, default=TRAIN_ACC_WINDOW,
+                    help="Finestra step per la media di training accuracy (default: 500, 0 = valore puntuale)")
     args = ap.parse_args()
+
+    POLICY["train_acc"] = (args.min_train_acc, "higher")
 
     files = [Path(f) for f in args.files] or sorted(ADAPTER_ROOT.glob("*/*_log.json"))
     if not files:
@@ -292,7 +337,7 @@ def main():
 
     all_entries = []
     for f in files:
-        all_entries.extend(analyze_file(f, ckpt_index))
+        all_entries.extend(analyze_file(f, ckpt_index, train_acc_window=args.train_acc_window))
     save_queue(all_entries, args.out, args.adapters_dir)
 
 

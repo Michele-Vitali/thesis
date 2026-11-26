@@ -8,9 +8,12 @@ REST API. This script implements *just* the server, with specific dependencies a
 
 Dependencies:
     => Server (runs OpenVLA model on GPU): `pip install uvicorn fastapi json-numpy`
-"""
 
-import os.path
+Changes w.r.t. the previous version:
+    * The model loading / LoRA merging lives in vla_runtime.SwappableVLA (shared with the offline evaluation).
+    * New endpoint POST /swap {"adapter_path": "..."}: merges another adapter into the ALREADY LOADED base model, so
+      evaluating N checkpoints needs ONE server process instead of N (no 15 GB re-load per checkpoint).
+"""
 
 # ruff: noqa: E402
 import json_numpy
@@ -23,94 +26,40 @@ import logging
 import traceback
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Optional, Union
+from typing import Any, Union
 
 import draccus
-import torch
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
-from PIL import Image
-from transformers import AutoModelForVision2Seq, AutoProcessor
-from peft import PeftModel
 
-# === Utilities ===
-SYSTEM_PROMPT = (
-    "A chat between a curious user and an artificial intelligence assistant. "
-    "The assistant gives helpful, detailed, and polite answers to the user's questions."
-)
-
-
-def get_openvla_prompt(instruction: str, openvla_path: str | Path) -> str:
-    if "v01" in str(openvla_path):
-        return f"{SYSTEM_PROMPT} USER: What action should the robot take to {instruction.lower()}? ASSISTANT:"
-    else:
-        return f"In: What action should the robot take to {instruction.lower()}?\nOut:"
+# get_openvla_prompt / SYSTEM_PROMPT are re-exported so other modules importing them from here keep working.
+from scripts.evaluations.vla_runtime import SYSTEM_PROMPT, SwappableVLA, get_openvla_prompt  # noqa: F401
 
 
 # === Server Interface ===
 class OpenVLAServer:
-    def __init__(self, openvla_path: str | Path, adapter_path: str | Path | None = None, attn_implementation: str | None = "flash_attention_2") -> Path:
+    def __init__(self, openvla_path: str | Path, adapter_path: str | Path | None = None,
+                 attn_implementation: str | None = "flash_attention_2"):
         """
         A simple server for OpenVLA models; exposes `/act` to predict an action for a given image + instruction.
             => Takes in {"image": np.ndarray, "instruction": str, "unnorm_key": Optional[str]}
             => Returns  {"action": np.ndarray}
+        and `/swap` to load another LoRA adapter without restarting the process.
+            => Takes in {"adapter_path": str}
         """
-        self.openvla_path, self.attn_implementation = openvla_path, attn_implementation
-        self.device = torch.device("cuda:0") if torch.cuda.is_available() else torch.device("cpu")
+        self.openvla_path = openvla_path
+        self.runtime = SwappableVLA(openvla_path, attn_implementation=attn_implementation)
 
-        # Load VLA Model using HF AutoClasses
-        self.processor = AutoProcessor.from_pretrained(self.openvla_path, trust_remote_code=True)
-
-        base_vla = AutoModelForVision2Seq.from_pretrained(
-            self.openvla_path,
-            attn_implementation=attn_implementation,
-            torch_dtype=torch.bfloat16,
-            low_cpu_mem_usage=True,
-            trust_remote_code=True,
-            device_map={"": str(self.device)}
-        )
-
-        # Merge the LoRA Adapter at runtime!
-        if adapter_path is not None:
-            print(f"[Merge] Merging the OpenVLA backbone with the adatper: {adapter_path}")
-            self.vla = PeftModel.from_pretrained(base_vla, adapter_path)
-            self.vla = self.vla.merge_and_unload()
-        else:
-            self.vla = base_vla
-
-        self.vla = self.vla.to(self.device)
-
-        self.vla.norm_stats = self._load_norm_stats(adapter_path, self.openvla_path)
-
-        if settings.unnorm_key not in self.vla.norm_stats:
-            raise RuntimeError(f"unnorm_key '{settings.unnorm_key}' not in {list(self.vla.norm_stats)}")
-
-        self.adapter_path = adapter_path
+        # Merge the LoRA adapter at runtime (point 4: the merged model has zero LoRA overhead per forward pass).
+        self.runtime.swap(adapter_path)
 
         model_name = Path(adapter_path).name if adapter_path else Path(openvla_path).name
         print(f"Loaded server with model: {model_name}")
 
-    def _load_norm_stats(self, adapter_path, base_path) -> dict:
-        candidates = []
-        if adapter_path is not None:
-            adapter_path = Path(adapter_path)
-            exp_id = adapter_path.name.rsplit("--", 1)[0]
-            candidates += [adapter_path / "dataset_statistics.json",
-                           settings.runs_root / exp_id / "dataset_statistics.json"]
-
-        if os.path.isdir(base_path):
-            candidates.append(Path(base_path) / "dataset_statistics.json")
-
-        for p in candidates:
-            if p.is_file():
-                with open(p) as f:
-                    stats = json.load(f)
-
-                print(f"[OK] Dataset statistics loaded from: {p}")
-                return stats
-
-        raise RuntimeError("No dataset_statistics.json found. Looked in:\n " + "\n ".join(map(str, candidates)))
+    @property
+    def adapter_path(self):
+        return self.runtime.adapter_path
 
     def predict_action(self, payload: dict[str, Any]) -> JSONResponse:
         try:
@@ -123,10 +72,10 @@ class OpenVLAServer:
             image, instruction = payload["image"], payload["instruction"]
             unnorm_key = payload.get("unnorm_key", None)
 
-            # Run VLA Inference
-            prompt = get_openvla_prompt(instruction, self.openvla_path)
-            inputs = self.processor(prompt, Image.fromarray(image).convert("RGB")).to(self.device, dtype=torch.bfloat16)
-            action = self.vla.predict_action(**inputs, unnorm_key=unnorm_key, temperature=0, do_sample=False)
+            # Run VLA Inference (the lock guarantees we never predict while an adapter swap is in progress)
+            with self.runtime.lock:
+                action = self.runtime.predict_single_official(image, instruction, unnorm_key)
+
             if double_encode:
                 return JSONResponse({"action": json_numpy.dumps(action)})
             else:
@@ -140,9 +89,20 @@ class OpenVLAServer:
 
             return JSONResponse({"error": f"{type(e).__name__}: {e}"}, status_code=500)
 
+    def swap(self, payload: dict[str, Any]) -> JSONResponse:
+        """Hot-swap the LoRA adapter: POST /swap {"adapter_path": "/abs/path/to/adapter"}."""
+        try:
+            adapter_path = payload.get("adapter_path")
+            self.runtime.swap(adapter_path)
+            return JSONResponse({"status": "OK", "adapter": str(self.adapter_path) if self.adapter_path else None})
+        except Exception as e:
+            logging.error(traceback.format_exc())
+            return JSONResponse({"error": f"{type(e).__name__}: {e}"}, status_code=500)
+
     def run(self, host: str = settings.server_host, port: int = settings.server_port) -> None:
         self.app = FastAPI()
         self.app.post("/act")(self.predict_action)
+        self.app.post("/swap")(self.swap)
         self.app.get("/health")(self.health)
         print("=" * 60)
         print("[SERVER DEBUG] Host:", repr(host))

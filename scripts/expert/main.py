@@ -148,6 +148,7 @@ def main():
                 prepare_episode(env, joint_config, osc_config)
                 #print(type(env.robots[0].controller))
                 configure_task(env)
+                input("Wait for taking doc screenshots!")
                 (error, steps) = execute_task(successes, env, recorder, record)
                 success = check_task_success(error)
 
@@ -319,8 +320,8 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
         use_camera_obs=True, # Also for dataset...
         render_camera=settings.dataset_external_camera_name,    # De-comment this line to see the simulation from the wrist camera
         camera_names=settings.dataset_camera_names, # Note: We changed the value to the list of cameras!
-        camera_heights=settings.dataset_render_height,
-        camera_widths=settings.dataset_render_width,
+        camera_heights=settings.dataset_image_height,
+        camera_widths=settings.dataset_image_width,
         camera_depths=False,
         control_freq=settings.dataset_fps,
         controller_configs=config,
@@ -344,24 +345,31 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
         randomize_lighting=True,
         lighting_randomization_args={
             "light_names": None,
-            "randomize_position": True,
+            "randomize_position": False,        # no effect on a directional light
             "randomize_direction": True,
-            "randomize_specular": True, 
-            "randomize_ambient": True, 
+            "randomize_specular": True,
+            "randomize_ambient": True,
             "randomize_diffuse": True,
             "randomize_active": False,
-            "position_perturbation_size": 0.1,
-            "direction_perturbation_size": 0.2,
-            "specular_perturbation_size": 0.1, 
-            "ambient_perturbation_size": 0.1, 
-            "diffuse_perturbation_size": 0.1
+            "direction_perturbation_size": 0.4,
+            "specular_perturbation_size": 0.15,
+            "ambient_perturbation_size": 0.15,
+            "diffuse_perturbation_size": 0.25,
         },
-        randomize_camera=False, # We first set this to False so we don't randomize the grip camera as well...
-        randomize_dynamics=False, # Seems useful but for the first trainings we avoid using this...
+        randomize_camera=True,
+        camera_randomization_args={
+            "camera_names": ["frontview"],      # external camera only
+            "randomize_position": True,
+            "randomize_rotation": True,
+            "randomize_fovy": True,
+            "position_perturbation_size": 0.03,   # m, per axis
+            "rotation_perturbation_size": 0.10,   # rad (about 5.7 degrees)
+            "fovy_perturbation_size": 3.0,        # degrees
+        },
+        randomize_dynamics=False,
         randomize_on_reset=True, # So the arena gets re-randomized every time we reset the env
         randomize_every_n_steps=0, # Randomization must not happen during the episode
     )
-
     env.reset()
 
     '''

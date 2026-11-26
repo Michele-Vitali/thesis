@@ -44,66 +44,11 @@ SMOKE_CONFIGURATIONS: List[SmokeExperiment] = [
         note="SMOKE_1_v5_LR1e_4_ACC2_BES32_R64_A16",
         data_dirs=[RLDS_BASE],
         data_weights=[1.0],
-        lr="1e-4",
-        batch_size=8,
-        grad_accum=2,
-        lora_rank=64,
-        lora_alpha=16,
-    ),
-    # 2) BES=32 con LR moderato (7e-5, R=64, A=16)
-    SmokeExperiment(
-        note="SMOKE_2_v5_LR7e_5_ACC2_BES32_R64_A16",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        lr="7e-5",
-        batch_size=8,
-        grad_accum=2,
-        lora_rank=64,
-        lora_alpha=16,
-    ),
-    # 3) Ricetta forum su BES=32 (LR=2e-5, R=32, A=64)
-    SmokeExperiment(
-        note="SMOKE_3_v5_LR2e_5_ACC2_BES32_R32_A64",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        lr="2e-5",
-        batch_size=8,
-        grad_accum=2,
-        lora_rank=32,
-        lora_alpha=64,
-    ),
-    # 4) ACC=1 / BES=16 con LR=7e-5 (R=64, A=16)
-    SmokeExperiment(
-        note="SMOKE_4_v5_LR7e_5_ACC1_BES16_R64_A16",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        lr="7e-5",
-        batch_size=8,
-        grad_accum=1,
-        lora_rank=64,
-        lora_alpha=16,
-    ),
-    # 5) ACC=1 / BES=16 con LR=5e-5 (R=64, A=16)
-    SmokeExperiment(
-        note="SMOKE_5_v5_LR5e_5_ACC1_BES16_R64_A16",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
         lr="5e-5",
         batch_size=8,
         grad_accum=1,
         lora_rank=64,
         lora_alpha=16,
-    ),
-    # 6) Ricetta forum su BES=16 (LR=2e-5, R=32, A=64)
-    SmokeExperiment(
-        note="SMOKE_6_v5_LR2e_5_ACC1_BES16_R32_A64",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        lr="2e-5",
-        batch_size=8,
-        grad_accum=1,
-        lora_rank=32,
-        lora_alpha=64,
     ),
 ]
 
