@@ -14,15 +14,25 @@ TORCHRUN = VENV / "bin" / "torchrun"
 TRAIN_WRAPPER = THESIS_ROOT / "integrations" / "openvla" / "finetune.py"
 
 DATASET_NAME = "prob3_pick_place"
-EXPECTED_V5_TAG = "v5.0_no_randomization_better_camera_perturbed_20261113_133035_010799"
 
 RLDS_BASE = str(THESIS_ROOT / "rlds_data" / "rlds_base")
-VAL_FILE = str(THESIS_ROOT / "hdf5_data" / EXPECTED_V5_TAG / "splits" / "val.hdf5")
+RLDS_LIGHT = str(THESIS_ROOT / "rlds_data" / "rlds_lights")
+RLDS_CAMERA = str(THESIS_ROOT / "rlds_data" / "rlds_camera")
+RLDS_LIGHTS_CAMERA = str(THESIS_ROOT / "rlds_data" / "rlds_light+camera")
+
+# Flag di attivazione validation in finetune.py (il path non viene letto, ma deve esistere)
+VAL_FILE = str(
+    THESIS_ROOT
+    / "hdf5_data"
+    / "v5.0_no_randomization_better_camera_perturbed_20261113_133035_010799"
+    / "splits"
+    / "val.hdf5"
+)
 ADAPTER_ROOT = THESIS_ROOT / "adapters" / "openvla"
 
 SMOKE_RUN_ROOT = Path("/tmp/openvla_smoke_runs")
 SMOKE_ADAPTER_ROOT = Path("/tmp/openvla_smoke_adapters")
-MIN_FREE_DISK_GB = 135.0
+MIN_FREE_DISK_GB = 35.0
 
 
 @dataclass(frozen=True)
@@ -37,13 +47,35 @@ class SmokeExperiment:
     lora_alpha: int
 
 
-# Rispecchia 1:1 le 6 configurazioni della coda weekend su v5.0
+# Rispecchia 1:1 le 3 configurazioni di train_lora_3.py
 SMOKE_CONFIGURATIONS: List[SmokeExperiment] = [
-    # 1) Best run v5.0 estesa (BES=32, LR=1e-4, R=64, A=16)
+    # 1) Base + Camera (60/40)
     SmokeExperiment(
-        note="SMOKE_1_v5_LR1e_4_ACC2_BES32_R64_A16",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
+        note="SMOKE_1_v9_camera_LR5e_5_ACC1_BES16_R64_A16",
+        data_dirs=[RLDS_BASE, RLDS_CAMERA],
+        data_weights=[0.6, 0.4],
+        lr="5e-5",
+        batch_size=8,
+        grad_accum=1,
+        lora_rank=64,
+        lora_alpha=16,
+    ),
+    # 2) Base + Luci + Camera in frame separati (50/25/25)
+    SmokeExperiment(
+        note="SMOKE_2_v9_lights_camera_LR5e_5_ACC1_BES16_R64_A16",
+        data_dirs=[RLDS_BASE, RLDS_LIGHT, RLDS_CAMERA],
+        data_weights=[0.5, 0.25, 0.25],
+        lr="5e-5",
+        batch_size=8,
+        grad_accum=1,
+        lora_rank=64,
+        lora_alpha=16,
+    ),
+    # 3) Base + (Luci + Camera nello stesso frame) (60/40)
+    SmokeExperiment(
+        note="SMOKE_3_v9_lights+camera_LR5e_5_ACC1_BES16_R64_A16",
+        data_dirs=[RLDS_BASE, RLDS_LIGHTS_CAMERA],
+        data_weights=[0.6, 0.4],
         lr="5e-5",
         batch_size=8,
         grad_accum=1,
@@ -67,26 +99,34 @@ def preflight_checks() -> None:
     if not Path(VAL_FILE).is_file():
         raise FileNotFoundError(f"VAL_FILE non trovato: {VAL_FILE}")
 
-    ds_path = Path(RLDS_BASE) / DATASET_NAME
-    if not ds_path.is_dir():
-        raise FileNotFoundError(f"Dataset RLDS mancante: {ds_path}")
-    versions = sorted(p for p in ds_path.iterdir() if p.is_dir())
-    if not versions:
-        raise FileNotFoundError(f"Nessuna cartella versione dentro {ds_path}")
-    latest_ver = versions[-1]
-    train_shards = list(latest_ver.glob("*train.tfrecord*"))
-    val_shards = list(latest_ver.glob("*val.tfrecord*"))
-    if not train_shards or not val_shards:
-        raise FileNotFoundError(
-            f"Shard train/val mancanti in {latest_ver} (train={len(train_shards)}, val={len(val_shards)})"
-        )
+    # Verifica tutti i dataset RLDS usati nelle 3 configurazioni
+    checked_dirs = {}
+    unique_dirs = list(dict.fromkeys(d for exp in SMOKE_CONFIGURATIONS for d in exp.data_dirs))
+    for d in unique_dirs:
+        ds_path = Path(d) / DATASET_NAME
+        if not ds_path.is_dir():
+            raise FileNotFoundError(
+                f"Dataset RLDS mancante: {ds_path}. "
+                "Esegui prima prepare_dataset.py e build_dataset.py --publish!"
+            )
+        versions = sorted(p for p in ds_path.iterdir() if p.is_dir())
+        if not versions:
+            raise FileNotFoundError(f"Nessuna cartella versione dentro {ds_path}")
+        latest_ver = versions[-1]
+        train_shards = list(latest_ver.glob("*train.tfrecord*"))
+        val_shards = list(latest_ver.glob("*val.tfrecord*"))
+        if not train_shards or not val_shards:
+            raise FileNotFoundError(
+                f"Shard train/val mancanti in {latest_ver} (train={len(train_shards)}, val={len(val_shards)})"
+            )
+        checked_dirs[Path(d).name] = f"{latest_ver.name} (train={len(train_shards)}, val={len(val_shards)})"
 
     ADAPTER_ROOT.mkdir(parents=True, exist_ok=True)
     free_gb = shutil.disk_usage(ADAPTER_ROOT).free / (1024**3)
     if free_gb < MIN_FREE_DISK_GB:
         raise RuntimeError(
             f"Spazio disco insufficiente in {ADAPTER_ROOT}: {free_gb:.1f} GB liberi "
-            f"(servono almeno {MIN_FREE_DISK_GB:.0f} GB per il weekend)."
+            f"(servono almeno {MIN_FREE_DISK_GB:.0f} GB per le 3 run)."
         )
 
     netrc = Path.home() / ".netrc"
@@ -94,12 +134,11 @@ def preflight_checks() -> None:
         netrc.is_file() and "api.wandb.ai" in netrc.read_text(errors="ignore")
     )
     if not has_wandb_key:
-        raise RuntimeError("Credenziali W&B non trovate! Esegui `wandb login` prima di avviare il weekend.")
+        raise RuntimeError("Credenziali W&B non trovate! Esegui `wandb login` prima di avviare il batch.")
 
-    print(
-        f"[Pre-check OK] Spazio libero: {free_gb:.1f} GB | W&B login OK | "
-        f"Shard RLDS OK in {latest_ver}"
-    )
+    print(f"[Pre-check OK] Spazio libero: {free_gb:.1f} GB | W&B login OK")
+    for name, info in checked_dirs.items():
+        print(f"  - {name:<18} -> {info}")
 
 
 def main() -> None:
@@ -118,7 +157,7 @@ def main() -> None:
     env["PYTHONPATH"] = f"{existing_pp}:{THESIS_ROOT}:{os.getcwd()}".strip(":")
 
     print("=" * 72)
-    print(f"AVVIO SMOKE TEST COMPLETO WEEKEND ({len(SMOKE_CONFIGURATIONS)} CONFIGURAZIONI, 2 GPU DDP)")
+    print(f"AVVIO SMOKE TEST ({len(SMOKE_CONFIGURATIONS)} CONFIGURAZIONI DA train_lora_3.py, 2 GPU DDP)")
     print("=" * 72)
 
     t0_total = time.time()
@@ -128,7 +167,7 @@ def main() -> None:
             t0 = time.time()
             print(
                 f"\n--- [{idx}/{len(SMOKE_CONFIGURATIONS)}] {exp.note} "
-                f"(LR={exp.lr}, Accum={exp.grad_accum}, R={exp.lora_rank}, A={exp.lora_alpha}) ---"
+                f"(Datasets={[Path(d).name for d in exp.data_dirs]}, Weights={exp.data_weights}) ---"
             )
 
             cmd = [
@@ -170,32 +209,7 @@ def main() -> None:
                 "--early_stopping_l1_source", "val",
             ]
 
-            found_v5_provenance = False
-            proc = subprocess.Popen(
-                cmd,
-                env=env,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                bufsize=1,
-            )
-            assert proc.stdout is not None
-            for line in proc.stdout:
-                sys.stdout.write(line)
-                sys.stdout.flush()
-                if EXPECTED_V5_TAG in line:
-                    found_v5_provenance = True
-
-            ret = proc.wait()
-            if ret != 0:
-                raise subprocess.CalledProcessError(ret, cmd)
-
-            if idx == 1 and not found_v5_provenance:
-                raise RuntimeError(
-                    f"rlds_base NON contiene {EXPECTED_V5_TAG}! "
-                    "Esegui prima: python integrations/openvla/build_dataset.py "
-                    f"--source hdf5_data/{EXPECTED_V5_TAG}/splits --variant base --publish"
-                )
+            subprocess.run(cmd, env=env, check=True)
 
             best_dirs = list(SMOKE_ADAPTER_ROOT.glob(f"*{exp.note}*--best_chkpt"))
             es_states = list(SMOKE_RUN_ROOT.glob(f"*{exp.note}*/early_stopping_state.json"))
@@ -213,9 +227,9 @@ def main() -> None:
         print("\n" + "=" * 72)
         print(
             f"TUTTE E {len(SMOKE_CONFIGURATIONS)} LE CONFIGURAZIONI HANNO SUPERATO LO SMOKE TEST "
-            f"IN {time.time() - t0_total:.1f}s! (Dataset attivo verificato: v5.0)"
+            f"IN {time.time() - t0_total:.1f}s!"
         )
-        print("Puoi lanciare il batch del weekend dentro tmux in totale sicurezza.")
+        print("Puoi lanciare train_lora_3.py dentro tmux in totale sicurezza.")
         print("=" * 72)
     finally:
         cleanup()

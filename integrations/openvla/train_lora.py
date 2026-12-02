@@ -26,6 +26,9 @@ existing_pp = os.environ.get("PYTHONPATH", "")
 os.environ["PYTHONPATH"] = f"{existing_pp}:{THESIS_ROOT}:{pwd}".strip(":")
 
 RLDS_BASE = str(THESIS_ROOT / "rlds_data" / "rlds_base")
+RLDS_LIGHT = str(THESIS_ROOT / "rlds_data" / "rlds_lights")
+RLDS_CAMERA = str(THESIS_ROOT / "rlds_data" / "rlds_camera")
+RLDS_LIGHTS_CAMERA = str(THESIS_ROOT / "rlds_data" / "rlds_light+camera")
 
 RUN_ROOT = str(THESIS_ROOT / "runs" / "openvla")
 ADAPTER_ROOT = str(THESIS_ROOT / "adapters" / "openvla")
@@ -75,21 +78,45 @@ class TrainExperiment:
     lora_alpha: int
 
 
-# --- 4. GRIGLIA DI CONFIGURAZIONI WEEKEND SU v5.0 (~84.4 ore -> fine ~martedì 04:20) ---
 CONFIGURATIONS: List[TrainExperiment] = [
-    # 1) Estensione diretta della best run v5.0 (LR=1e-4, BES=32, R=64, A=16, D=0.05) -> 45k step (~18.9h)
     TrainExperiment(
-        note="v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k",
-        data_dirs=[RLDS_BASE],
-        data_weights=[1.0],
-        max_steps=90000,
-        warmup_steps=900,
-        save_steps=4500,
+        note="v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k",
+        data_dirs=[RLDS_BASE, RLDS_CAMERA],
+        data_weights=[0.6, 0.4],
+        max_steps=60000,
+        warmup_steps=600,
+        save_steps=4000,
         lr="5e-5",
         batch_size=8,
         grad_accum=1,
         lora_rank=64,
-        lora_alpha=16,
+        lora_alpha=32,
+    ),
+    TrainExperiment(
+        note="v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k",
+        data_dirs=[RLDS_BASE, RLDS_LIGHT, RLDS_CAMERA],
+        data_weights=[0.5, 0.25, 0.25],
+        max_steps=60000,
+        warmup_steps=600,
+        save_steps=4000,
+        lr="5e-5",
+        batch_size=8,
+        grad_accum=1,
+        lora_rank=64,
+        lora_alpha=32,
+    ),
+    TrainExperiment(
+        note="v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k",
+        data_dirs=[RLDS_BASE, RLDS_LIGHTS_CAMERA],
+        data_weights=[0.6, 0.4],
+        max_steps=60000,
+        warmup_steps=600,
+        save_steps=4000,
+        lr="5e-5",
+        batch_size=8,
+        grad_accum=1,
+        lora_rank=64,
+        lora_alpha=32,
     ),
 ]
 

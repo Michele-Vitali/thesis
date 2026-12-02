@@ -7,10 +7,10 @@ from scipy.spatial.transform import Rotation as R
 env_name = "CustomTask"
 robot = "PRob3"
 gripper_types = "PRob3Gripper"
-render_on_screen = True    # Set to false for faster simulations
+render_on_screen = False    # Set to false for faster simulations
 record = False
 base_env_rand_collect_seed = 32000  # Base dataset: 10000, Lighting dataset: 15000
-base_env_rand_test_seed = 60000
+base_env_rand_test_seed = 70000
 
 # Environment variables
 max_reachable_x = 0.55 # It is 60cm, but we take a margin and set it to 55cm

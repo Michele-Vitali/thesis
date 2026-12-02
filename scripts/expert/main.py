@@ -148,7 +148,6 @@ def main():
                 prepare_episode(env, joint_config, osc_config)
                 #print(type(env.robots[0].controller))
                 configure_task(env)
-                input("Wait for taking doc screenshots!")
                 (error, steps) = execute_task(successes, env, recorder, record)
                 success = check_task_success(error)
 
@@ -342,7 +341,7 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
     env = DomainRandomizationWrapper(
         env,
         randomize_color=False,
-        randomize_lighting=True,
+        randomize_lighting=False,
         lighting_randomization_args={
             "light_names": None,
             "randomize_position": False,        # no effect on a directional light
@@ -356,7 +355,7 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
             "ambient_perturbation_size": 0.15,
             "diffuse_perturbation_size": 0.25,
         },
-        randomize_camera=True,
+        randomize_camera=False,
         camera_randomization_args={
             "camera_names": ["frontview"],      # external camera only
             "randomize_position": True,
@@ -545,17 +544,16 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     # Total steps for debug/report
     total_steps = 0
 
-    '''
-    obs = env._get_observations(force_update=True)
-    from PIL import Image
-    img_upright = np.flipud(obs[settings.dataset_external_camera_observation_key])
-    Image.fromarray(img_upright).save("check_frontview_256.png")
-    '''
+    CROP = {"top": 0.0, "bottom": 0.0, "left": 0.0, "right": 0.0}
+
+    save_frame_pdf(env, "docs_data/images/phases/homing_example.pdf", crop=CROP)
+
     # Move over the object.
     recorder.phase = "approach"
     tol_p, tol_r = settings.phase_tolerances['approach']
     done, steps = movements_ctrl.move_robot_to_position(above_object_pos, quat, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['approach'], rotation_gain=settings.gains['rotation']['align'])
     total_steps += steps
+    save_frame_pdf(env, "docs_data/images/phases/approach_example.pdf", crop=CROP)
 
     if not done:
         print(f"OSC failed during approach. [Steps: {steps}]")
@@ -566,6 +564,8 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     tol_p, tol_r = settings.phase_tolerances['descend']
     done, steps = movements_ctrl.move_robot_to_position(grasp_pos, quat, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['descend'])
     total_steps += steps
+    save_frame_pdf(env, "docs_data/images/phases/descend_example.pdf", crop=CROP)
+
 
     if not done:
         print(f"OSC failed during grasp descent. [Steps: {steps}]")
@@ -575,6 +575,7 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     recorder.phase = "grasp"
     done, steps = movements_ctrl.set_gripper(target=0.0, record=record, obj=obj)
     total_steps += steps
+    save_frame_pdf(env, "docs_data/images/phases/grasp_example.pdf", crop=CROP)
 
     #print(f"Closing steps: {steps}")
 
@@ -588,7 +589,7 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     tol_p, tol_r = settings.phase_tolerances['lift']
     done, steps = movements_ctrl.move_robot_to_position(transport_pos, quat, payload_compensation=True, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, record=record, position_gain=settings.gains['position']['lift'])
     total_steps += steps
-
+    save_frame_pdf(env, "docs_data/images/phases/lift_example.pdf", crop=CROP)
     if not done:
         print(f"OSC failed during vertical lift. [Steps: {steps}]")
         return (None, total_steps)
@@ -603,7 +604,7 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     tol_p, tol_r = settings.phase_tolerances['transport']
     done, steps = movements_ctrl.move_robot_to_position(above_drop_pos, payload_compensation=True, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['transport'], rotation_gain=settings.gains['rotation']['align'])
     total_steps += steps
-
+    save_frame_pdf(env, "docs_data/images/phases/transport_example.pdf", crop=CROP)
     if not done:
         print(f"OSC failed during transport. [Steps: {steps}]")
         return (None, total_steps)
@@ -622,7 +623,7 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     tol_p, tol_r = settings.phase_tolerances['lower']
     done, steps = movements_ctrl.move_robot_to_position(drop_pos, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['lower'])
     total_steps += steps
-
+    save_frame_pdf(env, "docs_data/images/phases/lower_example.pdf", crop=CROP)
     if not done:
         print(f"OSC failed during drop descent. [Steps: {steps}]")
         return (None, total_steps)
@@ -631,6 +632,7 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     recorder.phase = "release"
     done, steps = movements_ctrl.set_gripper(target=1.0, record=record, obj=obj)
     total_steps += steps
+    save_frame_pdf(env, "docs_data/images/phases/release_example.pdf", crop=CROP)
 
     #print(f"Opening steps: {steps}")
 
@@ -644,6 +646,31 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     print(f"Final error between drop point ad actual position: {center_error: .5f}m")
 
     return (center_error, total_steps)
+
+import os
+from PIL import Image
+
+def save_frame_pdf(env, path, crop=None):
+    """Save the current external-camera frame as a PDF, optionally cropped.
+
+    Args:
+        env: robosuite env.
+        path (str): output path, e.g. "images/chapter_04/traj_01_approach.pdf".
+        crop (dict|None): fractional crop {"top","bottom","left","right"} in [0,1).
+    """
+    img = env._get_observations(force_update=True)[settings.dataset_external_camera_observation_key]
+    img = np.flipud(img)  # MuJoCo renders origin at bottom-left
+
+    if crop is not None:
+        h, w = img.shape[:2]
+        t = int(crop.get("top", 0.0) * h)
+        b = int(crop.get("bottom", 0.0) * h)
+        l = int(crop.get("left", 0.0) * w)
+        r = int(crop.get("right", 0.0) * w)
+        img = img[t:h - b, l:w - r]
+
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    Image.fromarray(img).save(path, "PDF", resolution=300.0)
 
 
 if __name__ == "__main__":
