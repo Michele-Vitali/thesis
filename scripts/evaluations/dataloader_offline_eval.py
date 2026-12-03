@@ -3,6 +3,7 @@ os.environ["USE_TF"] = "0"  # Disabilita i warning di TensorFlow
 
 import argparse
 import contextlib
+import hashlib
 from concurrent.futures import ProcessPoolExecutor
 import io
 import json
@@ -139,6 +140,13 @@ def select_run_checkpoints(adapters_dir: Path, run_query: str | None) -> tuple[s
         if len(matched_tags) > 1:
             runs = {tag: runs[tag] for tag in matched_tags}
         else:
+            # --run puo' essere anche il percorso/nome completo della cartella di un checkpoint:
+            # in quel caso usa il tag piu' lungo contenuto nel nome (es. '...--v9.0_xxx--image_aug--chkpt5000')
+            q_name = Path(run_query).name
+            contained = [tag for tag in runs if tag in q_name]
+            if contained:
+                tag = max(contained, key=len)
+                return tag, runs[tag]
             raise ValueError(f"Nessuna training run corrisponde a '{run_query}'. Disponibili: {list(runs.keys())}")
 
     run_list = list(runs.items())
@@ -383,7 +391,8 @@ def _eval_checkpoint_shard(
         dof_rmse = np.sqrt(np.mean((all_pred[:, :6] - all_gt[:, :6]) ** 2, axis=0)).tolist()
 
         results_dir.mkdir(parents=True, exist_ok=True)
-        with open(results_dir / f"offline_per_episode_{split}.json", "w", encoding="utf-8") as f:
+        # il nome include il dataset: valutare lo stesso checkpoint su dataset diversi NON sovrascrive i risultati
+        with open(results_dir / f"offline_per_episode_{dataset_name}_{split}.json", "w", encoding="utf-8") as f:
             json.dump(
                 {
                     "dataset": dataset_name,
@@ -803,6 +812,9 @@ def main():
     )
     ap.add_argument("--run", "--run_filter", dest="run", type=str, default=None,
                     help="Nome (o sottostringa) della training run di cui valutare tutti i checkpoint")
+    ap.add_argument("--dataset", type=str, default=None,
+                    help="Sottostringa del nome del dataset (es. 'v9.0_base'): evita il prompt interattivo, "
+                         "utile per lanciare piu' valutazioni in parallelo")
     ap.add_argument("--split", type=str, default="val", choices=["val", "train", "test"])
     ap.add_argument("--stride", type=int, default=1,
                     help="Campiona 1 frame ogni N timestep (es. --stride 2 o 3 = 2x/3x piu' veloce mantenendo tutti gli episodi)")
@@ -842,8 +854,16 @@ def main():
     print("Available datasets:")
     for i, p in enumerate(available_ds):
         print(f"[{i}] {p.name}")
-    ds_choice = input("\nChosen dataset index (Enter => Latest): ").strip()
-    ds_idx = int(ds_choice) if ds_choice else 0
+    if args.dataset:
+        matches = [i for i, p in enumerate(available_ds) if args.dataset in p.name]
+        if len(matches) != 1:
+            raise ValueError(f"--dataset '{args.dataset}' corrisponde a {len(matches)} dataset "
+                             f"(serve esattamente 1): {[available_ds[i].name for i in matches]}")
+        ds_idx = matches[0]
+        print(f"\nDataset scelto da --dataset: [{ds_idx}] {available_ds[ds_idx].name}")
+    else:
+        ds_choice = input("\nChosen dataset index (Enter => Latest): ").strip()
+        ds_idx = int(ds_choice) if ds_choice else 0
     if not 0 <= ds_idx < len(available_ds):
         raise ValueError("Invalid dataset index!")
 
@@ -863,17 +883,26 @@ def main():
     # 1b) Baseline zero-shot (OpenVLA base): viene valutata insieme ai checkpoint, con la stessa pipeline/cache
     eval_models = list(models)
     if args.zero_shot:
+        zs_unnorm = args.zero_shot_unnorm_key or settings.unnorm_key
+        zs_stats = args.dataset_stats or find_dataset_statistics(models)
+        zs_name = ZERO_SHOT_NAME
+        if zs_stats:
+            # la baseline dipende dalle statistiche di de-normalizzazione: cache separata per ogni set di statistiche
+            try:
+                with open(zs_stats, encoding="utf-8") as f:
+                    entry = json.load(f)[zs_unnorm]
+                zs_name += "_" + hashlib.sha1(json.dumps(entry, sort_keys=True).encode()).hexdigest()[:8]
+            except (OSError, KeyError, ValueError):
+                pass
         eval_models.insert(0, {
             "run": run_tag,
-            "name": ZERO_SHOT_NAME,
+            "name": zs_name,
             "path": None,
             "step": 0,
             "mtime": 0.0,
             "zero_shot": True,
-            "unnorm_key": args.zero_shot_unnorm_key or settings.unnorm_key,
-            "stats_path": str(args.dataset_stats) if args.dataset_stats else (
-                str(find_dataset_statistics(models)) if find_dataset_statistics(models) else None
-            ),
+            "unnorm_key": zs_unnorm,
+            "stats_path": str(zs_stats) if zs_stats else None,
         })
         print(f"[Zero-shot] dataset_statistics.json: {eval_models[0]['stats_path'] or 'NON TROVATO'}")
 
@@ -882,7 +911,10 @@ def main():
     pending_models: list[dict] = []
     if args.skip_done:
         for m in eval_models:
-            ep_json = thesis_root / "evaluations" / m["name"] / f"offline_per_episode_{args.split}.json"
+            ep_dir = thesis_root / "evaluations" / m["name"]
+            ep_json = ep_dir / f"offline_per_episode_{dataset_dir.name}_{args.split}.json"
+            if not ep_json.is_file():  # compatibilita' con i file vecchi (nome senza dataset): validi solo se il dataset coincide
+                ep_json = ep_dir / f"offline_per_episode_{args.split}.json"
             if ep_json.is_file():
                 try:
                     with open(ep_json, encoding="utf-8") as f:

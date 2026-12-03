@@ -249,6 +249,15 @@ def main():
                         help="Suffisso opzionale per i file salvati (es. 'base', 'dr', 'zeroshot')")
     args = parser.parse_args()
 
+    # Tag automatico per mantenere separati i risultati delle diverse valutazioni.
+    # Un --eval_tag esplicito ha sempre la precedenza.
+    if args.eval_tag:
+        eval_tag = args.eval_tag
+    elif args.hdf5:
+        eval_tag = f"hdf5_{Path(args.hdf5).stem}"
+    else:
+        eval_tag = "full_dr" if args.domain_rand else "clean"
+
     # install_prob3_custom_osc()
     joint_config = load_controller_config(default_controller="JOINT_POSITION")
     osc_config = load_controller_config(default_controller="OSC_POSE")
@@ -268,7 +277,7 @@ def main():
         models.append(Path(settings.openvla_path))
     elif args.queue:
         models = load_queue(Path(args.queue), args.categories, settings.adapters_root, args.skip_done,
-                            args.top_n, args.versions)
+                            args.top_n, args.versions, eval_tag)
     elif args.model is None:
         models = sorted(
             [p for p in settings.adapters_root.iterdir() if p.is_dir() and "chkpt" in p.name],
@@ -372,9 +381,9 @@ def main():
             is_base_model = args.zero_shot or (model_path / "config.json").is_file()
             out_dir = Path(settings.adapters_root) / f"zero_shot_{model_path.name}" if is_base_model else model_path
             out_dir.mkdir(parents=True, exist_ok=True)
-            save_results(results, out_dir, eval_tag=args.eval_tag)
+            save_results(results, out_dir, eval_tag=eval_tag)
             print_final_report(n_successes, n_tasks)
-            plot_results(results, out_dir, eval_tag=args.eval_tag)
+            plot_results(results, out_dir, eval_tag=eval_tag)
             completed = True
 
         finally:
@@ -388,7 +397,7 @@ def main():
 
 
 def load_queue(queue_path: Path, categories: list, checkpoints_base_dir: Path, skip_done: bool = True,
-               top_n: int | None = None, versions: list | None = None) -> list:
+               top_n: int | None = None, versions: list | None = None, eval_tag: str | None = None) -> list:
     """Legge la coda di analyze_checkpoints.py (raggruppata per versione dataset) e ritorna i Path degli adapter
     da valutare: per ogni versione i migliori `top_n` (gia' in ordine di priorita' SICURO -> POTREI -> ...)."""
     with open(queue_path, encoding="utf-8") as f:
@@ -413,8 +422,9 @@ def load_queue(queue_path: Path, categories: list, checkpoints_base_dir: Path, s
             if path is None or not path.is_dir():
                 print(f"[Queue] Checkpoint non trovato su disco, salto: {entry['run']} step {entry['step']}")
                 continue
-            if skip_done and (path / "evaluation_results.json").is_file():
-                print(f"[Queue] Già valutato, salto: {path.name}")
+            result_name = f"evaluation_results_{eval_tag}.json" if eval_tag else "evaluation_results.json"
+            if skip_done and (path / result_name).is_file():
+                print(f"[Queue] Già valutato ({result_name}), salto: {path.name}")
                 continue
 
             models.append(path)

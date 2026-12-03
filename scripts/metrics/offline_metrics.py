@@ -186,8 +186,13 @@ def save_metrics(model_name: str, dataset_dir: str, split_name: str, metrics: di
         "metrics": metrics
     }
 
-    # Note: the extension is .jsonl, it is a variant of normal json, perfect for appending json objects independently!
-    with open(results_dir / "evaluation_results.json", "w", encoding="utf-8") as f:
+    # Include dataset and split in the filename so evaluations of the same model
+    # on different datasets/splits do not overwrite each other.
+    safe_dataset = Path(str(dataset_dir)).name
+    safe_dataset = "".join(c if c.isalnum() or c in ("-", "_", ".") else "_" for c in safe_dataset)
+    safe_split = "".join(c if c.isalnum() or c in ("-", "_", ".") else "_" for c in str(split_name))
+    output_path = results_dir / f"evaluation_results_{safe_dataset}_{safe_split}.json"
+    with open(output_path, "w", encoding="utf-8") as f:
         f.write(json.dumps(result) + "\n")
 
     print(f"[SAVED] Results for {model_name}")
