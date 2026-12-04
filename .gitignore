@@ -83,7 +83,7 @@ wandb/
 checkpoints/
 **/checkpoints/
 
-/evaluations/
+#/evaluations/
 
 
 # ================================================================

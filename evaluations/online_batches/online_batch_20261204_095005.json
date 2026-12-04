@@ -1,0 +1,41 @@
+[
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt",
+        "env": "full_dr",
+        "eval_tag": "full_dr_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt/evaluation_results_full_dr_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 67,
+        "success_rate_pct": 67.0,
+        "mean_error": 0.01504,
+        "mean_steps": 230.5,
+        "elapsed_sec": 5413.1
+    },
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt",
+        "env": "full_dr",
+        "eval_tag": "full_dr_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt/evaluation_results_full_dr_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 72,
+        "success_rate_pct": 72.0,
+        "mean_error": 0.0187,
+        "mean_steps": 212.8,
+        "elapsed_sec": 6328.4
+    },
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--36000_chkpt",
+        "env": "full_dr",
+        "eval_tag": "full_dr_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--36000_chkpt/evaluation_results_full_dr_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 63,
+        "success_rate_pct": 63.0,
+        "mean_error": 0.01303,
+        "mean_steps": 256.0,
+        "elapsed_sec": 7521.1
+    }
+]

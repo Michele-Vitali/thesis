@@ -1,0 +1,80 @@
+[
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--58500_chkpt",
+        "env": "clean",
+        "eval_tag": "clean_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--58500_chkpt/evaluation_results_clean_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 80,
+        "success_rate_pct": 80.0,
+        "mean_error": 0.02316,
+        "mean_steps": 195.2,
+        "elapsed_sec": 5879.4
+    },
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--40500_chkpt",
+        "env": "full_dr",
+        "eval_tag": "full_dr_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--40500_chkpt/evaluation_results_full_dr_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 32,
+        "success_rate_pct": 32.0,
+        "mean_error": 0.04217,
+        "mean_steps": 329.4,
+        "elapsed_sec": 9752.9
+    },
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt",
+        "env": "clean",
+        "eval_tag": "clean_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt/evaluation_results_clean_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 94,
+        "success_rate_pct": 94.0,
+        "mean_error": 0.00687,
+        "mean_steps": 152.8,
+        "elapsed_sec": 4548.6
+    },
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--40500_chkpt",
+        "env": "full_dr",
+        "eval_tag": "full_dr_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--40500_chkpt/evaluation_results_full_dr_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 38,
+        "success_rate_pct": 38.0,
+        "mean_error": 0.03706,
+        "mean_steps": 312.7,
+        "elapsed_sec": 9270.1
+    },
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--44000_chkpt",
+        "env": "clean",
+        "eval_tag": "clean_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--44000_chkpt/evaluation_results_clean_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 64,
+        "success_rate_pct": 64.0,
+        "mean_error": 0.01201,
+        "mean_steps": 250.4,
+        "elapsed_sec": 6517.2
+    },
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt",
+        "env": "clean",
+        "eval_tag": "clean_n100",
+        "json_path": "/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt/evaluation_results_clean_n100.json",
+        "status": "OK",
+        "n_episodes": 100,
+        "successes": 62,
+        "success_rate_pct": 62.0,
+        "mean_error": 0.01102,
+        "mean_steps": 246.0,
+        "elapsed_sec": 6022.9
+    }
+]

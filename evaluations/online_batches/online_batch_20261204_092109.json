@@ -1,0 +1,8 @@
+[
+    {
+        "model": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt",
+        "env": "full_dr",
+        "status": "FAILED: Command '['/home/vlabot/Scrivania/thesis/venv_openvla/bin/python', '/home/vlabot/Scrivania/thesis/scripts/evaluations/evaluate_model.py', '--n_tasks', '100', '--port', '8002', '--no-render', '--eval_tag', 'full_dr_n100', '--domain_rand', '--model', '/home/vlabot/Scrivania/thesis/adapters/openvla/openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt']' returned non-zero exit status 1.",
+        "elapsed_sec": 1547.7
+    }
+]

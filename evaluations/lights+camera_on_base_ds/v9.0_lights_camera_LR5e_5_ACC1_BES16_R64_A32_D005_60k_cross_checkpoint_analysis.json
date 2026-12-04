@@ -1,0 +1,351 @@
+{
+  "run": "v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k",
+  "train_domain_note": "unspecified",
+  "wandb_log": "/home/vlabot/Scrivania/thesis/adapters/openvla/v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k/v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k_log.json",
+  "offline_clean": {
+    "file": "/home/vlabot/Scrivania/thesis/evaluations/lights+camera_on_base_ds/run_summary_v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k_v9.0_base_2_frame_gripper_20261126_121112_474052_val.json",
+    "dataset": "v9.0_base_2_frame_gripper_20261126_121112_474052"
+  },
+  "offline_full_dr": {
+    "file": "/home/vlabot/Scrivania/thesis/evaluations/lights+camera_on_full_ds/run_summary_v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k_v9.3_light+camera_2_frame_gripper_20261126_140557_933193_val.json",
+    "dataset": "v9.3_light+camera_2_frame_gripper_20261126_140557_933193"
+  },
+  "scoring": {
+    "method": "mean of per-source average ranks; raw metrics are not mixed",
+    "offline_metrics": [
+      "arm_mae",
+      "translation_mae",
+      "rotation_mae",
+      "direction_cosine",
+      "gripper_macro_f1"
+    ],
+    "wandb_primary_metrics": [
+      "val_l1_loss",
+      "val_action_accuracy"
+    ],
+    "weights": {
+      "clean": 1.0,
+      "full_dr": 1.0,
+      "wandb": 1.0
+    },
+    "max_step_gap": 0,
+    "top": 5
+  },
+  "top_per_source": {
+    "clean": [
+      {
+        "rank_in_source": 1,
+        "step": 60000,
+        "source_rank": 1.8,
+        "cross_rank": 1,
+        "cross_score": 2.1
+      },
+      {
+        "rank_in_source": 2,
+        "step": 52000,
+        "source_rank": 3.4,
+        "cross_rank": 3,
+        "cross_score": 3.5
+      },
+      {
+        "rank_in_source": 3,
+        "step": 48000,
+        "source_rank": 4.4,
+        "cross_rank": 4,
+        "cross_score": 4.333333333333333
+      },
+      {
+        "rank_in_source": 4,
+        "step": 44000,
+        "source_rank": 4.4,
+        "cross_rank": 5,
+        "cross_score": 4.633333333333334
+      },
+      {
+        "rank_in_source": 5,
+        "step": 56000,
+        "source_rank": 4.6,
+        "cross_rank": 2,
+        "cross_score": 3.1
+      }
+    ],
+    "full_dr": [
+      {
+        "rank_in_source": 1,
+        "step": 56000,
+        "source_rank": 2.2,
+        "cross_rank": 2,
+        "cross_score": 3.1
+      },
+      {
+        "rank_in_source": 2,
+        "step": 48000,
+        "source_rank": 2.6,
+        "cross_rank": 4,
+        "cross_score": 4.333333333333333
+      },
+      {
+        "rank_in_source": 3,
+        "step": 60000,
+        "source_rank": 3.0,
+        "cross_rank": 1,
+        "cross_score": 2.1
+      },
+      {
+        "rank_in_source": 4,
+        "step": 52000,
+        "source_rank": 4.6,
+        "cross_rank": 3,
+        "cross_score": 3.5
+      },
+      {
+        "rank_in_source": 5,
+        "step": 24000,
+        "source_rank": 4.8,
+        "cross_rank": 8,
+        "cross_score": 7.933333333333334
+      }
+    ],
+    "wandb": [
+      {
+        "rank_in_source": 1,
+        "step": 60000,
+        "source_rank": 1.5,
+        "cross_rank": 1,
+        "cross_score": 2.1
+      },
+      {
+        "rank_in_source": 2,
+        "step": 56000,
+        "source_rank": 2.5,
+        "cross_rank": 2,
+        "cross_score": 3.1
+      },
+      {
+        "rank_in_source": 3,
+        "step": 52000,
+        "source_rank": 2.5,
+        "cross_rank": 3,
+        "cross_score": 3.5
+      },
+      {
+        "rank_in_source": 4,
+        "step": 44000,
+        "source_rank": 3.5,
+        "cross_rank": 5,
+        "cross_score": 4.633333333333334
+      },
+      {
+        "rank_in_source": 5,
+        "step": 40000,
+        "source_rank": 5.0,
+        "cross_rank": 7,
+        "cross_score": 7.533333333333334
+      }
+    ]
+  },
+  "ranked_checkpoints": [
+    {
+      "rank": 1,
+      "step": 60000,
+      "cross_score": 2.1,
+      "clean_rank": 1.8,
+      "full_dr_rank": 3.0,
+      "wandb_rank": 1.5,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.019201821118559954,
+        "val_action_accuracy": 0.5345
+      }
+    },
+    {
+      "rank": 2,
+      "step": 56000,
+      "cross_score": 3.1,
+      "clean_rank": 4.6,
+      "full_dr_rank": 2.2,
+      "wandb_rank": 2.5,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.019483053609479353,
+        "val_action_accuracy": 0.5359821428571429
+      }
+    },
+    {
+      "rank": 3,
+      "step": 52000,
+      "cross_score": 3.5,
+      "clean_rank": 3.4,
+      "full_dr_rank": 4.6,
+      "wandb_rank": 2.5,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.0193624653690162,
+        "val_action_accuracy": 0.5308214285714286
+      }
+    },
+    {
+      "rank": 4,
+      "step": 48000,
+      "cross_score": 4.333333333333333,
+      "clean_rank": 4.4,
+      "full_dr_rank": 2.6,
+      "wandb_rank": 6.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.019750560637563468,
+        "val_action_accuracy": 0.528625
+      }
+    },
+    {
+      "rank": 5,
+      "step": 44000,
+      "cross_score": 4.633333333333334,
+      "clean_rank": 4.4,
+      "full_dr_rank": 6.0,
+      "wandb_rank": 3.5,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.0194392160682307,
+        "val_action_accuracy": 0.5304464285714285
+      }
+    },
+    {
+      "rank": 6,
+      "step": 36000,
+      "cross_score": 7.366666666666667,
+      "clean_rank": 8.0,
+      "full_dr_rank": 6.6,
+      "wandb_rank": 7.5,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.020117647440255886,
+        "val_action_accuracy": 0.5264642857142857
+      }
+    },
+    {
+      "rank": 7,
+      "step": 40000,
+      "cross_score": 7.533333333333334,
+      "clean_rank": 8.4,
+      "full_dr_rank": 9.2,
+      "wandb_rank": 5.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.019539076021922352,
+        "val_action_accuracy": 0.5288928571428572
+      }
+    },
+    {
+      "rank": 8,
+      "step": 24000,
+      "cross_score": 7.933333333333334,
+      "clean_rank": 10.0,
+      "full_dr_rank": 4.8,
+      "wandb_rank": 9.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.02018893595332546,
+        "val_action_accuracy": 0.5182857142857142
+      }
+    },
+    {
+      "rank": 9,
+      "step": 28000,
+      "cross_score": 8.5,
+      "clean_rank": 8.0,
+      "full_dr_rank": 8.0,
+      "wandb_rank": 9.5,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.020187815505046662,
+        "val_action_accuracy": 0.5157857142857143
+      }
+    },
+    {
+      "rank": 10,
+      "step": 20000,
+      "cross_score": 8.733333333333333,
+      "clean_rank": 6.6,
+      "full_dr_rank": 8.6,
+      "wandb_rank": 11.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.020960364538494366,
+        "val_action_accuracy": 0.5066428571428572
+      }
+    },
+    {
+      "rank": 11,
+      "step": 32000,
+      "cross_score": 9.066666666666666,
+      "clean_rank": 8.6,
+      "full_dr_rank": 10.6,
+      "wandb_rank": 8.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.01994551856463243,
+        "val_action_accuracy": 0.5168928571428572
+      }
+    },
+    {
+      "rank": 12,
+      "step": 16000,
+      "cross_score": 11.333333333333334,
+      "clean_rank": 10.2,
+      "full_dr_rank": 11.8,
+      "wandb_rank": 12.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.022058963996923663,
+        "val_action_accuracy": 0.5006785714285714
+      }
+    },
+    {
+      "rank": 13,
+      "step": 12000,
+      "cross_score": 13.066666666666668,
+      "clean_rank": 12.6,
+      "full_dr_rank": 13.6,
+      "wandb_rank": 13.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.02436036457269386,
+        "val_action_accuracy": 0.4865357142857143
+      }
+    },
+    {
+      "rank": 14,
+      "step": 8000,
+      "cross_score": 14.0,
+      "clean_rank": 14.2,
+      "full_dr_rank": 13.8,
+      "wandb_rank": 14.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.027274650226230733,
+        "val_action_accuracy": 0.47730357142857144
+      }
+    },
+    {
+      "rank": 15,
+      "step": 4000,
+      "cross_score": 14.799999999999999,
+      "clean_rank": 14.8,
+      "full_dr_rank": 14.6,
+      "wandb_rank": 15.0,
+      "source_groups_used": "clean+full_dr+wandb",
+      "wandb_metrics": {
+        "val_l1_loss": 0.03303739534825685,
+        "val_action_accuracy": 0.45882142857142855
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "name": "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--best_chkpt",
+      "alias_of_step": 60000
+    }
+  ],
+  "warnings": []
+}
