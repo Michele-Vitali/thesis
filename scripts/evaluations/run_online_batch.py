@@ -22,27 +22,19 @@ EVAL_SCRIPT = THESIS_ROOT / "scripts" / "evaluations" / "evaluate_model.py"
 ADAPTERS_ROOT = THESIS_ROOT / "adapters" / "openvla"
 BATCH_SUMMARY_DIR = THESIS_ROOT / "evaluations" / "online_batches"
 
-# Worker sempre attivi da subito (GPU 1 è libera ora: ~18-19 GB ciascuno su 48 GB)
-PRIMARY_WORKERS = [
-    ("1", 8000),
-    ("1", 8001),
+# 4 slot dinamici (max 2 eval per GPU da 48 GB, ~16-18 GB ciascuna).
+# Ogni slot resta in attesa passiva finché la propria GPU non ha >= MIN_FREE_VRAM_PER_EVAL_GB.
+ALL_WORKERS = [
+    ("0", 8012),
+    ("0", 8013),
+    ("1", 8010),
+    ("1", 8011),
 ]
 
-# Worker dinamici su GPU 0: restano in attesa e partono AUTOMATICAMENTE
-# non appena GPU 0 si libera (senza toccare GPU 0 finché è occupata).
-DYNAMIC_GPU0_WORKERS = [
-    ("0", 8002),
-    ("0", 8003),
-]
-
-# Parametri di rilevamento automatico liberazione GPU 0
-AUTO_CLAIM_GPU0 = True
-GPU0_MIN_FREE_GB = 40.0         # Soglia VRAM libera su GPU 0 (su 48 GB) per avviare 2 worker
-GPU0_POLL_INTERVAL_SEC = 60     # Controlla nvidia-smi ogni 60 secondi
-GPU0_STABLE_CHECKS = 3          # Richiede 3 check consecutivi liberi (3 min) per evitare falsi positivi tra due run
-
-# Sfalsa di 15s l'avvio dei worker sulla stessa GPU per evitare picchi di I/O e EGL
-START_STAGGER_SEC = 15
+MIN_FREE_VRAM_PER_EVAL_GB = 20.0    # 16 GB reali + ~4 GB margine picco caricamento/EGL
+GPU_POLL_INTERVAL_SEC = 30          # Controlla nvidia-smi ogni 30 secondi
+GPU_STABLE_CHECKS = 2               # 2 check consecutivi liberi (30s) per evitare falsi positivi tra due run
+VRAM_SETTLE_SEC = 45                # Attesa dopo l'avvio prima di far leggere la VRAM all'altro slot della stessa GPU
 
 # False = NON sovrascrive mai file esistenti: se esiste già evaluation_results_<tag>.json,
 #         aggiunge automaticamente un suffisso univoco con timestamp (_YYYYMMDD_HHMMSS).
@@ -65,39 +57,103 @@ class OnlineEvalModel:
 
 
 # ==============================================================================
-# 2. INSERISCI QUI I MODELLI DA VALUTARE STANOTTE
-#    Consiglio: metti prima il checkpoint #1 di tutti e 5 i modelli, poi i ckpt #2
+# 2. MODELLI DA VALUTARE
 # ==============================================================================
 MODELS_TO_EVALUATE: List[OnlineEvalModel] = [
     OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--58500_chkpt",
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--54000_chkpt",
         n_tasks=100,
         envs=("clean",)
     ),
     OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--40500_chkpt",
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--31500_chkpt",
         n_tasks=100,
         envs=("full_dr",)
     ),
     OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--40500_chkpt",
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--45000_chkpt",
         n_tasks=100,
         envs=("full_dr",)
     ),
     OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--44000_chkpt",
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--32000_chkpt",
         n_tasks=100,
         envs=("clean",)
     ),
     OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt",
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--40000_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--24000_chkpt",
         n_tasks=100,
         envs=("clean",)
     ),
     OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt",
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--40000_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--40000_chkpt",
         n_tasks=100,
         envs=("clean",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--24000_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--76500_chkpt",
+        n_tasks=100,
+        envs=("clean",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--31500_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--76500_chkpt",
+        n_tasks=100,
+        envs=("clean",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--58500_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt",
+        n_tasks=100,
+        envs=("clean",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--48000_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt",
+        n_tasks=100,
+        envs=("clean",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--52000_chkpt",
+        n_tasks=100,
+        envs=("clean",)
+    ),
+    OnlineEvalModel(
+        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--48000_chkpt",
+        n_tasks=100,
+        envs=("full_dr",)
     ),
 ]
 
@@ -193,8 +249,46 @@ def build_unique_eval_tag(
 
 
 # ==============================================================================
-# 4. ESECUZIONE JOB E WORKER LOOP SU CODA CONDIVISA
+# 4. ESECUZIONE JOB E WORKER DINAMICI SU VRAM
 # ==============================================================================
+def wait_for_gpu_slot(gpu_id: str, port: int, job_queue: queue.Queue) -> bool:
+    """
+    Attende in polling passivo finché la GPU non ha almeno MIN_FREE_VRAM_PER_EVAL_GB
+    per GPU_STABLE_CHECKS controlli consecutivi. Ritorna False se la coda si svuota.
+    """
+    consecutive_free = 0
+    announced_wait = False
+
+    while not job_queue.empty():
+        free_gb = get_gpu_free_vram_gb(gpu_id)
+        if free_gb is not None and free_gb >= MIN_FREE_VRAM_PER_EVAL_GB:
+            consecutive_free += 1
+            print(
+                f"[GPU {gpu_id} | :{port}] VRAM libera: {free_gb:.1f} GB "
+                f"(check {consecutive_free}/{GPU_STABLE_CHECKS} | coda: {job_queue.qsize()})"
+            )
+            if consecutive_free >= GPU_STABLE_CHECKS:
+                return True
+        else:
+            if consecutive_free > 0:
+                print(f"[GPU {gpu_id} | :{port}] VRAM tornata a {free_gb} GB (< {MIN_FREE_VRAM_PER_EVAL_GB:.0f} GB), reset check.")
+            elif not announced_wait:
+                free_str = f"{free_gb:.1f} GB" if free_gb is not None else "N/D"
+                print(
+                    f"[GPU {gpu_id} | :{port}] In attesa di VRAM libera "
+                    f"(attuale: {free_str}, richiesta: >= {MIN_FREE_VRAM_PER_EVAL_GB:.0f} GB)..."
+                )
+                announced_wait = True
+            consecutive_free = 0
+
+        for _ in range(GPU_POLL_INTERVAL_SEC):
+            if job_queue.empty():
+                return False
+            time.sleep(1)
+
+    return False
+
+
 def execute_single_job(
     job_idx: int,
     total_jobs: int,
@@ -204,8 +298,10 @@ def execute_single_job(
     port: int,
     skip_existing: bool,
     smoke_mode: bool = False,
+    admission_lock: Optional[threading.Lock] = None,
 ) -> dict:
     t0 = time.monotonic()
+    release_needed = admission_lock is not None
     try:
         cli_model_path, out_dir = resolve_model_dir(spec)
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -223,6 +319,9 @@ def execute_single_job(
 
         model_label = cli_model_path.name if cli_model_path else "zero_shot_openvla-7b"
         if should_skip:
+            if release_needed:
+                admission_lock.release()
+                release_needed = False
             print(f"[{job_idx}/{total_jobs}] [SKIP] {model_label} | env={env_mode} -> {result_json.name} già presente")
             return _summarize_json(model_label, env_mode, eval_tag, result_json, status="SKIPPED", elapsed=0.0)
 
@@ -253,9 +352,22 @@ def execute_single_job(
             f"    Env: {env_mode} | Episodi: {effective_tasks} | File: {result_json.name}"
         )
 
-        subprocess.run(cmd, cwd=str(THESIS_ROOT), env=env, check=True)
-        elapsed = time.monotonic() - t0
+        proc = subprocess.Popen(cmd, cwd=str(THESIS_ROOT), env=env)
 
+        # Mantiene il lock per GPU finché il processo non ha allocato la sua VRAM (~16 GB),
+        # così l'altro slot sulla stessa GPU legge la VRAM aggiornata prima di decidere se partire.
+        if release_needed:
+            deadline = time.monotonic() + VRAM_SETTLE_SEC
+            while time.monotonic() < deadline and proc.poll() is None:
+                time.sleep(1.0)
+            admission_lock.release()
+            release_needed = False
+
+        retcode = proc.wait()
+        if retcode != 0:
+            raise subprocess.CalledProcessError(retcode, cmd)
+
+        elapsed = time.monotonic() - t0
         if not result_json.is_file():
             raise RuntimeError(f"JSON non generato: {result_json}")
 
@@ -284,6 +396,9 @@ def execute_single_job(
             "status": f"FAILED: {exc}",
             "elapsed_sec": round(elapsed, 1),
         }
+    finally:
+        if release_needed:
+            admission_lock.release()
 
 
 def _summarize_json(model_label: str, env_mode: str, eval_tag: str, json_path: Path, status: str, elapsed: float) -> dict:
@@ -317,10 +432,10 @@ def _summarize_json(model_label: str, env_mode: str, eval_tag: str, json_path: P
     }
 
 
-def worker_loop(
+def dynamic_worker_loop(
     gpu_id: str,
     port: int,
-    initial_delay: float,
+    gpu_lock: threading.Lock,
     job_queue: queue.Queue,
     total_jobs: int,
     summaries: list[dict],
@@ -328,112 +443,69 @@ def worker_loop(
     skip_existing: bool,
     smoke_mode: bool,
 ) -> None:
-    """Ciclo worker: pesca job dalla coda condivisa finché non è vuota."""
-    if initial_delay > 0:
-        time.sleep(initial_delay)
-
-    while True:
-        try:
-            job_idx, spec, env_mode = job_queue.get_nowait()
-        except queue.Empty:
-            return
-
-        try:
-            res = execute_single_job(
-                job_idx, total_jobs, spec, env_mode, gpu_id, port, skip_existing, smoke_mode
-            )
-            with _summary_lock:
-                summaries.append(res)
-                summary_file.write_text(json.dumps(summaries, indent=4, ensure_ascii=False), encoding="utf-8")
-        finally:
-            job_queue.task_done()
-
-
-def gpu0_watcher_and_launcher(
-    job_queue: queue.Queue,
-    total_jobs: int,
-    summaries: list[dict],
-    summary_file: Path,
-    skip_existing: bool,
-) -> None:
     """
-    Monitora GPU 0 in background senza interferire con eventuali processi in corso.
-    Quando GPU 0 risulta libera (>= GPU0_MIN_FREE_GB) per GPU0_STABLE_CHECKS controlli
-    consecutivi E ci sono ancora job in coda, avvia automaticamente i worker su GPU 0.
+    Worker on-demand: acquisisce il lock della propria GPU, aspetta che ci siano almeno
+    MIN_FREE_VRAM_PER_EVAL_GB liberi, pesca un job solo quando c'è spazio reale e lo avvia.
     """
-    consecutive_free = 0
     while not job_queue.empty():
-        free_gb = get_gpu_free_vram_gb("0")
-        if free_gb is not None and free_gb >= GPU0_MIN_FREE_GB:
-            consecutive_free += 1
-            print(
-                f"[GPU 0 Watcher] GPU 0 libera ({free_gb:.1f} GB) — "
-                f"check {consecutive_free}/{GPU0_STABLE_CHECKS} (job rimanenti in coda: {job_queue.qsize()})"
-            )
-            if consecutive_free >= GPU0_STABLE_CHECKS:
-                remaining = job_queue.qsize()
-                if remaining == 0:
-                    return
-                n_to_spawn = min(len(DYNAMIC_GPU0_WORKERS), remaining)
-                chosen = DYNAMIC_GPU0_WORKERS[:n_to_spawn]
-                print("\n" + "=" * 76)
-                print(
-                    f"[GPU 0 Watcher] GPU 0 CONFERMATA LIBERA! Attivo {n_to_spawn} worker aggiuntivi "
-                    f"su GPU 0 (porte {[p for _, p in chosen]}) per i {remaining} job rimanenti!"
-                )
-                print("=" * 76 + "\n")
-
-                with ThreadPoolExecutor(max_workers=n_to_spawn) as pool:
-                    futs = [
-                        pool.submit(
-                            worker_loop,
-                            gpu_id,
-                            port,
-                            i * START_STAGGER_SEC,
-                            job_queue,
-                            total_jobs,
-                            summaries,
-                            summary_file,
-                            skip_existing,
-                            False,
-                        )
-                        for i, (gpu_id, port) in enumerate(chosen)
-                    ]
-                    for f in futs:
-                        f.result()
-                return
-        else:
-            if consecutive_free > 0:
-                print(f"[GPU 0 Watcher] GPU 0 tornata occupata ({free_gb} GB liberi), reset contatore.")
-            consecutive_free = 0
-
-        for _ in range(GPU0_POLL_INTERVAL_SEC):
+        gpu_lock.acquire()
+        lock_held = True
+        try:
             if job_queue.empty():
                 return
-            time.sleep(1)
+            if not wait_for_gpu_slot(gpu_id, port, job_queue):
+                return
+            try:
+                job_idx, spec, env_mode = job_queue.get_nowait()
+            except queue.Empty:
+                return
+
+            # Trasferisce la proprietà del lock a execute_single_job, che lo rilascerà dopo VRAM_SETTLE_SEC
+            lock_held = False
+            try:
+                res = execute_single_job(
+                    job_idx,
+                    total_jobs,
+                    spec,
+                    env_mode,
+                    gpu_id,
+                    port,
+                    skip_existing,
+                    smoke_mode,
+                    admission_lock=gpu_lock,
+                )
+                with _summary_lock:
+                    summaries.append(res)
+                    summary_file.write_text(json.dumps(summaries, indent=4, ensure_ascii=False), encoding="utf-8")
+            finally:
+                job_queue.task_done()
+        finally:
+            if lock_held:
+                gpu_lock.release()
 
 
 def main() -> None:
+    global MIN_FREE_VRAM_PER_EVAL_GB
     parser = argparse.ArgumentParser(
-        description="Batch orchestrator per online evaluation su GPU 1 con auto-claim di GPU 0 appena si libera."
+        description="Batch orchestrator dinamico: occupa gli slot su GPU 0 e GPU 1 man mano che si libera VRAM."
     )
     parser.add_argument(
         "--smoke_test",
         action="store_true",
-        help="Valida tutti i path e lancia 2 job paralleli da 1 episodio (clean + full_dr) su GPU 1, poi ripulisce.",
+        help="Valida tutti i path e lancia 1 job di test da 1 episodio appena c'è uno slot libero, poi ripulisce.",
     )
     parser.add_argument(
-        "--workers",
+        "--max_per_gpu",
         type=int,
-        default=len(PRIMARY_WORKERS),
+        default=2,
         choices=[1, 2],
-        help="Numero di worker primari su GPU 1 (default: 2).",
+        help="Numero massimo di worker paralleli per singola GPU (default: 2 -> max 4 totali).",
     )
     parser.add_argument(
-        "--auto_gpu0",
-        action=argparse.BooleanOptionalAction,
-        default=AUTO_CLAIM_GPU0,
-        help="Monitora GPU 0 e aggiunge 2 worker su GPU 0 appena si libera (default: True).",
+        "--min_free_gb",
+        type=float,
+        default=MIN_FREE_VRAM_PER_EVAL_GB,
+        help=f"Soglia minima di VRAM libera in GB per avviare una eval (default: {MIN_FREE_VRAM_PER_EVAL_GB}).",
     )
     parser.add_argument(
         "--skip_existing",
@@ -442,6 +514,8 @@ def main() -> None:
         help="Salta job se esiste già evaluation_results_<base_tag>.json completo.",
     )
     args = parser.parse_args()
+
+    MIN_FREE_VRAM_PER_EVAL_GB = args.min_free_gb
 
     if not MODELS_TO_EVALUATE:
         print("Nessun modello configurato in MODELS_TO_EVALUATE. Aggiungi i checkpoint nello script e rilancia.")
@@ -463,17 +537,19 @@ def main() -> None:
                 raise ValueError(f"Ambiente non valido '{env_mode}' (usa 'clean' o 'full_dr')")
             all_jobs.append((spec, env_mode))
 
-    free_gpu1 = get_gpu_free_vram_gb("1")
-    if free_gpu1 is not None:
-        print(f"[GPU 1 Check] VRAM libera: {free_gpu1:.1f} GB")
-        min_req = 38.0 if args.workers == 2 else 20.0
-        if free_gpu1 < min_req:
-            print(f"[ATTENZIONE] GPU 1 ha {free_gpu1:.1f} GB liberi (< {min_req:.0f} GB consigliati).")
+    # Seleziona al massimo `max_per_gpu` worker per ciascuna GPU
+    counts_per_gpu: dict[str, int] = {}
+    active_workers: list[tuple[str, int]] = []
+    for gpu_id, port in ALL_WORKERS:
+        if counts_per_gpu.get(gpu_id, 0) < args.max_per_gpu:
+            active_workers.append((gpu_id, port))
+            counts_per_gpu[gpu_id] = counts_per_gpu.get(gpu_id, 0) + 1
 
-    active_primary = PRIMARY_WORKERS[: args.workers]
+    gpu_locks = {gpu_id: threading.Lock() for gpu_id in counts_per_gpu}
+
     if args.smoke_test:
         first_spec = MODELS_TO_EVALUATE[0]
-        selected_jobs = [(first_spec, "clean"), (first_spec, "full_dr")][: args.workers]
+        selected_jobs = [(first_spec, first_spec.envs[0])]
     else:
         selected_jobs = all_jobs
 
@@ -488,27 +564,29 @@ def main() -> None:
         f"smoke_batch_{batch_id}.json" if args.smoke_test else f"online_batch_{batch_id}.json"
     )
 
-    use_gpu0_watcher = (not args.smoke_test) and args.auto_gpu0 and (total_jobs > len(active_primary))
-    mode_label = "SMOKE TEST (1 episodio/job + cleanup)" if args.smoke_test else f"BATCH NOTTURNO ({total_jobs} job)"
+    mode_label = "SMOKE TEST (1 episodio + cleanup)" if args.smoke_test else f"BATCH DINAMICO ({total_jobs} job)"
 
     print("=" * 76)
     print(f"AVVIO {mode_label}")
-    print(f"  Worker attivi subito : {len(active_primary)} su GPU 1 (porte {[p for _, p in active_primary]})")
-    print(f"  Auto-claim GPU 0     : {'ATTIVO (aggiungerà 2 worker su :8002/:8003 appena libera)' if use_gpu0_watcher else 'DISATTIVO'}")
+    for gpu_id in sorted(counts_per_gpu):
+        free_gb = get_gpu_free_vram_gb(gpu_id)
+        ports = [p for g, p in active_workers if g == gpu_id]
+        free_str = f"{free_gb:.1f} GB" if free_gb is not None else "N/D"
+        print(f"  GPU {gpu_id} (porte {ports}) -> VRAM libera attuale: {free_str}")
+    print(f"  Soglia avvio slot    : >= {MIN_FREE_VRAM_PER_EVAL_GB:.1f} GB liberi (x{GPU_STABLE_CHECKS} check)")
     print(f"  Riepilogo master     : {summary_file}")
     print("=" * 76)
 
     t0_batch = time.monotonic()
     summaries: list[dict] = []
 
-    max_threads = len(active_primary) + (1 if use_gpu0_watcher else 0)
-    with ThreadPoolExecutor(max_workers=max_threads) as executor:
+    with ThreadPoolExecutor(max_workers=len(active_workers)) as executor:
         futures = [
             executor.submit(
-                worker_loop,
+                dynamic_worker_loop,
                 gpu_id,
                 port,
-                i * START_STAGGER_SEC,
+                gpu_locks[gpu_id],
                 job_queue,
                 total_jobs,
                 summaries,
@@ -516,19 +594,8 @@ def main() -> None:
                 args.skip_existing,
                 args.smoke_test,
             )
-            for i, (gpu_id, port) in enumerate(active_primary)
+            for gpu_id, port in active_workers
         ]
-        if use_gpu0_watcher:
-            futures.append(
-                executor.submit(
-                    gpu0_watcher_and_launcher,
-                    job_queue,
-                    total_jobs,
-                    summaries,
-                    summary_file,
-                    args.skip_existing,
-                )
-            )
         for fut in futures:
             fut.result()
 

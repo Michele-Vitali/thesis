@@ -368,6 +368,29 @@ def main() -> int:
     for rank, rec in enumerate(ranked, start=1):
         rec["cross_rank"] = rank
 
+    # Compute the top-N checkpoints for each individual evaluation source.
+    top_per_source: dict[str, list[dict[str, Any]]] = {}
+    for group in ("clean", "full_dr", "wandb"):
+        candidates = [r for r in records.values() if r.get(f"{group}_rank") is not None]
+        if candidates:
+            candidates.sort(
+                key=lambda r: (
+                    r[f"{group}_rank"],
+                    r["cross_score"] if r.get("cross_score") is not None else float("inf"),
+                    r["step"],
+                )
+            )
+            top_per_source[group] = [
+                {
+                    "rank_in_source": idx,
+                    "step": r["step"],
+                    "source_rank": r[f"{group}_rank"],
+                    "cross_rank": r.get("cross_rank"),
+                    "cross_score": r.get("cross_score"),
+                }
+                for idx, r in enumerate(candidates[: args.top], start=1)
+            ]
+
     # Identify non-numeric entries such as best_chkpt as aliases when their
     # offline clean metrics exactly match a numeric checkpoint.
     numeric_clean = [r for r in clean_parsed if r["step"] is not None]
@@ -435,7 +458,9 @@ def main() -> int:
             "wandb_primary_metrics": list(WANDB_PRIMARY_METRICS.keys()),
             "weights": weights,
             "max_step_gap": args.max_step_gap,
+            "top": args.top,
         },
+        "top_per_source": top_per_source,
         "ranked_checkpoints": [
             {"rank": r["cross_rank"], "step": r["step"], "cross_score": r["cross_score"],
              "clean_rank": r.get("clean_rank"), "full_dr_rank": r.get("full_dr_rank"),
@@ -479,15 +504,18 @@ def main() -> int:
               f"{fmt(rec.get('wandb_rank')):>8} | {fmt(wm.get('val_l1_loss')):>8} | "
               f"{fmt(wm.get('val_action_accuracy'))}")
 
-    # Also show the best checkpoint from each available evaluation source. This
-    # helps keep a strong clean-generalization candidate in the shortlist when
-    # W&B validation and clean offline evaluation favor different checkpoints.
-    print("\nMIGLIORI PER SINGOLA FONTE")
+    # Also show the top-N checkpoints from each available evaluation source. This
+    # helps keep strong domain-specific candidates in the shortlist when W&B
+    # validation, clean offline, and full-DR offline favor different checkpoints.
+    print(f"\nMIGLIORI PER SINGOLA FONTE (top {args.top})")
     for group in ("clean", "full_dr", "wandb"):
-        candidates = [r for r in ranked if r.get(f"{group}_rank") is not None]
-        if candidates:
-            best = min(candidates, key=lambda r: r[f"{group}_rank"])
-            print(f"{group:>8}: step {best['step']} (rank {best[f'{group}_rank']:.2f})")
+        entries = top_per_source.get(group)
+        if entries:
+            formatted = ", ".join(
+                f"#{e['rank_in_source']} step {e['step']} (rank {e['source_rank']:.2f})"
+                for e in entries
+            )
+            print(f"{group:>8}: {formatted}")
 
     if report["warnings"]:
         print("\nNOTE")
