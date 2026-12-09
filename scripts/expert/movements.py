@@ -20,15 +20,7 @@ class OSCMovementController:
     OSC_POSITION_OUTPUT_MAX = np.asarray(settings.osc_config["output_max"][:3], dtype=float)
     OSC_ROTATION_OUTPUT_MAX = np.asarray(settings.osc_config["output_max"][3:], dtype=float)
 
-    # ------------------------------------------------------------------
-    # Gripper tuning constants.
-    # Each one can be overridden from the 'settings' file; the defaults are used otherwise.
-    # ------------------------------------------------------------------
-
-    # Max finger joint change (rad) between two steps for the jaws to be considered "not moving".
-    # Tune it from the logged finger deltas (set settings.gripper_debug = True): it must sit above the
-    # contact jitter and below the real closing speed.
-    GRIPPER_FINGER_THRESHOLD = float(getattr(settings, "gripper_finger_threshold", 1e-2))
+    # Grab the constants' values form the settings file, otherwise fallback to the default values.
 
     # Finger joint |qpos| above which the gripper is considered fully open.
     GRIPPER_OPEN_QPOS_THRESHOLD = float(getattr(settings, "gripper_open_qpos_threshold", 0.5236))
@@ -43,21 +35,8 @@ class OSCMovementController:
     # because a settled closed-jaw frame is indistinguishable from the first Lift frame.
     GRIPPER_RELEASE_SETTLED_FRAMES = int(getattr(settings, "gripper_release_settled_frames", 1))
 
-    # Print one line per gripper step (finger delta, no-op flag, recorded flag).
-    GRIPPER_DEBUG = bool(getattr(settings, "gripper_debug", False))
-
-    # ------------------------------------------------------------------
-    # Grasp orientation tuning.
-    # A parallel-jaw gripper has a 180 degree symmetry. Use 90 only for a cube.
-    # ------------------------------------------------------------------
+    # Our gripper has a 180-degree symmetry.
     GRASP_YAW_SYMMETRY_DEG = float(getattr(settings, "grasp_yaw_symmetry_deg", 180.0))
-
-    # Extra yaw (deg) added to the object yaw. Set it to 90 if the jaws end up closing across the
-    # LONG side of the box instead of the short one.
-    GRASP_YAW_OFFSET_DEG = float(getattr(settings, "grasp_yaw_offset_deg", 0.0))
-
-    # Used only if the real joint ranges cannot be read from the simulation.
-    FALLBACK_JOINT_LIMITS = [2.96, 1.91, 2.0, 2.95, 2.0, 2.96]
 
     def __init__(self, env: SingleArmEnv, gripper_state: float = 1.0, recorder = None):
         """Initalizes an OSCMovementController.
@@ -750,10 +729,5 @@ class OSCMovementController:
 
             previous_action = actual_action.copy()
             previous_finger_delta = finger_delta
-
-        #print(
-         #   f"[GRIPPER] target={target} | success={success} | steps={steps} | "
-          #  f"recorded={recorded_steps} | skipped={skipped_steps}"
-        #)
 
         return (success, steps)

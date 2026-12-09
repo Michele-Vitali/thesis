@@ -23,28 +23,26 @@ import random
 from scipy.stats import qmc
 from scipy.spatial.transform import Rotation as R
 
-current_seed = None
-
-def set_global_seed(seed: int):
-    # First set the randomization seed for reproducibility!
-    random.seed(seed)
-    np.random.seed(seed)
-    global current_seed
-    current_seed = seed
-
-def get_global_seed() -> int:
-    if current_seed is None:
-        raise ValueError("Global seed not initialized yet!")
-    else:
-        return current_seed
-
 def generate_sobol_conditions(n_samples: int, seed: int) ->list[dict]:
+    """Generates 'n_samples' sobol-randomized environment conditions given an initial randomization seed.
+
+    Args:
+        n_samples (int): The number of conditions we want to generate.
+        seed (int): The starting randomization seed to use.
+
+    Raises:
+        RuntimeError: Raised if the generation of 'n_sample' conditions reveals to be impossible.
+
+    Returns:
+        list[dict]: The list of sobo-randomized environment conditions.
+    """
 
     sampler = qmc.Sobol(d=6, scramble=True, seed=seed)
-    # Potenza di 2 abbastanza ampia da compensare gli scarti nella zona centrale vietata
+    # Choose a number of samples to generate in the power of 2.
     m = max(12, int(np.ceil(np.log2(max(n_samples * 12, 1)))))
     raw_u = sampler.random_base2(m=m)
 
+    # Some task-specific values.
     table_half_width = settings.table_width / 2.0
     table_top_z = settings.table_height + 0.025  # 0.05 / 2 in TableArena
     robot_xy = np.array([-settings.rob_x, 0.0])
@@ -52,32 +50,33 @@ def generate_sobol_conditions(n_samples: int, seed: int) ->list[dict]:
 
     conditions = []
     for u in raw_u:
-        # 1. Dimensioni 3D (half-sizes)
+        # 1. Randomize object dimensions.
         half_sizes = settings.object_half_size_min + u[3:6] * (
             settings.object_half_size_max - settings.object_half_size_min
         )
         obj_radius = float(np.hypot(half_sizes[0], half_sizes[1]))
 
-        # 2. Posizione planare (x, y) dentro table_bounds con margine per ingombro oggetto
+        # 2. Randomize object position.
         x = -table_half_width + u[0] * (2.0 * table_half_width)
         y = -table_half_width + u[1] * (2.0 * table_half_width)
 
+        # Check if the object is withing the table boundaries.
         if abs(x) + obj_radius > table_half_width or abs(y) + obj_radius > table_half_width:
             continue
 
         xy = np.array([x, y])
 
-        # Vincolo anello radiale raggiungibile dal robot
+        # Ensure the obejct is spawned within the robot's radial range.
         dist_robot = float(np.linalg.norm(xy - robot_xy))
         if not (settings.radial_range[0] + obj_radius <= dist_robot <= settings.radial_range[1] - obj_radius):
             continue
 
-        # Vincolo zona centrale vietata (drop point)
+        # Check the object is not spawned within the forbidden zone.
         #dist_drop = float(np.linalg.norm(xy - forbidden_xy))
         #if dist_drop < settings.forbidden_spawning_radius + obj_radius:
             #continue
 
-        # 3. Orientamento yaw [-pi, pi] -> quaternione MuJoCo [w, x, y, z]
+        # 3. Randomize yaw orientation [-pi, pi] -> To a MuJoCo quaternion [w, x, y, z]
         yaw = -np.pi + u[2] * (2.0 * np.pi)
         quat_wxyz = R.from_euler("z", yaw).as_quat(scalar_first=True)
 
@@ -87,24 +86,27 @@ def generate_sobol_conditions(n_samples: int, seed: int) ->list[dict]:
             "init_obj_quat": quat_wxyz.tolist(),
         })
 
+        # Early stop if we already generated enough conditions.
         if len(conditions) == n_samples:
             break
 
+    # Raise an error if the number of generated conditions is less than the requested number of samples.
     if len(conditions) < n_samples:
         raise RuntimeError(f"Generate solo {len(conditions)}/{n_samples} condizioni valide.")
 
-    # Mescola l'ordine di presentazione senza alterare la copertura dello spazio 6D
+    # Shuffle th representation order without altering the 6D space coverage.
     rng = np.random.default_rng(seed)
     rng.shuffle(conditions)
     return conditions
 
-def main():
+def prepare_env(joint_config: dict, osc_config: dict, init_cond: dict):
+    env = create_randomized_env(joint_config, init_cond)
+    prepare_episode(env, joint_config, osc_config)
+
+    return env
+
+def init():
     target_seed = settings.base_env_rand_collect_seed
-    set_global_seed(target_seed)
-
-    # Load our custom OSC_POSE controller!
-    install_prob3_custom_osc()
-
     # Load the controllers
     joint_config = load_controller_config(default_controller="JOINT_POSITION")
     osc_config = load_controller_config(default_controller="OSC_POSE")
@@ -116,8 +118,11 @@ def main():
     record = bool(settings.record)
     recorder = HDF5Recorder() if record else NullRecorder()
 
-    # Create the env
-    
+    return (target_seed, joint_config, osc_config, record, recorder)
+
+def main():
+
+    target_seed, joint_config, osc_config, record, recorder = init()
 
     try:
         task_loop = True
@@ -142,13 +147,8 @@ def main():
                 if cond_id >= len(sobol_conditions):
                     sobol_conditions.extend(generate_sobol_conditions(pool_size, target_seed + n_simulated_tasks))
 
-                current_seed = target_seed + n_simulated_tasks
-                set_global_seed(current_seed)
-                env = create_randomized_env(joint_config, sobol_conditions[cond_id])
-                prepare_episode(env, joint_config, osc_config)
-                #print(type(env.robots[0].controller))
-                configure_task(env)
-                (error, steps) = execute_task(successes, env, recorder, record)
+                env = prepare_env(joint_config, osc_config, sobol_conditions[cond_id])
+                (error, steps) = execute_task(successes, env, target_seed, recorder, record)
                 success = check_task_success(error)
 
                 # We append the tuple to the results list
@@ -159,6 +159,7 @@ def main():
                     successes += 1
                     cond_id += 1
                     retries = 0
+                    target_seed += 1
                 else:
                     retries += 1
                     if retries >= max_retries_per_condition:
@@ -176,10 +177,6 @@ def main():
 
             # Print the debug report
             print_final_report(successes, n_simulated_tasks, total_retries, recorder, results)
-
-            # Menu code...
-            choice = input("Want to repeat the tasks? (Y/N): ")
-            task_loop = choice.upper() == "Y"
 
     except KeyboardInterrupt:
         # Make the user understand he killed the process...
@@ -221,7 +218,7 @@ def check_task_success(error_norm: float) -> bool:
 
     return success
 
-def execute_task(task_number: int, env: "SingleArmEnv", recorder: HDF5Recorder, record: bool = True) -> tuple[float, int]:
+def execute_task(task_number: int, env: "SingleArmEnv", rand_seed: int, recorder: HDF5Recorder, record: bool = True) -> tuple[float, int]:
     """Actually executes the task by calling the correct functions in the movements controller.
 
     Args:
@@ -238,7 +235,7 @@ def execute_task(task_number: int, env: "SingleArmEnv", recorder: HDF5Recorder, 
     print(f"[Task - {task_number}]")
 
     # The final placing error and number of steps of our simulations are returned
-    error, steps = pick_and_place_task(env, record=record, recorder=recorder)
+    error, steps = pick_and_place_task(env, rand_seed=rand_seed, record=record, recorder=recorder)
 
     return (error, steps)
     
@@ -249,6 +246,7 @@ def print_final_report(n_successes: int, n_total_tasks: int, total_retries: int,
     Args:
         n_successes (int): The number of successes we achieved.
         n_total_tasks (int): The number of total tasks we simulated.
+        total_retries (int): The number of retries we had to do to achieve the 'n_successes' successes.
         recorder (HDF5Recorder): The HDF5 recorder.
         results (list[tuple[float, int]]): A list of 'n_total_tasks' tuples, where each tuple contains the final error norm of the executed task and the number of total steps it has lasted.
     """
@@ -277,30 +275,13 @@ def print_final_report(n_successes: int, n_total_tasks: int, total_retries: int,
     print(f"Average final error from the drop point: {average_err: 0.5f}")
     print(f"Average number of steps per episode: {average_steps: 0.5f}")
 
-
-def configure_task(env: "SingleArmEnv"):
-    """    
-    Prepares the task for the simulation.
-
-    Args:
-        env (SingleArmEnv): The simulation environment.
-    """
-
-    '''# Grab the model instance.
-    model = env.sim.model
-
-    # Modify the camera FOV
-    camera_id = model.camera_name2id(settings.dataset_camera_name)
-    #model.cam_fovy[camera_id] = settings.dataset_camera_fovy'''
-
-    env.sim.forward()
-
 def create_randomized_env(config: dict | None, init_conditions: dict | None = None) -> DomainRandomizationWrapper:
     """This function creates and initializes the simulation environment with the configurations chosen in the 'settings' file.
         In particular we also use a DomainRandomizationWrapper which wraps our robosuite environment and applies the Domain Randomization features to it.
 
     Args:
         config (dict): The environment's configuration dictionary.
+        init_conditions (dict, optional): The initial conditions to use for the environment. Defaults to None.
 
     Returns:
         DomainRandomizationWrapper: The environment with the Domain Randomization active.
@@ -314,11 +295,11 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
         env_name=settings.env_name,
         robots=settings.robot,
         gripper_types=settings.gripper_types,
-        has_renderer=settings.render_on_screen, # On-screen renderer, usefule for debug, but slow for dataset gathering...
+        has_renderer=settings.render_on_screen, # On-screen renderer, useful for debug, but slow for dataset gathering...
         has_offscreen_renderer=True, # Necessary for the dataset!
         use_camera_obs=True, # Also for dataset...
-        render_camera=settings.dataset_external_camera_name,    # De-comment this line to see the simulation from the wrist camera
-        camera_names=settings.dataset_camera_names, # Note: We changed the value to the list of cameras!
+        render_camera=settings.dataset_external_camera_name,
+        camera_names=settings.dataset_camera_names,
         camera_heights=settings.dataset_image_height,
         camera_widths=settings.dataset_image_width,
         camera_depths=False,
@@ -329,13 +310,6 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
         reward_shaping=True, # Not useful in our case but had implemented it anyway...
         init_conditions=init_conditions,
     )
-
-    """
-    # Place the robot in the intial pose defined in the settings file (empirically and theoretically found!)
-    robot_init_qpos = np.asarray(env.robots[0].init_qpos, dtype=float).copy()
-    robot_init_qpos[:6] = np.asarray(settings.starting_pose, dtype=float)
-    env.robots[0].init_qpos = (robot_init_qpos)
-    """
 
     # We use domain randomization to create a more robust dataset
     env = DomainRandomizationWrapper(
@@ -371,17 +345,6 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
     )
     env.reset()
 
-    '''
-    # Enable shadows
-    model = env.sim.model
-    if model.nlight > 0:
-        model.light_castshadow[:] = int(settings.camera_shadows)
-        active_lights = model.light_active.astype(bool)
-
-        model.light_ambient[active_lights] = settings.camera_shadow_ambient
-        model.light_diffuse[active_lights] = settings.camera_shadow_diffuse
-    '''
-
     # Disable the rangefinders rays...
     offscreen_context = getattr(env.sim, "_render_context_offscreen", None)
 
@@ -392,58 +355,7 @@ def create_randomized_env(config: dict | None, init_conditions: dict | None = No
 
     return env
 
-
-def debug_wrist_camera(env, label=""):
-    model = env.sim.model
-    data = env.sim.data
-
-    env.sim.forward()
-
-    obj = env.objects[0]
-    obj_id = model.body_name2id(obj.root_body)
-    obj_pos = data.body_xpos[obj_id].copy()
-
-    for cam_id in range(model.ncam):
-        cam_name = model.camera_id2name(cam_id)
-
-        if "wristview" not in cam_name:
-            continue
-
-        parent_id = int(model.cam_bodyid[cam_id])
-        parent_name = model.body_id2name(parent_id)
-
-        cam_pos = data.cam_xpos[cam_id].copy()
-
-        rotation = data.cam_xmat[cam_id].reshape(3, 3)
-
-        # MuJoCo cameras look along local -Z.
-        forward = -rotation[:, 2]
-
-        to_object = obj_pos - cam_pos
-        distance = np.linalg.norm(to_object)
-        to_object /= max(distance, 1e-8)
-
-        angle = np.degrees(
-            np.arccos(
-                np.clip(
-                    np.dot(forward, to_object),
-                    -1.0, 1.0
-                )
-            )
-        )
-
-        print(f"\n[WRIST CAMERA] {label}")
-        print("Camera:", cam_name)
-        print("Attached body:", parent_name)
-        print("Camera XYZ:", np.round(cam_pos, 4))
-        print("Object XYZ:", np.round(obj_pos, 4))
-        print("Viewing direction:", np.round(forward, 4))
-        print("Angle to object:", round(angle, 2), "deg")
-
-        return cam_pos
-
-
-def pick_and_place_task(env: "SingleArmEnv", recorder: HDF5Recorder, record: bool = True) -> tuple[float, int]:
+def pick_and_place_task(env: "SingleArmEnv", rand_seed: int,recorder: HDF5Recorder, record: bool = True) -> tuple[float, int]:
     """This function executes the pick and place tas.
 
     Args:
@@ -484,7 +396,7 @@ def pick_and_place_task(env: "SingleArmEnv", recorder: HDF5Recorder, record: boo
 
             # If the action was successfull we save it...
             if error is not None and error <= settings.phase_tolerances['drop'][0]:
-                recorder.save_episode(get_global_seed())
+                recorder.save_episode(rand_seed)
             else:
                 recorder.discard_episode()
     except Exception:
@@ -544,17 +456,11 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     # Total steps for debug/report
     total_steps = 0
 
-    CROP = {"top": 0.0, "bottom": 0.0, "left": 0.0, "right": 0.0}
-
-    save_frame_pdf(env, "docs_data/images/phases/homing_example.pdf", crop=CROP)
-
     # Move over the object.
     recorder.phase = "approach"
     tol_p, tol_r = settings.phase_tolerances['approach']
     done, steps = movements_ctrl.move_robot_to_position(above_object_pos, quat, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['approach'], rotation_gain=settings.gains['rotation']['align'])
     total_steps += steps
-    save_frame_pdf(env, "docs_data/images/phases/approach_example.pdf", crop=CROP)
-
     if not done:
         print(f"OSC failed during approach. [Steps: {steps}]")
         return (None, total_steps)
@@ -564,9 +470,6 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     tol_p, tol_r = settings.phase_tolerances['descend']
     done, steps = movements_ctrl.move_robot_to_position(grasp_pos, quat, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['descend'])
     total_steps += steps
-    save_frame_pdf(env, "docs_data/images/phases/descend_example.pdf", crop=CROP)
-
-
     if not done:
         print(f"OSC failed during grasp descent. [Steps: {steps}]")
         return (None, total_steps)
@@ -575,10 +478,6 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     recorder.phase = "grasp"
     done, steps = movements_ctrl.set_gripper(target=0.0, record=record, obj=obj)
     total_steps += steps
-    save_frame_pdf(env, "docs_data/images/phases/grasp_example.pdf", crop=CROP)
-
-    #print(f"Closing steps: {steps}")
-
     if not done:
         print(f"OSC failed while closing the gripper. [Steps: {steps}]")
         return (None, total_steps)
@@ -589,7 +488,6 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     tol_p, tol_r = settings.phase_tolerances['lift']
     done, steps = movements_ctrl.move_robot_to_position(transport_pos, quat, payload_compensation=True, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, record=record, position_gain=settings.gains['position']['lift'])
     total_steps += steps
-    save_frame_pdf(env, "docs_data/images/phases/lift_example.pdf", crop=CROP)
     if not done:
         print(f"OSC failed during vertical lift. [Steps: {steps}]")
         return (None, total_steps)
@@ -604,26 +502,15 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     tol_p, tol_r = settings.phase_tolerances['transport']
     done, steps = movements_ctrl.move_robot_to_position(above_drop_pos, payload_compensation=True, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['transport'], rotation_gain=settings.gains['rotation']['align'])
     total_steps += steps
-    save_frame_pdf(env, "docs_data/images/phases/transport_example.pdf", crop=CROP)
     if not done:
         print(f"OSC failed during transport. [Steps: {steps}]")
         return (None, total_steps)
-
-    # Now just align the cube!
-    #recorder.phase = "align"
-    #done, steps = movements_ctrl.move_robot_to_position(above_drop_pos, payload_compensation=True, record=record, position_tolerance=transport_tol, rotation_tolerance_deg=rotation_tol, rotation_gain=settings.gains['rotation']['align'])
-    #total_steps += steps
-
-    #if not done:
-        #print("OSC failed during alignment.")
-        #return (None, total_steps)
 
     # Descend to drop position.
     recorder.phase = "lower"
     tol_p, tol_r = settings.phase_tolerances['lower']
     done, steps = movements_ctrl.move_robot_to_position(drop_pos, record=record, position_tolerance=tol_p, rotation_tolerance_deg=tol_r, position_gain=settings.gains['position']['lower'])
     total_steps += steps
-    save_frame_pdf(env, "docs_data/images/phases/lower_example.pdf", crop=CROP)
     if not done:
         print(f"OSC failed during drop descent. [Steps: {steps}]")
         return (None, total_steps)
@@ -632,10 +519,6 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     recorder.phase = "release"
     done, steps = movements_ctrl.set_gripper(target=1.0, record=record, obj=obj)
     total_steps += steps
-    save_frame_pdf(env, "docs_data/images/phases/release_example.pdf", crop=CROP)
-
-    #print(f"Opening steps: {steps}")
-
     if not done:
         print(f"OSC failed while opening the gripper. [Steps: {steps}]")
 
@@ -646,32 +529,6 @@ def pick_and_place_action(env: "SingleArmEnv", obj, pos: np.ndarray, quat: np.nd
     print(f"Final error between drop point ad actual position: {center_error: .5f}m")
 
     return (center_error, total_steps)
-
-import os
-from PIL import Image
-
-def save_frame_pdf(env, path, crop=None):
-    """Save the current external-camera frame as a PDF, optionally cropped.
-
-    Args:
-        env: robosuite env.
-        path (str): output path, e.g. "images/chapter_04/traj_01_approach.pdf".
-        crop (dict|None): fractional crop {"top","bottom","left","right"} in [0,1).
-    """
-    img = env._get_observations(force_update=True)[settings.dataset_external_camera_observation_key]
-    img = np.flipud(img)  # MuJoCo renders origin at bottom-left
-
-    if crop is not None:
-        h, w = img.shape[:2]
-        t = int(crop.get("top", 0.0) * h)
-        b = int(crop.get("bottom", 0.0) * h)
-        l = int(crop.get("left", 0.0) * w)
-        r = int(crop.get("right", 0.0) * w)
-        img = img[t:h - b, l:w - r]
-
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    Image.fromarray(img).save(path, "PDF", resolution=300.0)
-
 
 if __name__ == "__main__":
     main()
