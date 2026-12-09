@@ -59,11 +59,6 @@ class CustomTask(SingleArmEnv):
             table_offset=(0, 0, settings.table_height)
         )
 
-        '''
-        floor_geom = self.mujoco_arena.floor
-        floor_geom.attrib.pop("material", None)
-        floor_geom.set("rgba", "0.7 0.7 0.7 1.0")
-        '''
         # Set the origin of the arena in the origin of the world.
         self.mujoco_arena.set_origin([0.0, 0.0, 0.0])
 

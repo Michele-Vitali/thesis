@@ -30,9 +30,6 @@ class OSCMovementController:
     RELEASE_STABLE_STEPS = int(getattr(settings, "gripper_release_stable_steps", 7))
     FINGER_SETTLE_STEPS = int(getattr(settings, "gripper_finger_settle_steps", 3))
 
-    # Settled (identical) frames still recorded after the jaws stopped, when OPENING.
-    # Keeping 1 teaches the policy to stay still once the task is done. Closing never keeps any,
-    # because a settled closed-jaw frame is indistinguishable from the first Lift frame.
     GRIPPER_RELEASE_SETTLED_FRAMES = int(getattr(settings, "gripper_release_settled_frames", 1))
 
     # Our gripper has a 180-degree symmetry.
@@ -276,8 +273,8 @@ class OSCMovementController:
 
         Note: Only the object's yaw is preserved. Roll and pitch are discarded so that the gripper remains perpendicular to the table.
 
-        The candidates are spaced by GRASP_YAW_SYMMETRY_DEG (180 degrees for a parallel-jaw gripper,
-        90 only for a cube) and shifted by GRASP_YAW_OFFSET_DEG. The closest one to the current EEF rotation is chosen.
+        The candidates are spaced by GRASP_YAW_SYMMETRY_DEG (180 degrees for a parallel-jaw gripper). 
+        The closest one to the current EEF rotation is chosen.
 
         Args:
             object_quat (np.ndarray, optional): The object's quaternion. Defaults to None.

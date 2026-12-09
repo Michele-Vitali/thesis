@@ -12,16 +12,4 @@ def to_dataset_image(raw: np.ndarray) -> np.ndarray:
 
     img = np.flipud(img)
 
-
-    '''
-    x0f, y0f, sf = settings.dataset_crop
-    h, w = img.shape[:2]
-    s, x0, y0 = int(round(sf * w)), int(round(x0f * w)), int(round(y0f * h))
-    img = np.ascontiguousarray(img[y0:y0 + s, x0:x0 + s])
-
-    out = Image.fromarray(img).resize(
-        (settings.dataset_image_width, settings.dataset_image_height), Image.LANCZOS)
-    return np.ascontiguousarray(np.asarray(out))
-    '''
-
     return np.ascontiguousarray(img)

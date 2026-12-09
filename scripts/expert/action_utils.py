@@ -19,19 +19,4 @@ def process_osc_action(raw_action: np.ndarray, previous_action: np.ndarray = Non
     # 3. Discretize gripper action.
     action[-1] = 1.0 if action[-1] >= 0.5 else 0.0
 
-    '''
-    This is robot controller's work, not my pipeline's!
-
-    # 4. Smoothing / Ramp.
-    delta = action - previous_action
-    
-    # Limit the variation on the first 6 DoF.
-    delta[:6] = np.clip(delta[:6], -settings.max_action_delta, settings.max_action_delta)
-    
-    actual_action = previous_action + delta
-    
-    # Gripper does not get smoothed.
-    actual_action[-1] = action[-1] 
-    '''
-
     return action
