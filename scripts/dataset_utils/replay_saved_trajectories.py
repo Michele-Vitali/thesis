@@ -2,19 +2,18 @@ import argparse
 import time
 from pathlib import Path
 
-import scripts.expert.custom_env as custom_env
-import scripts.expert.custom_robot as custom_robot
-
 import h5py
 import mujoco
 import numpy as np
 import robosuite as suite
-import scripts.expert.settings as settings
-from scripts.expert.custom_osc import install_prob3_custom_osc
-from scripts.expert.homing import prepare_episode
 from robosuite.controllers import load_controller_config
 from robosuite.environments.manipulation.single_arm_env import SingleArmEnv
-from scripts.expert.switch_controller import switch_arm_controller
+
+import scripts.expert.custom_env as custom_env
+import scripts.expert.custom_robot as custom_robot
+from scripts.expert import settings
+from scripts.expert.homing import prepare_episode
+
 
 def get_init_conditions(hdf5_path: Path, demo_name, osc_config: dict | None = None) -> dict:
     initial_conditions = {
@@ -73,9 +72,6 @@ def main():
     parser.add_argument("--hdf5", type=str, required=True, help="Path al file HDF5 per riprodurre le traiettorie esatte")
     parser.add_argument("--max_demos", type=int, default=5, help="Numero di episodi da testare in overfit")
     args = parser.parse_args()
-
-    # 1. Initialize our custom OSC_POSE controller.
-    #install_prob3_custom_osc()
 
     # 2. Grab the controllers' configurations.
     joint_config = load_controller_config(default_controller="JOINT_POSITION")
@@ -154,16 +150,13 @@ def execute_task(env: "SingleArmEnv", action_sequence: np.ndarray) -> tuple[floa
     
     total_steps = 0
     error = 1.0
-    last_pos = np.zeros(3)
-    iterations = 0
-
     max_steps = action_sequence.shape[0]
 
     for step_idx in range(max_steps):
         # Extract the exact action logged during dataset creation
         action = action_sequence[step_idx]
 
-        next_obs, _, _, _ = env.step(action)
+        _, _, _, _ = env.step(action)
         env.render()
 
         total_steps += 1
@@ -173,9 +166,6 @@ def execute_task(env: "SingleArmEnv", action_sequence: np.ndarray) -> tuple[floa
             obj = env.objects[0]
             body_id = env.sim.model.body_name2id(obj.root_body)
             obj_xy = env.sim.data.body_xpos[body_id][:2]
-            obj_pos = env.sim.data.body_xpos[body_id][:3]
-            if iterations == 0:
-                last_pos = obj_pos
             target_xy = np.asarray(settings.drop_point, dtype=float)[:2]
             error = float(np.linalg.norm(obj_xy - target_xy))
 

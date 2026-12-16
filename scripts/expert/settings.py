@@ -1,3 +1,7 @@
+"""
+File for various variables and constants used in our project.
+"""
+
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +17,6 @@ base_env_rand_collect_seed = 32000  # Base dataset: 10000, Lighting dataset: 150
 base_env_rand_test_seed = 70000
 
 # Environment variables
-max_reachable_x = 0.55 # It is 60cm, but we take a margin and set it to 55cm
 rob_x = 0.45 # It is a minimum of 29cm, taking a margin of 1cm...
 table_width = 0.30 # We make a bigger table than reachable, then define a suitable spawning algorithm!
 robot_position = np.array([-rob_x, 0.0, 0.0])
@@ -24,8 +27,6 @@ object_half_size_min = 0.018
 object_half_size_max = 0.035
 
 max_object_height = 2.0 * object_half_size_max
-
-recreate_env_every = 5
 
 # Object spawning variables
 forbidden_spawning_pos = (0.0, 0.0) # As it is the drop point!
@@ -65,10 +66,6 @@ perturbation_burst_min_steps = 2
 perturbation_burst_max_steps = 4
 perturbation_phase_probability = 0.50
 
-gripper_transition_seconds = 1.0
-
-expert_max_segment_seconds = 20.0
-
 # Integral Z payload compensation
 z_integral_gain = 0.14
 z_integral_limit = 0.025
@@ -78,7 +75,6 @@ z_integral_action_limit = 0.09
 # After some testing we found out that some ideal z values are:
 maximum_transport_z = 0.195
 transport_bottom_clearance = max_object_height
-initial_lift_clearance = 0.010
 pregrasp_top_clearance = 0.015
 
 # Central drop point
@@ -122,12 +118,6 @@ def compute_camera_quat(camera_target: np.ndarray, camera_pos: np.ndarray) -> np
     return np.asarray(quat)
 
 camera_quat = np.array(compute_camera_quat(camera_target, camera_pos))
-
-# Rendering
-camera_shadows = True
-camera_shadow_ambient = 0.35
-camera_shadow_diffuse = 0.45
-camera_light_pos = np.array([-0.20, -0.35, 0.55])
 
 # Starting pose for the robot sim
 starting_pose = np.array([0.0, 0.0, 1.5, 0.0, 1.8, 0.0]) # Top-down grasp
@@ -178,23 +168,10 @@ dataset_image_height = 256
 #dataset_render_width = 512
 #dataset_render_height = 512
 
-dataset_crop = (0.20, 0.19, 0.75)
-
-dataset_use_videos = False
-
 dataset_task = "Pick up the object and place it straight at the center of the table"
-
-gripper_q_min = -0.001
-gripper_q_max = 1.0472
 
 # Controller configurations
 # kp and damping ratio configurations...
-free_kp = np.full(6, float(150))
-free_damping = np.full(6, 1.0)
-
-grasp_kp = np.array([250, 250, 300, 150, 150, 150])
-grasp_damping = np.array([1.15, 1.15, 1.30, 1.0, 1.0, 1.0])
-
 test_kp = np.array([350, 350, 400, 150, 150, 150])
 test_damping = np.array([1.15, 1.15, 1.30, 1.0, 1.0, 1.0])
 
@@ -211,12 +188,6 @@ osc_config = {
     "input_max": 1.0,
     "output_min": np.array([-0.05, -0.05, -0.05, -0.5, -0.5, -0.5]),
     "output_max": np.array([+0.05, +0.05, +0.05, +0.5, +0.5, +0.5]),
-    # P-Rob3 q5 joint-limit avoidance
-    "q5_index": 4,
-    "q5_avoidance_start": 1.94,
-    "q5_avoidance_full": 1.985,
-    "q5_avoidance_max_torque": 4.0,
-    "q5_avoidance_damping": 0.75,
 }
 
 # OpenVLA Client/Server configurations

@@ -1,27 +1,29 @@
-# Import our custom env and robot
-import scripts.expert.custom_env as custom_env  # noqa: F401
-import scripts.expert.custom_robot as custom_robot  # noqa: F401
+"""
+The core file, used to launch and execute the expert's pick and place tasks, from here we can debug,
+render and record the demonstrations that will end up in our dataset and be used for training.
+"""
 
 # Import some libraries
 import mujoco
 import numpy as np
 import robosuite as suite
+from robosuite import load_controller_config, macros
+from robosuite.environments.manipulation.single_arm_env import SingleArmEnv
+from robosuite.wrappers import DomainRandomizationWrapper
+from scipy.spatial.transform import Rotation as R
+from scipy.stats import qmc
+
+import scripts.expert.custom_env as custom_env
+import scripts.expert.custom_robot as custom_robot
+from scripts.dataset_utils.hdf5_recorder import HDF5Recorder, NullRecorder
 
 # Import the settings file
-import scripts.expert.settings as settings
-from scripts.expert.custom_osc import install_prob3_custom_osc
-from scripts.dataset_utils.hdf5_recorder import HDF5Recorder, NullRecorder
+from scripts.expert import settings
 
 # Import useful classes
 from scripts.expert.homing import prepare_episode
 from scripts.expert.movements import OSCMovementController
-from robosuite import load_controller_config, macros
-from robosuite.environments.manipulation.single_arm_env import SingleArmEnv
-from robosuite.wrappers import DomainRandomizationWrapper
-import random
 
-from scipy.stats import qmc
-from scipy.spatial.transform import Rotation as R
 
 def generate_sobol_conditions(n_samples: int, seed: int) ->list[dict]:
     """Generates 'n_samples' sobol-randomized environment conditions given an initial randomization seed.

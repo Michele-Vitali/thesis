@@ -1,10 +1,14 @@
+"""
+This file includes the code for bringing our P-ROB3 from the resting pose (completely extended) to
+the homing pose, which was empirically found and it looks like an "excavator pose".
+"""
+
 import copy
 
 import numpy as np
 from robosuite.environments.manipulation.single_arm_env import SingleArmEnv
 
 from scripts.expert import settings
-from scripts.expert.custom_osc import PRob3OperationalSpaceController
 from scripts.expert.switch_controller import switch_arm_controller
 
 

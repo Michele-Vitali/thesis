@@ -1,14 +1,19 @@
+"""
+This files defines our custom environment built upon the laboratory's setup.
+"""
+
 import random
 
 import numpy as np
-import scripts.expert.settings as settings
-from scripts.expert.radial_sampler import RadialRandomSampler
 from robosuite.environments.base import register_env
 from robosuite.environments.manipulation.single_arm_env import SingleArmEnv
 from robosuite.models import objects
 from robosuite.models.arenas import TableArena
 from robosuite.models.tasks import ManipulationTask
 from robosuite.utils.mjcf_utils import find_elements
+
+from scripts.expert import settings
+from scripts.expert.radial_sampler import RadialRandomSampler
 
 # UniformRandomSampler places objects randomly within a given range
 # We can also give a sampler per object with the SequentialCompositeSampler (future?)

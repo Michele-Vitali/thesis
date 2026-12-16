@@ -84,13 +84,6 @@ class HDF5Recorder:
         self.sim_states = []
         self.robot_states = []
 
-        # P-Grip starts open.
-        #
-        # OpenVLA convention used here:
-        #   0 = closed
-        #   1 = open
-        self.gripper_target = 1.0
-
     def _prepare_image(self, image: np.ndarray) -> np.ndarray:
         """
         Convert robosuite image to HWC uint8.

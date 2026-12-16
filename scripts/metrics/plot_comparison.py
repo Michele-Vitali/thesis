@@ -1,3 +1,8 @@
+"""
+This file contains the code for plotting various offline metrics for continuous actions
+and comparison between models' checkpoints.
+"""
+
 import argparse
 import json
 import re

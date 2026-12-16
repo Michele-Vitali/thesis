@@ -1,3 +1,8 @@
+"""
+This file is the pythonic representation used by Robosuite and MuJoCo to define the P-ROB3
+robot and its gripper within the simulation framework.
+"""
+
 import os
 
 import numpy as np
@@ -7,7 +12,8 @@ from robosuite.models.robots.manipulators.manipulator_model import ManipulatorMo
 from robosuite.models.robots.robot_model import register_robot
 from robosuite.robots import ROBOT_CLASS_MAPPING
 from robosuite.robots.single_arm import SingleArm
-import scripts.expert.settings as settings
+
+from scripts.expert import settings
 
 
 class PRob3Gripper(GripperModel):

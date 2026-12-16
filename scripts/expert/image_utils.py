@@ -1,6 +1,13 @@
+"""
+This file ensures that both the normalization and de-normalization phases of our pipeline 
+use the identical image transformation function, in this way we avoid image transformation errors
+that are detected only at evaluation time.
+"""
+
 import numpy as np
-from PIL import Image
+
 from scripts.expert import settings
+
 
 def to_dataset_image(raw: np.ndarray) -> np.ndarray:
     img = np.asarray(raw)

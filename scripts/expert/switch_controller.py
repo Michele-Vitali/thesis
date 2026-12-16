@@ -1,3 +1,11 @@
+"""
+This file contains the code used for switching the controller of the P-ROB3 between the OSC_POSE and
+JOINT_POSITION controllers.
+The second one is only used for the homing phase, which with the OSC_POSE controller could already put
+the robotic arm in a disadvantageous pose even before starting the task.
+The OSC_POSE controller is used for all the rest of our simulation.
+"""
+
 import copy
 
 import numpy as np
@@ -34,7 +42,6 @@ def switch_arm_controller(env: "SingleArmEnv", controller_config: dict):
     # Save the pre-switch state.
     qpos_before = np.array(env.sim.data.qpos[robot._ref_joint_pos_indexes], copy=True)
     qvel_before = np.array(env.sim.data.qvel[robot._ref_joint_vel_indexes], copy=True)
-    old_action_dim = robot.action_dim
     old_controller = robot.controller
     old_config = robot.controller_config
 

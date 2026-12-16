@@ -48,10 +48,10 @@ def wait_for_server(process, timeout=600):
 
 def main():
     # Parse CLI arguments for split selection and number of evaluation episodes.
-    parser = argparse.ArgumentParser(description="Valutazione offline modelli OpenVLA.")
-    parser.add_argument("--split", type=str, default="validation", choices=["validation", "train", "test"], help="Split da valutare (default: val)")
-    parser.add_argument("--max_demos", type=int, default=None, help="Numero massimo di episodi da valutare (es. 5 per overfit)")
-    parser.add_argument("--n_models", type=int, default=None, help="Numero di ultimi modelli da valutare")
+    parser = argparse.ArgumentParser(description="Offline evaluation of OpenVLA models.")
+    parser.add_argument("--split", type=str, default="validation", choices=["validation", "train", "test"], help="Splits to evaluate (default: val)")
+    parser.add_argument("--max_demos", type=int, default=None, help="Maximum number of episodes to evaluate")
+    parser.add_argument("--n_models", type=int, default=None, help="NUmber of N last models to evaluate")
     args = parser.parse_args()
 
     try:

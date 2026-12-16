@@ -1,3 +1,11 @@
+"""
+This file contains the code for plotting various offline metrics for continuous actions
+and binary actions (gripper open/close).
+It also contains a function for saving the metrics to a JSON file for later analysis.
+It compares the model's predicted actions with the expert's actions, frame by frame.
+"""
+
+
 import numpy as np
 
 ARM_AXIS_NAMES = ("x", "y", "z", "rx", "ry", "rz")

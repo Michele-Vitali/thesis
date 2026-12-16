@@ -1,8 +1,15 @@
+"""
+This file ensures that both the normalization and de-normalization phases of our pipeline 
+pass through the same action-process function, in this way we avoid (de)normalization errors 
+that are detected only at evaluation time.
+"""
+
 import numpy as np
+
 from scripts.expert import settings
 
 
-def process_osc_action(raw_action: np.ndarray, previous_action: np.ndarray = None) -> np.ndarray:
+def process_osc_action(raw_action: np.ndarray) -> np.ndarray:
     """
     Centralizza la logica di clipping, binarizzazione del gripper e smoothing (rampa).
     Assicura che la raccolta dati HDF5 e l'inferenza OpenVLA siano matematicamente identiche.

@@ -1,10 +1,14 @@
-# Import useful libraries
-import inspect
+"""
+This file defines the controller for moving our P-ROB3 in simulation.
+It also includes various checks on action dimensions and correctness.
+"""
 
+# Import useful libraries
 import numpy as np
-import scripts.expert.settings as settings
 from robosuite.environments.manipulation.single_arm_env import SingleArmEnv
 from scipy.spatial.transform import Rotation as R
+
+from scripts.expert import settings
 from scripts.expert.action_utils import process_osc_action
 
 
@@ -30,8 +34,6 @@ class OSCMovementController:
     RELEASE_STABLE_STEPS = int(getattr(settings, "gripper_release_stable_steps", 7))
     FINGER_SETTLE_STEPS = int(getattr(settings, "gripper_finger_settle_steps", 3))
 
-    GRIPPER_RELEASE_SETTLED_FRAMES = int(getattr(settings, "gripper_release_settled_frames", 1))
-
     # Our gripper has a 180-degree symmetry.
     GRASP_YAW_SYMMETRY_DEG = float(getattr(settings, "grasp_yaw_symmetry_deg", 180.0))
 
@@ -49,9 +51,6 @@ class OSCMovementController:
 
         # Optional HDF5 dataset recorder.
         self.recorder = recorder
-
-        # Check once whether this robosuite version supports _get_observations(force_update=...).
-        self._obs_supports_force_update = "force_update" in inspect.signature(self.env._get_observations).parameters
 
         # The normalized actions are scaled with the OSC output_max: it MUST match the env's controller.
         self._check_osc_scaling()
@@ -652,9 +651,7 @@ class OSCMovementController:
         previous_finger_delta = None
 
         stable_steps = 0
-        settled_frames_kept = 0
         recorded_steps = 0
-        skipped_steps = 0
         steps = 0
         success = False
 
@@ -684,22 +681,12 @@ class OSCMovementController:
                 else:
                     record_this_step = not noop
 
-            if record_this_step:
-                recorded_steps += 1
-            elif record:
-                skipped_steps += 1
-
             # Execute the step and eventually record it.
-            #if record_this_step:
-                #print(f"Step recorded: {steps}")
             self._step(action=actual_action, observation=observation, record=record_this_step)
 
             qpos_after = np.asarray(self.env.sim.data.qpos[finger_indices]).copy()
 
             finger_delta = float(np.max(np.abs(qpos_after - qpos_before)))
-
-            #if self.GRIPPER_DEBUG:
-                #print(f"[GRIPPER] step={steps} | finger_delta={finger_delta:.6f} | noop={noop} | recorded={record_this_step}")
 
             # Check the termination condition.
             if obj is not None and closing:

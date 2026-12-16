@@ -1,3 +1,9 @@
+"""
+This file represents our custom-defined radial sampler, which is a sublass of Robosuite's UniformRandomSampler.
+This was needed to ensure our objects spawned in the defined annulus zone, which was way harder to do
+with the base sampler.
+"""
+
 import numpy as np
 import scripts.expert.settings as settings
 from robosuite.utils.placement_samplers import UniformRandomSampler
@@ -100,29 +106,3 @@ class RadialRandomSampler(UniformRandomSampler):
             return np.array([x_relative, y_relative], dtype=float)
 
         raise ValueError("RadialRandomSampler could not find a valid XY position after 5000 attempts.")
-
-    def _sample_x(self, object_horizontal_radius):
-        """
-        Generates an XY pair and returns X.
-
-        Y is cached because UniformRandomSampler.sample() requests the two
-        coordinates separately.
-        """
-
-        self._cached_xy = self._sample_xy(object_horizontal_radius)
-
-        return self._cached_xy[0]
-
-    def _sample_y(self, object_horizontal_radius):
-        """
-        Returns the Y coordinate generated together with the previous X.
-        """
-
-        if self._cached_xy is None:
-            self._cached_xy = self._sample_xy(object_horizontal_radius)
-
-        y = self._cached_xy[1]
-
-        self._cached_xy = None
-
-        return y

@@ -1,20 +1,35 @@
 #!/usr/bin/env python3
+"""
+run_online_batch.py - Batch orchestrator for the ONLINE evaluation (evaluate_model.py) of many checkpoints.
+
+Every (model, environment) pair in MODELS_TO_EVALUATE is a job. Jobs are run in parallel by up to 4 worker slots
+(2 per GPU, one OpenVLA server port each): a slot starts a job only when its GPU has enough free VRAM
+(polled with nvidia-smi), so the GPUs stay busy without running out of memory. Each job runs evaluate_model.py
+as a subprocess; a master summary JSON is rewritten after every finished job in evaluations/online_batches/.
+Existing result files are never overwritten (a timestamp suffix is added to the tag).
+
+Usage:
+    python run_online_batch.py --smoke_test            # 1 job of 1 episode to validate everything, then cleans up
+    python run_online_batch.py                         # the full queue (run it inside tmux)
+    python run_online_batch.py --max_per_gpu 1 --min_free_gb 24 --skip_existing
+"""
+
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
-from datetime import datetime
 import json
 import os
-from pathlib import Path
 import queue
 import subprocess
 import sys
 import threading
 import time
-from typing import List, Optional
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Optional
 
 # ==============================================================================
-# 1. PERCORSI E CONFIGURAZIONE HARDWARE
+# 1. PATHS AND HARDWARE CONFIGURATION
 # ==============================================================================
 THESIS_ROOT = Path.home() / "Scrivania" / "thesis"
 PYTHON_BIN = THESIS_ROOT / "venv_openvla" / "bin" / "python"
@@ -22,144 +37,77 @@ EVAL_SCRIPT = THESIS_ROOT / "scripts" / "evaluations" / "evaluate_model.py"
 ADAPTERS_ROOT = THESIS_ROOT / "adapters" / "openvla"
 BATCH_SUMMARY_DIR = THESIS_ROOT / "evaluations" / "online_batches"
 
-# 4 slot dinamici (max 2 eval per GPU da 48 GB, ~16-18 GB ciascuna).
-# Ogni slot resta in attesa passiva finché la propria GPU non ha >= MIN_FREE_VRAM_PER_EVAL_GB.
-ALL_WORKERS = [
-    ("0", 8012),
-    ("0", 8013),
-    ("1", 8010),
-    ("1", 8011),
-]
+# 4 dynamic slots (max 2 evals per 48 GB GPU, ~16-18 GB each): (GPU index, OpenVLA server port).
+# Each slot passively waits until its own GPU has >= MIN_FREE_VRAM_PER_EVAL_GB free.
+ALL_WORKERS = [("0", 8012), ("0", 8013), ("1", 8010), ("1", 8011)]
 
-MIN_FREE_VRAM_PER_EVAL_GB = 20.0    # 16 GB reali + ~4 GB margine picco caricamento/EGL
-GPU_POLL_INTERVAL_SEC = 30          # Controlla nvidia-smi ogni 30 secondi
-GPU_STABLE_CHECKS = 2               # 2 check consecutivi liberi (30s) per evitare falsi positivi tra due run
-VRAM_SETTLE_SEC = 45                # Attesa dopo l'avvio prima di far leggere la VRAM all'altro slot della stessa GPU
+MIN_FREE_VRAM_PER_EVAL_GB = 20.0  # ~16 GB really used + ~4 GB margin for the loading/EGL peak
+GPU_POLL_INTERVAL_SEC = 30        # nvidia-smi check interval
+GPU_STABLE_CHECKS = 2             # consecutive free checks (30 s) required, to avoid false positives between two runs
+VRAM_SETTLE_SEC = 45              # wait after a launch before the other slot of the same GPU may read the VRAM
 
-# False = NON sovrascrive mai file esistenti: se esiste già evaluation_results_<tag>.json,
-#         aggiunge automaticamente un suffisso univoco con timestamp (_YYYYMMDD_HHMMSS).
-# True  = se esiste già evaluation_results_<base_tag>.json completo, salta il job.
+# False = NEVER overwrite existing files: if evaluation_results_<tag>.json exists, a unique timestamp suffix is added.
+# True  = skip the job if a complete evaluation_results_<base_tag>.json already exists.
 SKIP_EXISTING_COMPLETE = False
 
-# Continua con i modelli successivi anche se un singolo job dovesse fallire
+# Keep going with the next jobs even if a single job fails.
 CONTINUE_ON_ERROR = True
 
 
 @dataclass(frozen=True)
 class OnlineEvalModel:
-    """Configurazione di un checkpoint (o modello zero-shot) da valutare."""
-    path: str                               # Nome cartella dentro ADAPTERS_ROOT oppure path assoluto
-    n_tasks: int = 100                      # Numero di episodi Sobol 6D per ciascun ambiente
-    tag_prefix: str = ""                    # Prefisso opzionale nel nome file (es. "v9_best")
+    """A checkpoint (or the zero-shot model) to evaluate."""
+    path: str                         # folder name inside ADAPTERS_ROOT, or absolute path
+    n_tasks: int = 100                # Sobol 6D episodes per environment
+    tag_prefix: str = ""              # optional prefix in the result file name (e.g. "v9_best")
     envs: tuple[str, ...] = ("clean", "full_dr")
     zero_shot: bool = False
-    unnorm_key: Optional[str] = None        # None -> usa settings.unnorm_key
+    unnorm_key: Optional[str] = None  # None -> settings.unnorm_key
 
 
 # ==============================================================================
-# 2. MODELLI DA VALUTARE
+# 2. MODELS TO EVALUATE
 # ==============================================================================
-MODELS_TO_EVALUATE: List[OnlineEvalModel] = [
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--54000_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--31500_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--45000_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--32000_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--40000_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--24000_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--40000_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--40000_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--24000_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--76500_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--31500_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--76500_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k--image_aug--58500_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--60000_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--48000_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--56000_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--52000_chkpt",
-        n_tasks=100,
-        envs=("clean",)
-    ),
-    OnlineEvalModel(
-        path="openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k--image_aug--48000_chkpt",
-        n_tasks=100,
-        envs=("full_dr",)
-    ),
+CKPT_NAME = "openvla-7b+prob3_pick_place+b8+lr-5e-05+lora-r64+dropout-0.05--{run}--image_aug--{step}_chkpt"
+RUNS = {
+    "base": "v9.0_LR5e_5_ACC1_BES16_R64_A16_D005_90k",
+    "lights": "v9.0_lights_LR5e_5_ACC1_BES16_R64_A16_D005_90k",
+    "camera": "v9.0_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k",
+    "lights_camera": "v9.0_lights_camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k",
+    "lights+camera": "v9.0_lights+camera_LR5e_5_ACC1_BES16_R64_A32_D005_60k",
+}
+
+# (run key in RUNS, checkpoint step, environment: "clean" or "full_dr")
+CHECKPOINTS = [
+    ("base", 54000, "clean"),
+    ("base", 31500, "full_dr"),
+    ("lights", 45000, "full_dr"),
+    ("camera", 32000, "clean"),
+    ("camera", 40000, "full_dr"),
+    ("lights_camera", 24000, "clean"),
+    ("lights_camera", 40000, "full_dr"),
+    ("lights+camera", 40000, "clean"),
+    ("lights+camera", 24000, "full_dr"),
+    ("base", 76500, "clean"),
+    ("base", 31500, "full_dr"),  # NOTE: identical to the 2nd entry (it will run twice, the 2nd with a timestamp suffix)
+    ("lights", 76500, "clean"),
+    ("lights", 58500, "full_dr"),
+    ("camera", 60000, "clean"),
+    ("camera", 48000, "full_dr"),
+    ("lights_camera", 56000, "clean"),
+    ("lights_camera", 56000, "full_dr"),
+    ("lights+camera", 52000, "clean"),
+    ("lights+camera", 48000, "full_dr"),
+]
+
+MODELS_TO_EVALUATE: list[OnlineEvalModel] = [
+    OnlineEvalModel(path=CKPT_NAME.format(run=RUNS[run], step=step), envs=(env,))
+    for run, step, env in CHECKPOINTS
 ]
 
 
 # ==============================================================================
-# 3. RISOLUZIONE PATH, MONITOR GPU E TAG UNIVOCO
+# 3. PATH RESOLUTION, GPU MONITOR AND UNIQUE TAG
 # ==============================================================================
 _tag_lock = threading.Lock()
 _reserved_tags: set[tuple[Path, str]] = set()
@@ -167,35 +115,30 @@ _summary_lock = threading.Lock()
 
 
 def resolve_model_dir(spec: OnlineEvalModel) -> tuple[Optional[Path], Path]:
-    """Ritorna (cli_model_path, output_dir_attesa) replicando la logica di evaluate_model.py."""
+    """Returns (model path to pass to the CLI, expected output dir), replicating the logic of evaluate_model.py."""
     if spec.zero_shot and not spec.path:
         return None, ADAPTERS_ROOT / "zero_shot_openvla-7b"
 
     raw = Path(spec.path)
-    model_dir = (raw if raw.is_absolute() else (ADAPTERS_ROOT / raw)).resolve()
-
+    model_dir = (raw if raw.is_absolute() else ADAPTERS_ROOT / raw).resolve()
     if not model_dir.is_dir():
-        raise FileNotFoundError(f"Cartella modello/adapter non trovata: {model_dir}")
+        raise FileNotFoundError(f"Model/adapter folder not found: {model_dir}")
 
     has_adapter = (model_dir / "adapter_config.json").is_file()
     has_base = (model_dir / "config.json").is_file()
     if not has_adapter and not has_base:
-        raise FileNotFoundError(
-            f"Né adapter_config.json né config.json trovati dentro: {model_dir}"
-        )
+        raise FileNotFoundError(f"Neither adapter_config.json nor config.json found inside: {model_dir}")
 
     is_base = spec.zero_shot or has_base
-    out_dir = (ADAPTERS_ROOT / f"zero_shot_{model_dir.name}") if is_base else model_dir
-    return model_dir, out_dir
+    return model_dir, (ADAPTERS_ROOT / f"zero_shot_{model_dir.name}") if is_base else model_dir
 
 
 def get_gpu_free_vram_gb(gpu_index: str) -> Optional[float]:
-    """Legge la VRAM libera in GB per la GPU specificata tramite nvidia-smi."""
+    """Free VRAM (GB) of the given GPU, read with nvidia-smi (None if unavailable)."""
     try:
         out = subprocess.check_output(
             ["nvidia-smi", "--query-gpu=index,memory.free", "--format=csv,noheader,nounits"],
-            text=True,
-            timeout=10,
+            text=True, timeout=10,
         )
         for line in out.strip().splitlines():
             parts = [p.strip() for p in line.split(",")]
@@ -206,78 +149,62 @@ def get_gpu_free_vram_gb(gpu_index: str) -> Optional[float]:
     return None
 
 
-def build_unique_eval_tag(
-    out_dir: Path,
-    base_tag: str,
-    expected_tasks: int,
-    skip_existing: bool,
-) -> tuple[str, bool]:
+def build_unique_eval_tag(out_dir: Path, base_tag: str, expected_tasks: int, skip_existing: bool) -> tuple[str, bool]:
     """
-    Garantisce che `evaluation_results_<eval_tag>.json` e `success_rate_<eval_tag>.svg`
-    non sovrascrivano MAI file già presenti in `out_dir`.
+    Returns (eval_tag, should_skip) so that `evaluation_results_<eval_tag>.json` and `success_rate_<eval_tag>.svg`
+    NEVER overwrite files already present in `out_dir` (nor tags reserved by another running job).
     """
+    def result_json(tag: str) -> Path:
+        return out_dir / f"evaluation_results_{tag}.json"
+
+    def candidates():
+        yield base_tag
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        yield f"{base_tag}_{ts}"
+        n = 2
+        while True:
+            yield f"{base_tag}_{ts}_{n}"
+            n += 1
+
     with _tag_lock:
-        base_json = out_dir / f"evaluation_results_{base_tag}.json"
-        if skip_existing and base_json.is_file():
+        if skip_existing and result_json(base_tag).is_file():
             try:
-                existing = json.loads(base_json.read_text(encoding="utf-8"))
+                existing = json.loads(result_json(base_tag).read_text(encoding="utf-8"))
                 if isinstance(existing, list) and len(existing) >= expected_tasks:
                     return base_tag, True
             except Exception:
                 pass
 
-        candidate = base_tag
-        if (
-            not (out_dir / f"evaluation_results_{candidate}.json").exists()
-            and (out_dir, candidate) not in _reserved_tags
-        ):
-            _reserved_tags.add((out_dir, candidate))
-            return candidate, False
-
-        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        candidate = f"{base_tag}_{ts}"
-        counter = 2
-        while (
-            (out_dir / f"evaluation_results_{candidate}.json").exists()
-            or (out_dir, candidate) in _reserved_tags
-        ):
-            candidate = f"{base_tag}_{ts}_{counter}"
-            counter += 1
-
-        _reserved_tags.add((out_dir, candidate))
-        return candidate, False
+        tag = next(c for c in candidates() if not result_json(c).exists() and (out_dir, c) not in _reserved_tags)
+        _reserved_tags.add((out_dir, tag))
+        return tag, False
 
 
 # ==============================================================================
-# 4. ESECUZIONE JOB E WORKER DINAMICI SU VRAM
+# 4. JOB EXECUTION AND VRAM-DRIVEN DYNAMIC WORKERS
 # ==============================================================================
-def wait_for_gpu_slot(gpu_id: str, port: int, job_queue: queue.Queue) -> bool:
+def wait_for_gpu_slot(gpu_id: str, port: int, job_queue: queue.Queue, min_free_gb: float) -> bool:
     """
-    Attende in polling passivo finché la GPU non ha almeno MIN_FREE_VRAM_PER_EVAL_GB
-    per GPU_STABLE_CHECKS controlli consecutivi. Ritorna False se la coda si svuota.
+    Passive polling until the GPU has at least `min_free_gb` free for GPU_STABLE_CHECKS consecutive checks.
+    Returns False if the queue gets empty in the meantime.
     """
     consecutive_free = 0
     announced_wait = False
+    tag = f"[GPU {gpu_id} | :{port}]"
 
     while not job_queue.empty():
         free_gb = get_gpu_free_vram_gb(gpu_id)
-        if free_gb is not None and free_gb >= MIN_FREE_VRAM_PER_EVAL_GB:
+        if free_gb is not None and free_gb >= min_free_gb:
             consecutive_free += 1
-            print(
-                f"[GPU {gpu_id} | :{port}] VRAM libera: {free_gb:.1f} GB "
-                f"(check {consecutive_free}/{GPU_STABLE_CHECKS} | coda: {job_queue.qsize()})"
-            )
+            print(f"{tag} Free VRAM: {free_gb:.1f} GB (check {consecutive_free}/{GPU_STABLE_CHECKS} | queue: {job_queue.qsize()})")
             if consecutive_free >= GPU_STABLE_CHECKS:
                 return True
         else:
             if consecutive_free > 0:
-                print(f"[GPU {gpu_id} | :{port}] VRAM tornata a {free_gb} GB (< {MIN_FREE_VRAM_PER_EVAL_GB:.0f} GB), reset check.")
+                print(f"{tag} VRAM dropped to {free_gb} GB (< {min_free_gb:.0f} GB), checks reset.")
             elif not announced_wait:
-                free_str = f"{free_gb:.1f} GB" if free_gb is not None else "N/D"
-                print(
-                    f"[GPU {gpu_id} | :{port}] In attesa di VRAM libera "
-                    f"(attuale: {free_str}, richiesta: >= {MIN_FREE_VRAM_PER_EVAL_GB:.0f} GB)..."
-                )
+                free_str = f"{free_gb:.1f} GB" if free_gb is not None else "N/A"
+                print(f"{tag} Waiting for free VRAM (current: {free_str}, required: >= {min_free_gb:.0f} GB)...")
                 announced_wait = True
             consecutive_free = 0
 
@@ -287,6 +214,27 @@ def wait_for_gpu_slot(gpu_id: str, port: int, job_queue: queue.Queue) -> bool:
             time.sleep(1)
 
     return False
+
+
+def _summarize_json(model_label: str, env_mode: str, eval_tag: str, json_path: Path, status: str, elapsed: float) -> dict:
+    base = {"model": model_label, "env": env_mode, "eval_tag": eval_tag, "json_path": str(json_path)}
+    if not json_path.is_file():
+        return {**base, "status": "MISSING_JSON", "elapsed_sec": round(elapsed, 1)}
+
+    rows = json.loads(json_path.read_text(encoding="utf-8"))
+    n_tot = len(rows)
+    n_succ = sum(1 for r in rows if r.get("success") is True)
+    denom = max(n_tot, 1)
+    return {
+        **base,
+        "status": status,
+        "n_episodes": n_tot,
+        "successes": n_succ,
+        "success_rate_pct": round(n_succ / denom * 100.0, 2),
+        "mean_error": round(sum(float(r.get("error", 0.0)) for r in rows) / denom, 5),
+        "mean_steps": round(sum(int(r.get("model_steps", 0)) for r in rows) / denom, 1),
+        "elapsed_sec": round(elapsed, 1),
+    }
 
 
 def execute_single_job(
@@ -300,136 +248,96 @@ def execute_single_job(
     smoke_mode: bool = False,
     admission_lock: Optional[threading.Lock] = None,
 ) -> dict:
+    """
+    Runs one evaluation. If `admission_lock` is given, this function owns it and releases it exactly once:
+    after VRAM_SETTLE_SEC from the launch (so that the other slot of the same GPU reads an up-to-date VRAM),
+    or earlier if the job is skipped or fails.
+    """
     t0 = time.monotonic()
-    release_needed = admission_lock is not None
+    holds_lock = admission_lock is not None
+
+    def release_lock() -> None:
+        nonlocal holds_lock
+        if holds_lock:
+            admission_lock.release()
+            holds_lock = False
+
+    model_label = Path(spec.path).name if spec.path else "zero_shot_openvla-7b"
     try:
         cli_model_path, out_dir = resolve_model_dir(spec)
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        effective_tasks = 1 if smoke_mode else spec.n_tasks
+        n_tasks = 1 if smoke_mode else spec.n_tasks
         prefix = "SMOKE_TEST" if smoke_mode else spec.tag_prefix.strip()
-        parts = [p for p in (prefix, env_mode, f"n{effective_tasks}") if p]
-        base_tag = "_".join(parts)
-
-        eval_tag, should_skip = build_unique_eval_tag(
-            out_dir, base_tag, effective_tasks, skip_existing=(False if smoke_mode else skip_existing)
-        )
+        base_tag = "_".join(p for p in (prefix, env_mode, f"n{n_tasks}") if p)
+        eval_tag, should_skip = build_unique_eval_tag(out_dir, base_tag, n_tasks, skip_existing and not smoke_mode)
         result_json = out_dir / f"evaluation_results_{eval_tag}.json"
         result_svg = out_dir / f"success_rate_{eval_tag}.svg"
 
-        model_label = cli_model_path.name if cli_model_path else "zero_shot_openvla-7b"
         if should_skip:
-            if release_needed:
-                admission_lock.release()
-                release_needed = False
-            print(f"[{job_idx}/{total_jobs}] [SKIP] {model_label} | env={env_mode} -> {result_json.name} già presente")
+            release_lock()
+            print(f"[{job_idx}/{total_jobs}] [SKIP] {model_label} | env={env_mode} -> {result_json.name} already present")
             return _summarize_json(model_label, env_mode, eval_tag, result_json, status="SKIPPED", elapsed=0.0)
 
         cmd = [
-            str(PYTHON_BIN),
-            str(EVAL_SCRIPT),
-            "--n_tasks", str(effective_tasks),
+            str(PYTHON_BIN), str(EVAL_SCRIPT),
+            "--n_tasks", str(n_tasks),
             "--port", str(port),
             "--no-render",
             "--eval_tag", eval_tag,
             "--domain_rand" if env_mode == "full_dr" else "--no-domain_rand",
         ]
         if cli_model_path is not None:
-            cmd.extend(["--model", str(cli_model_path)])
+            cmd += ["--model", str(cli_model_path)]
         if spec.zero_shot:
             cmd.append("--zero_shot")
         if spec.unnorm_key:
-            cmd.extend(["--unnorm_key", spec.unnorm_key])
+            cmd += ["--unnorm_key", spec.unnorm_key]
 
         env = os.environ.copy()
         env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
         env["OMP_NUM_THREADS"] = "2"
-        existing_pp = env.get("PYTHONPATH", "")
-        env["PYTHONPATH"] = f"{THESIS_ROOT}:{existing_pp}".strip(":")
+        env["PYTHONPATH"] = f"{THESIS_ROOT}:{env.get('PYTHONPATH', '')}".strip(":")
 
         print(
-            f"\n[{job_idx}/{total_jobs}] [GPU {gpu_id} | :{port}] AVVIO: {model_label}\n"
-            f"    Env: {env_mode} | Episodi: {effective_tasks} | File: {result_json.name}"
+            f"\n[{job_idx}/{total_jobs}] [GPU {gpu_id} | :{port}] STARTING: {model_label}\n"
+            f"    Env: {env_mode} | Episodes: {n_tasks} | File: {result_json.name}"
         )
-
         proc = subprocess.Popen(cmd, cwd=str(THESIS_ROOT), env=env)
 
-        # Mantiene il lock per GPU finché il processo non ha allocato la sua VRAM (~16 GB),
-        # così l'altro slot sulla stessa GPU legge la VRAM aggiornata prima di decidere se partire.
-        if release_needed:
+        # Keep the GPU lock until the process has allocated its VRAM (~16 GB).
+        if holds_lock:
             deadline = time.monotonic() + VRAM_SETTLE_SEC
             while time.monotonic() < deadline and proc.poll() is None:
                 time.sleep(1.0)
-            admission_lock.release()
-            release_needed = False
+            release_lock()
 
         retcode = proc.wait()
         if retcode != 0:
             raise subprocess.CalledProcessError(retcode, cmd)
-
         elapsed = time.monotonic() - t0
         if not result_json.is_file():
-            raise RuntimeError(f"JSON non generato: {result_json}")
+            raise RuntimeError(f"JSON not generated: {result_json}")
 
         summary = _summarize_json(model_label, env_mode, eval_tag, result_json, status="OK", elapsed=elapsed)
         print(
-            f"[{job_idx}/{total_jobs}] [GPU {gpu_id}] COMPLETATO in {elapsed / 60:.1f} min: "
-            f"{model_label} ({env_mode}) -> SR = {summary.get('success_rate_pct', 0.0):.1f}% "
-            f"({summary.get('successes', 0)}/{summary.get('n_episodes', 0)}) | {result_json.name}"
+            f"[{job_idx}/{total_jobs}] [GPU {gpu_id}] COMPLETED in {elapsed / 60:.1f} min: "
+            f"{model_label} ({env_mode}) -> SR = {summary['success_rate_pct']:.1f}% "
+            f"({summary['successes']}/{summary['n_episodes']}) | {result_json.name}"
         )
-
         if smoke_mode:
             result_json.unlink(missing_ok=True)
             result_svg.unlink(missing_ok=True)
-
         return summary
 
     except Exception as exc:
-        elapsed = time.monotonic() - t0
-        model_label = Path(spec.path).name if spec.path else "zero_shot_openvla-7b"
-        print(f"[{job_idx}/{total_jobs}] [GPU {gpu_id}] ERRORE su {model_label} ({env_mode}): {exc}", file=sys.stderr)
+        print(f"[{job_idx}/{total_jobs}] [GPU {gpu_id}] ERROR on {model_label} ({env_mode}): {exc}", file=sys.stderr)
         if smoke_mode or not CONTINUE_ON_ERROR:
             raise
-        return {
-            "model": model_label,
-            "env": env_mode,
-            "status": f"FAILED: {exc}",
-            "elapsed_sec": round(elapsed, 1),
-        }
+        return {"model": model_label, "env": env_mode, "status": f"FAILED: {exc}",
+                "elapsed_sec": round(time.monotonic() - t0, 1)}
     finally:
-        if release_needed:
-            admission_lock.release()
-
-
-def _summarize_json(model_label: str, env_mode: str, eval_tag: str, json_path: Path, status: str, elapsed: float) -> dict:
-    if not json_path.is_file():
-        return {
-            "model": model_label,
-            "env": env_mode,
-            "eval_tag": eval_tag,
-            "json_path": str(json_path),
-            "status": "MISSING_JSON",
-            "elapsed_sec": round(elapsed, 1),
-        }
-    rows = json.loads(json_path.read_text(encoding="utf-8"))
-    n_tot = len(rows)
-    n_succ = sum(1 for r in rows if r.get("success") is True)
-    sr = (n_succ / n_tot * 100.0) if n_tot > 0 else 0.0
-    mean_err = sum(float(r.get("error", 0.0)) for r in rows) / max(n_tot, 1)
-    mean_steps = sum(int(r.get("model_steps", 0)) for r in rows) / max(n_tot, 1)
-    return {
-        "model": model_label,
-        "env": env_mode,
-        "eval_tag": eval_tag,
-        "json_path": str(json_path),
-        "status": status,
-        "n_episodes": n_tot,
-        "successes": n_succ,
-        "success_rate_pct": round(sr, 2),
-        "mean_error": round(mean_err, 5),
-        "mean_steps": round(mean_steps, 1),
-        "elapsed_sec": round(elapsed, 1),
-    }
+        release_lock()
 
 
 def dynamic_worker_loop(
@@ -442,158 +350,105 @@ def dynamic_worker_loop(
     summary_file: Path,
     skip_existing: bool,
     smoke_mode: bool,
+    min_free_gb: float,
 ) -> None:
     """
-    Worker on-demand: acquisisce il lock della propria GPU, aspetta che ci siano almeno
-    MIN_FREE_VRAM_PER_EVAL_GB liberi, pesca un job solo quando c'è spazio reale e lo avvia.
+    On-demand worker: takes the lock of its GPU, waits until there is enough free VRAM, and only then pulls a job.
+    The lock is handed over to execute_single_job, which releases it after VRAM_SETTLE_SEC.
     """
     while not job_queue.empty():
         gpu_lock.acquire()
-        lock_held = True
+        lock_handed_over = False
         try:
-            if job_queue.empty():
-                return
-            if not wait_for_gpu_slot(gpu_id, port, job_queue):
+            if not wait_for_gpu_slot(gpu_id, port, job_queue, min_free_gb):
                 return
             try:
                 job_idx, spec, env_mode = job_queue.get_nowait()
             except queue.Empty:
                 return
 
-            # Trasferisce la proprietà del lock a execute_single_job, che lo rilascerà dopo VRAM_SETTLE_SEC
-            lock_held = False
+            lock_handed_over = True
             try:
-                res = execute_single_job(
-                    job_idx,
-                    total_jobs,
-                    spec,
-                    env_mode,
-                    gpu_id,
-                    port,
-                    skip_existing,
-                    smoke_mode,
-                    admission_lock=gpu_lock,
-                )
+                res = execute_single_job(job_idx, total_jobs, spec, env_mode, gpu_id, port,
+                                         skip_existing, smoke_mode, admission_lock=gpu_lock)
                 with _summary_lock:
                     summaries.append(res)
                     summary_file.write_text(json.dumps(summaries, indent=4, ensure_ascii=False), encoding="utf-8")
             finally:
                 job_queue.task_done()
         finally:
-            if lock_held:
+            if not lock_handed_over:
                 gpu_lock.release()
 
 
 def main() -> None:
-    global MIN_FREE_VRAM_PER_EVAL_GB
     parser = argparse.ArgumentParser(
-        description="Batch orchestrator dinamico: occupa gli slot su GPU 0 e GPU 1 man mano che si libera VRAM."
+        description="Dynamic batch orchestrator: fills the slots on GPU 0 and GPU 1 as VRAM becomes free."
     )
-    parser.add_argument(
-        "--smoke_test",
-        action="store_true",
-        help="Valida tutti i path e lancia 1 job di test da 1 episodio appena c'è uno slot libero, poi ripulisce.",
-    )
-    parser.add_argument(
-        "--max_per_gpu",
-        type=int,
-        default=2,
-        choices=[1, 2],
-        help="Numero massimo di worker paralleli per singola GPU (default: 2 -> max 4 totali).",
-    )
-    parser.add_argument(
-        "--min_free_gb",
-        type=float,
-        default=MIN_FREE_VRAM_PER_EVAL_GB,
-        help=f"Soglia minima di VRAM libera in GB per avviare una eval (default: {MIN_FREE_VRAM_PER_EVAL_GB}).",
-    )
-    parser.add_argument(
-        "--skip_existing",
-        action=argparse.BooleanOptionalAction,
-        default=SKIP_EXISTING_COMPLETE,
-        help="Salta job se esiste già evaluation_results_<base_tag>.json completo.",
-    )
+    parser.add_argument("--smoke_test", action="store_true",
+                        help="Validates all the paths and runs 1 test job of 1 episode as soon as a slot is free, then cleans up.")
+    parser.add_argument("--max_per_gpu", type=int, default=2, choices=[1, 2],
+                        help="Max parallel workers per GPU (default: 2 -> 4 in total).")
+    parser.add_argument("--min_free_gb", type=float, default=MIN_FREE_VRAM_PER_EVAL_GB,
+                        help=f"Minimum free VRAM (GB) required to start an eval (default: {MIN_FREE_VRAM_PER_EVAL_GB}).")
+    parser.add_argument("--skip_existing", action=argparse.BooleanOptionalAction, default=SKIP_EXISTING_COMPLETE,
+                        help="Skip a job if a complete evaluation_results_<base_tag>.json already exists.")
     args = parser.parse_args()
 
-    MIN_FREE_VRAM_PER_EVAL_GB = args.min_free_gb
-
     if not MODELS_TO_EVALUATE:
-        print("Nessun modello configurato in MODELS_TO_EVALUATE. Aggiungi i checkpoint nello script e rilancia.")
+        print("No model configured in MODELS_TO_EVALUATE. Add the checkpoints in the script and run again.")
         return
-
     if not PYTHON_BIN.is_file():
-        raise FileNotFoundError(f"Interprete venv non trovato: {PYTHON_BIN}")
+        raise FileNotFoundError(f"venv interpreter not found: {PYTHON_BIN}")
     if not EVAL_SCRIPT.is_file():
-        raise FileNotFoundError(f"Script evaluate_model.py non trovato: {EVAL_SCRIPT}")
+        raise FileNotFoundError(f"evaluate_model.py not found: {EVAL_SCRIPT}")
 
-    # 1. Validazione preventiva di TUTTI i modelli prima di iniziare
+    # Validate ALL the models before starting anything.
     all_jobs: list[tuple[OnlineEvalModel, str]] = []
     for spec in MODELS_TO_EVALUATE:
         resolve_model_dir(spec)
         if not spec.envs:
-            raise ValueError(f"Nessun ambiente specificato per {spec.path}")
+            raise ValueError(f"No environment specified for {spec.path}")
         for env_mode in spec.envs:
             if env_mode not in ("clean", "full_dr"):
-                raise ValueError(f"Ambiente non valido '{env_mode}' (usa 'clean' o 'full_dr')")
+                raise ValueError(f"Invalid environment '{env_mode}' (use 'clean' or 'full_dr')")
             all_jobs.append((spec, env_mode))
 
-    # Seleziona al massimo `max_per_gpu` worker per ciascuna GPU
+    # At most `max_per_gpu` workers per GPU.
     counts_per_gpu: dict[str, int] = {}
     active_workers: list[tuple[str, int]] = []
     for gpu_id, port in ALL_WORKERS:
         if counts_per_gpu.get(gpu_id, 0) < args.max_per_gpu:
             active_workers.append((gpu_id, port))
             counts_per_gpu[gpu_id] = counts_per_gpu.get(gpu_id, 0) + 1
-
     gpu_locks = {gpu_id: threading.Lock() for gpu_id in counts_per_gpu}
 
-    if args.smoke_test:
-        first_spec = MODELS_TO_EVALUATE[0]
-        selected_jobs = [(first_spec, first_spec.envs[0])]
-    else:
-        selected_jobs = all_jobs
-
+    selected_jobs = all_jobs[:1] if args.smoke_test else all_jobs
     job_queue: queue.Queue = queue.Queue()
     for idx, (spec, env_mode) in enumerate(selected_jobs, start=1):
         job_queue.put((idx, spec, env_mode))
-
     total_jobs = len(selected_jobs)
-    batch_id = datetime.now().strftime("%Y%m%d_%H%M%S")
-    BATCH_SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
-    summary_file = BATCH_SUMMARY_DIR / (
-        f"smoke_batch_{batch_id}.json" if args.smoke_test else f"online_batch_{batch_id}.json"
-    )
 
-    mode_label = "SMOKE TEST (1 episodio + cleanup)" if args.smoke_test else f"BATCH DINAMICO ({total_jobs} job)"
+    BATCH_SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
+    batch_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    summary_file = BATCH_SUMMARY_DIR / f"{'smoke' if args.smoke_test else 'online'}_batch_{batch_id}.json"
 
     print("=" * 76)
-    print(f"AVVIO {mode_label}")
+    print("STARTING " + ("SMOKE TEST (1 episode + cleanup)" if args.smoke_test else f"DYNAMIC BATCH ({total_jobs} jobs)"))
     for gpu_id in sorted(counts_per_gpu):
         free_gb = get_gpu_free_vram_gb(gpu_id)
         ports = [p for g, p in active_workers if g == gpu_id]
-        free_str = f"{free_gb:.1f} GB" if free_gb is not None else "N/D"
-        print(f"  GPU {gpu_id} (porte {ports}) -> VRAM libera attuale: {free_str}")
-    print(f"  Soglia avvio slot    : >= {MIN_FREE_VRAM_PER_EVAL_GB:.1f} GB liberi (x{GPU_STABLE_CHECKS} check)")
-    print(f"  Riepilogo master     : {summary_file}")
+        print(f"  GPU {gpu_id} (ports {ports}) -> current free VRAM: {f'{free_gb:.1f} GB' if free_gb is not None else 'N/A'}")
+    print(f"  Slot start threshold : >= {args.min_free_gb:.1f} GB free (x{GPU_STABLE_CHECKS} checks)")
+    print(f"  Master summary       : {summary_file}")
     print("=" * 76)
 
     t0_batch = time.monotonic()
     summaries: list[dict] = []
-
     with ThreadPoolExecutor(max_workers=len(active_workers)) as executor:
         futures = [
-            executor.submit(
-                dynamic_worker_loop,
-                gpu_id,
-                port,
-                gpu_locks[gpu_id],
-                job_queue,
-                total_jobs,
-                summaries,
-                summary_file,
-                args.skip_existing,
-                args.smoke_test,
-            )
+            executor.submit(dynamic_worker_loop, gpu_id, port, gpu_locks[gpu_id], job_queue, total_jobs,
+                            summaries, summary_file, args.skip_existing, args.smoke_test, args.min_free_gb)
             for gpu_id, port in active_workers
         ]
         for fut in futures:
@@ -605,17 +460,15 @@ def main() -> None:
     total_min = (time.monotonic() - t0_batch) / 60.0
     print("\n" + "=" * 76)
     if args.smoke_test:
-        print(f"SMOKE TEST SUPERATO CON SUCCESSO IN {total_min:.1f} min! (File temporanei ripuliti)")
-        print("Puoi lanciare la coda completa senza --smoke_test dentro tmux.")
+        print(f"SMOKE TEST PASSED IN {total_min:.1f} min! (temporary files cleaned up)")
+        print("You can launch the full queue without --smoke_test inside tmux.")
     else:
-        print(f"RIEPILOGO FINALE BATCH (Durata totale: {total_min:.1f} min)")
+        print(f"FINAL BATCH SUMMARY (total duration: {total_min:.1f} min)")
         print("-" * 76)
         for s in summaries:
             if "success_rate_pct" in s:
-                print(
-                    f"  {s['model']:<58} | {s['env']:<7} | "
-                    f"SR: {s['success_rate_pct']:5.1f}% ({s['successes']}/{s['n_episodes']}) | {s['eval_tag']}"
-                )
+                print(f"  {s['model']:<58} | {s['env']:<7} | "
+                      f"SR: {s['success_rate_pct']:5.1f}% ({s['successes']}/{s['n_episodes']}) | {s['eval_tag']}")
             else:
                 print(f"  {s['model']:<58} | {s['env']:<7} | {s['status']}")
     print("=" * 76)

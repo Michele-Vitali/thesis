@@ -22,7 +22,7 @@ from peft import PeftModel
 from PIL import Image
 from transformers import AutoModelForVision2Seq, AutoProcessor
 
-import scripts.expert.settings as settings
+from scripts.expert import settings
 
 # === Prompt (moved here from vla_server.py so that both server and offline eval use the same one) ===
 SYSTEM_PROMPT = (
