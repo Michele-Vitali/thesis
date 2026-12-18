@@ -1,0 +1,44 @@
+{
+  "citation": "// TODO(example_dataset): BibTeX citation",
+  "description": "TODO(example_dataset): Markdown description of your dataset.\nDescription is **formatted** as markdown.\n\nIt should also contain any processing which has been applied (if any),\n(e.g. corrupted example skipped, images cropped,...):",
+  "fileFormat": "tfrecord",
+  "moduleName": "prob3_pick_place.prob3_pick_place_dataset_builder",
+  "name": "prob3_pick_place",
+  "releaseNotes": {
+    "9.1.0": "Light randomized two frames per gripper transition!"
+  },
+  "splits": [
+    {
+      "filepathTemplate": "{DATASET}-{SPLIT}.{FILEFORMAT}-{SHARD_X_OF_Y}",
+      "name": "train",
+      "numBytes": "1119993225",
+      "shardLengths": [
+        "28",
+        "28",
+        "28",
+        "28",
+        "29",
+        "28",
+        "28",
+        "28",
+        "28",
+        "28",
+        "28",
+        "29",
+        "28",
+        "28",
+        "28",
+        "28"
+      ]
+    },
+    {
+      "filepathTemplate": "{DATASET}-{SPLIT}.{FILEFORMAT}-{SHARD_X_OF_Y}",
+      "name": "val",
+      "numBytes": "127552540",
+      "shardLengths": [
+        "50"
+      ]
+    }
+  ],
+  "version": "9.1.0"
+}

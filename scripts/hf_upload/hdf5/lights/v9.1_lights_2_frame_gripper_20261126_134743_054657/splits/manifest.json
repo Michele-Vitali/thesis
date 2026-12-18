@@ -1,0 +1,3522 @@
+{
+  "format": "prob3-episode-splits-v3",
+  "created_utc": "2026-11-26T13:53:35.358450+00:00",
+  "seed": 42,
+  "split_strategy": "random_episode_split",
+  "val_fraction": 0.1,
+  "counts": {
+    "total": 500,
+    "train": 450,
+    "val": 50,
+    "folds": 0
+  },
+  "episodes": [
+    {
+      "id": "episode_000000",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_0",
+      "frames": 123
+    },
+    {
+      "id": "episode_000001",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_1",
+      "frames": 122
+    },
+    {
+      "id": "episode_000002",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_10",
+      "frames": 127
+    },
+    {
+      "id": "episode_000003",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_100",
+      "frames": 123
+    },
+    {
+      "id": "episode_000004",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_101",
+      "frames": 125
+    },
+    {
+      "id": "episode_000005",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_102",
+      "frames": 122
+    },
+    {
+      "id": "episode_000006",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_103",
+      "frames": 114
+    },
+    {
+      "id": "episode_000007",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_104",
+      "frames": 125
+    },
+    {
+      "id": "episode_000008",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_105",
+      "frames": 123
+    },
+    {
+      "id": "episode_000009",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_106",
+      "frames": 114
+    },
+    {
+      "id": "episode_000010",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_107",
+      "frames": 119
+    },
+    {
+      "id": "episode_000011",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_108",
+      "frames": 118
+    },
+    {
+      "id": "episode_000012",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_109",
+      "frames": 126
+    },
+    {
+      "id": "episode_000013",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_11",
+      "frames": 111
+    },
+    {
+      "id": "episode_000014",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_110",
+      "frames": 116
+    },
+    {
+      "id": "episode_000015",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_111",
+      "frames": 114
+    },
+    {
+      "id": "episode_000016",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_112",
+      "frames": 128
+    },
+    {
+      "id": "episode_000017",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_113",
+      "frames": 116
+    },
+    {
+      "id": "episode_000018",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_114",
+      "frames": 118
+    },
+    {
+      "id": "episode_000019",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_115",
+      "frames": 115
+    },
+    {
+      "id": "episode_000020",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_116",
+      "frames": 103
+    },
+    {
+      "id": "episode_000021",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_117",
+      "frames": 124
+    },
+    {
+      "id": "episode_000022",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_118",
+      "frames": 115
+    },
+    {
+      "id": "episode_000023",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_119",
+      "frames": 117
+    },
+    {
+      "id": "episode_000024",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_12",
+      "frames": 126
+    },
+    {
+      "id": "episode_000025",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_120",
+      "frames": 113
+    },
+    {
+      "id": "episode_000026",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_121",
+      "frames": 110
+    },
+    {
+      "id": "episode_000027",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_122",
+      "frames": 122
+    },
+    {
+      "id": "episode_000028",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_123",
+      "frames": 128
+    },
+    {
+      "id": "episode_000029",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_124",
+      "frames": 126
+    },
+    {
+      "id": "episode_000030",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_125",
+      "frames": 119
+    },
+    {
+      "id": "episode_000031",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_126",
+      "frames": 123
+    },
+    {
+      "id": "episode_000032",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_127",
+      "frames": 122
+    },
+    {
+      "id": "episode_000033",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_128",
+      "frames": 126
+    },
+    {
+      "id": "episode_000034",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_129",
+      "frames": 119
+    },
+    {
+      "id": "episode_000035",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_13",
+      "frames": 125
+    },
+    {
+      "id": "episode_000036",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_130",
+      "frames": 122
+    },
+    {
+      "id": "episode_000037",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_131",
+      "frames": 123
+    },
+    {
+      "id": "episode_000038",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_132",
+      "frames": 125
+    },
+    {
+      "id": "episode_000039",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_133",
+      "frames": 121
+    },
+    {
+      "id": "episode_000040",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_134",
+      "frames": 115
+    },
+    {
+      "id": "episode_000041",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_135",
+      "frames": 125
+    },
+    {
+      "id": "episode_000042",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_136",
+      "frames": 118
+    },
+    {
+      "id": "episode_000043",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_137",
+      "frames": 116
+    },
+    {
+      "id": "episode_000044",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_138",
+      "frames": 122
+    },
+    {
+      "id": "episode_000045",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_139",
+      "frames": 120
+    },
+    {
+      "id": "episode_000046",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_14",
+      "frames": 121
+    },
+    {
+      "id": "episode_000047",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_140",
+      "frames": 112
+    },
+    {
+      "id": "episode_000048",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_141",
+      "frames": 112
+    },
+    {
+      "id": "episode_000049",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_142",
+      "frames": 123
+    },
+    {
+      "id": "episode_000050",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_143",
+      "frames": 117
+    },
+    {
+      "id": "episode_000051",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_144",
+      "frames": 120
+    },
+    {
+      "id": "episode_000052",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_145",
+      "frames": 127
+    },
+    {
+      "id": "episode_000053",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_146",
+      "frames": 121
+    },
+    {
+      "id": "episode_000054",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_147",
+      "frames": 112
+    },
+    {
+      "id": "episode_000055",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_148",
+      "frames": 121
+    },
+    {
+      "id": "episode_000056",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_149",
+      "frames": 122
+    },
+    {
+      "id": "episode_000057",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_15",
+      "frames": 128
+    },
+    {
+      "id": "episode_000058",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_150",
+      "frames": 113
+    },
+    {
+      "id": "episode_000059",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_151",
+      "frames": 129
+    },
+    {
+      "id": "episode_000060",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_152",
+      "frames": 125
+    },
+    {
+      "id": "episode_000061",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_153",
+      "frames": 119
+    },
+    {
+      "id": "episode_000062",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_154",
+      "frames": 112
+    },
+    {
+      "id": "episode_000063",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_155",
+      "frames": 115
+    },
+    {
+      "id": "episode_000064",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_156",
+      "frames": 124
+    },
+    {
+      "id": "episode_000065",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_157",
+      "frames": 119
+    },
+    {
+      "id": "episode_000066",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_158",
+      "frames": 119
+    },
+    {
+      "id": "episode_000067",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_159",
+      "frames": 121
+    },
+    {
+      "id": "episode_000068",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_16",
+      "frames": 117
+    },
+    {
+      "id": "episode_000069",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_160",
+      "frames": 117
+    },
+    {
+      "id": "episode_000070",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_161",
+      "frames": 118
+    },
+    {
+      "id": "episode_000071",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_162",
+      "frames": 125
+    },
+    {
+      "id": "episode_000072",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_163",
+      "frames": 123
+    },
+    {
+      "id": "episode_000073",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_164",
+      "frames": 121
+    },
+    {
+      "id": "episode_000074",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_165",
+      "frames": 122
+    },
+    {
+      "id": "episode_000075",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_166",
+      "frames": 121
+    },
+    {
+      "id": "episode_000076",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_167",
+      "frames": 100
+    },
+    {
+      "id": "episode_000077",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_168",
+      "frames": 122
+    },
+    {
+      "id": "episode_000078",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_169",
+      "frames": 111
+    },
+    {
+      "id": "episode_000079",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_17",
+      "frames": 112
+    },
+    {
+      "id": "episode_000080",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_170",
+      "frames": 126
+    },
+    {
+      "id": "episode_000081",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_171",
+      "frames": 119
+    },
+    {
+      "id": "episode_000082",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_172",
+      "frames": 116
+    },
+    {
+      "id": "episode_000083",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_173",
+      "frames": 123
+    },
+    {
+      "id": "episode_000084",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_174",
+      "frames": 123
+    },
+    {
+      "id": "episode_000085",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_175",
+      "frames": 122
+    },
+    {
+      "id": "episode_000086",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_176",
+      "frames": 122
+    },
+    {
+      "id": "episode_000087",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_177",
+      "frames": 111
+    },
+    {
+      "id": "episode_000088",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_178",
+      "frames": 123
+    },
+    {
+      "id": "episode_000089",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_179",
+      "frames": 119
+    },
+    {
+      "id": "episode_000090",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_18",
+      "frames": 115
+    },
+    {
+      "id": "episode_000091",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_180",
+      "frames": 126
+    },
+    {
+      "id": "episode_000092",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_181",
+      "frames": 122
+    },
+    {
+      "id": "episode_000093",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_182",
+      "frames": 111
+    },
+    {
+      "id": "episode_000094",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_183",
+      "frames": 122
+    },
+    {
+      "id": "episode_000095",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_184",
+      "frames": 125
+    },
+    {
+      "id": "episode_000096",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_185",
+      "frames": 123
+    },
+    {
+      "id": "episode_000097",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_186",
+      "frames": 108
+    },
+    {
+      "id": "episode_000098",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_187",
+      "frames": 117
+    },
+    {
+      "id": "episode_000099",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_188",
+      "frames": 118
+    },
+    {
+      "id": "episode_000100",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_189",
+      "frames": 123
+    },
+    {
+      "id": "episode_000101",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_19",
+      "frames": 113
+    },
+    {
+      "id": "episode_000102",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_190",
+      "frames": 106
+    },
+    {
+      "id": "episode_000103",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_191",
+      "frames": 121
+    },
+    {
+      "id": "episode_000104",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_192",
+      "frames": 115
+    },
+    {
+      "id": "episode_000105",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_193",
+      "frames": 111
+    },
+    {
+      "id": "episode_000106",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_194",
+      "frames": 101
+    },
+    {
+      "id": "episode_000107",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_195",
+      "frames": 127
+    },
+    {
+      "id": "episode_000108",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_196",
+      "frames": 108
+    },
+    {
+      "id": "episode_000109",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_197",
+      "frames": 121
+    },
+    {
+      "id": "episode_000110",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_198",
+      "frames": 109
+    },
+    {
+      "id": "episode_000111",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_199",
+      "frames": 120
+    },
+    {
+      "id": "episode_000112",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_2",
+      "frames": 119
+    },
+    {
+      "id": "episode_000113",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_20",
+      "frames": 124
+    },
+    {
+      "id": "episode_000114",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_200",
+      "frames": 124
+    },
+    {
+      "id": "episode_000115",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_201",
+      "frames": 101
+    },
+    {
+      "id": "episode_000116",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_202",
+      "frames": 123
+    },
+    {
+      "id": "episode_000117",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_203",
+      "frames": 124
+    },
+    {
+      "id": "episode_000118",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_204",
+      "frames": 119
+    },
+    {
+      "id": "episode_000119",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_205",
+      "frames": 116
+    },
+    {
+      "id": "episode_000120",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_206",
+      "frames": 105
+    },
+    {
+      "id": "episode_000121",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_207",
+      "frames": 113
+    },
+    {
+      "id": "episode_000122",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_208",
+      "frames": 116
+    },
+    {
+      "id": "episode_000123",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_209",
+      "frames": 124
+    },
+    {
+      "id": "episode_000124",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_21",
+      "frames": 122
+    },
+    {
+      "id": "episode_000125",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_210",
+      "frames": 122
+    },
+    {
+      "id": "episode_000126",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_211",
+      "frames": 105
+    },
+    {
+      "id": "episode_000127",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_212",
+      "frames": 107
+    },
+    {
+      "id": "episode_000128",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_213",
+      "frames": 123
+    },
+    {
+      "id": "episode_000129",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_214",
+      "frames": 117
+    },
+    {
+      "id": "episode_000130",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_215",
+      "frames": 125
+    },
+    {
+      "id": "episode_000131",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_216",
+      "frames": 111
+    },
+    {
+      "id": "episode_000132",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_217",
+      "frames": 121
+    },
+    {
+      "id": "episode_000133",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_218",
+      "frames": 114
+    },
+    {
+      "id": "episode_000134",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_219",
+      "frames": 107
+    },
+    {
+      "id": "episode_000135",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_22",
+      "frames": 116
+    },
+    {
+      "id": "episode_000136",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_220",
+      "frames": 117
+    },
+    {
+      "id": "episode_000137",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_221",
+      "frames": 117
+    },
+    {
+      "id": "episode_000138",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_222",
+      "frames": 118
+    },
+    {
+      "id": "episode_000139",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_223",
+      "frames": 122
+    },
+    {
+      "id": "episode_000140",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_224",
+      "frames": 113
+    },
+    {
+      "id": "episode_000141",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_225",
+      "frames": 118
+    },
+    {
+      "id": "episode_000142",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_226",
+      "frames": 106
+    },
+    {
+      "id": "episode_000143",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_227",
+      "frames": 119
+    },
+    {
+      "id": "episode_000144",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_228",
+      "frames": 109
+    },
+    {
+      "id": "episode_000145",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_229",
+      "frames": 124
+    },
+    {
+      "id": "episode_000146",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_23",
+      "frames": 118
+    },
+    {
+      "id": "episode_000147",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_230",
+      "frames": 109
+    },
+    {
+      "id": "episode_000148",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_231",
+      "frames": 123
+    },
+    {
+      "id": "episode_000149",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_232",
+      "frames": 122
+    },
+    {
+      "id": "episode_000150",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_233",
+      "frames": 124
+    },
+    {
+      "id": "episode_000151",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_234",
+      "frames": 114
+    },
+    {
+      "id": "episode_000152",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_235",
+      "frames": 118
+    },
+    {
+      "id": "episode_000153",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_236",
+      "frames": 116
+    },
+    {
+      "id": "episode_000154",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_237",
+      "frames": 112
+    },
+    {
+      "id": "episode_000155",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_238",
+      "frames": 122
+    },
+    {
+      "id": "episode_000156",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_239",
+      "frames": 113
+    },
+    {
+      "id": "episode_000157",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_24",
+      "frames": 112
+    },
+    {
+      "id": "episode_000158",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_240",
+      "frames": 122
+    },
+    {
+      "id": "episode_000159",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_241",
+      "frames": 107
+    },
+    {
+      "id": "episode_000160",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_242",
+      "frames": 123
+    },
+    {
+      "id": "episode_000161",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_243",
+      "frames": 117
+    },
+    {
+      "id": "episode_000162",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_244",
+      "frames": 126
+    },
+    {
+      "id": "episode_000163",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_245",
+      "frames": 116
+    },
+    {
+      "id": "episode_000164",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_246",
+      "frames": 120
+    },
+    {
+      "id": "episode_000165",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_247",
+      "frames": 113
+    },
+    {
+      "id": "episode_000166",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_248",
+      "frames": 113
+    },
+    {
+      "id": "episode_000167",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_249",
+      "frames": 113
+    },
+    {
+      "id": "episode_000168",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_25",
+      "frames": 117
+    },
+    {
+      "id": "episode_000169",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_250",
+      "frames": 113
+    },
+    {
+      "id": "episode_000170",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_251",
+      "frames": 123
+    },
+    {
+      "id": "episode_000171",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_252",
+      "frames": 127
+    },
+    {
+      "id": "episode_000172",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_253",
+      "frames": 117
+    },
+    {
+      "id": "episode_000173",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_254",
+      "frames": 109
+    },
+    {
+      "id": "episode_000174",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_255",
+      "frames": 123
+    },
+    {
+      "id": "episode_000175",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_256",
+      "frames": 128
+    },
+    {
+      "id": "episode_000176",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_257",
+      "frames": 104
+    },
+    {
+      "id": "episode_000177",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_258",
+      "frames": 104
+    },
+    {
+      "id": "episode_000178",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_259",
+      "frames": 124
+    },
+    {
+      "id": "episode_000179",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_26",
+      "frames": 123
+    },
+    {
+      "id": "episode_000180",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_260",
+      "frames": 110
+    },
+    {
+      "id": "episode_000181",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_261",
+      "frames": 109
+    },
+    {
+      "id": "episode_000182",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_262",
+      "frames": 119
+    },
+    {
+      "id": "episode_000183",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_263",
+      "frames": 104
+    },
+    {
+      "id": "episode_000184",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_264",
+      "frames": 123
+    },
+    {
+      "id": "episode_000185",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_265",
+      "frames": 120
+    },
+    {
+      "id": "episode_000186",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_266",
+      "frames": 119
+    },
+    {
+      "id": "episode_000187",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_267",
+      "frames": 116
+    },
+    {
+      "id": "episode_000188",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_268",
+      "frames": 125
+    },
+    {
+      "id": "episode_000189",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_269",
+      "frames": 105
+    },
+    {
+      "id": "episode_000190",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_27",
+      "frames": 117
+    },
+    {
+      "id": "episode_000191",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_270",
+      "frames": 110
+    },
+    {
+      "id": "episode_000192",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_271",
+      "frames": 124
+    },
+    {
+      "id": "episode_000193",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_272",
+      "frames": 124
+    },
+    {
+      "id": "episode_000194",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_273",
+      "frames": 115
+    },
+    {
+      "id": "episode_000195",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_274",
+      "frames": 118
+    },
+    {
+      "id": "episode_000196",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_275",
+      "frames": 112
+    },
+    {
+      "id": "episode_000197",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_276",
+      "frames": 119
+    },
+    {
+      "id": "episode_000198",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_277",
+      "frames": 119
+    },
+    {
+      "id": "episode_000199",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_278",
+      "frames": 121
+    },
+    {
+      "id": "episode_000200",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_279",
+      "frames": 116
+    },
+    {
+      "id": "episode_000201",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_28",
+      "frames": 117
+    },
+    {
+      "id": "episode_000202",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_280",
+      "frames": 110
+    },
+    {
+      "id": "episode_000203",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_281",
+      "frames": 117
+    },
+    {
+      "id": "episode_000204",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_282",
+      "frames": 119
+    },
+    {
+      "id": "episode_000205",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_283",
+      "frames": 118
+    },
+    {
+      "id": "episode_000206",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_284",
+      "frames": 115
+    },
+    {
+      "id": "episode_000207",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_285",
+      "frames": 107
+    },
+    {
+      "id": "episode_000208",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_286",
+      "frames": 126
+    },
+    {
+      "id": "episode_000209",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_287",
+      "frames": 119
+    },
+    {
+      "id": "episode_000210",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_288",
+      "frames": 121
+    },
+    {
+      "id": "episode_000211",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_289",
+      "frames": 127
+    },
+    {
+      "id": "episode_000212",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_29",
+      "frames": 115
+    },
+    {
+      "id": "episode_000213",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_290",
+      "frames": 125
+    },
+    {
+      "id": "episode_000214",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_291",
+      "frames": 112
+    },
+    {
+      "id": "episode_000215",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_292",
+      "frames": 124
+    },
+    {
+      "id": "episode_000216",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_293",
+      "frames": 121
+    },
+    {
+      "id": "episode_000217",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_294",
+      "frames": 126
+    },
+    {
+      "id": "episode_000218",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_295",
+      "frames": 111
+    },
+    {
+      "id": "episode_000219",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_296",
+      "frames": 116
+    },
+    {
+      "id": "episode_000220",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_297",
+      "frames": 111
+    },
+    {
+      "id": "episode_000221",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_298",
+      "frames": 115
+    },
+    {
+      "id": "episode_000222",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_299",
+      "frames": 119
+    },
+    {
+      "id": "episode_000223",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_3",
+      "frames": 125
+    },
+    {
+      "id": "episode_000224",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_30",
+      "frames": 108
+    },
+    {
+      "id": "episode_000225",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_300",
+      "frames": 122
+    },
+    {
+      "id": "episode_000226",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_301",
+      "frames": 120
+    },
+    {
+      "id": "episode_000227",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_302",
+      "frames": 127
+    },
+    {
+      "id": "episode_000228",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_303",
+      "frames": 119
+    },
+    {
+      "id": "episode_000229",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_304",
+      "frames": 118
+    },
+    {
+      "id": "episode_000230",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_305",
+      "frames": 120
+    },
+    {
+      "id": "episode_000231",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_306",
+      "frames": 118
+    },
+    {
+      "id": "episode_000232",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_307",
+      "frames": 117
+    },
+    {
+      "id": "episode_000233",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_308",
+      "frames": 121
+    },
+    {
+      "id": "episode_000234",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_309",
+      "frames": 116
+    },
+    {
+      "id": "episode_000235",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_31",
+      "frames": 113
+    },
+    {
+      "id": "episode_000236",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_310",
+      "frames": 114
+    },
+    {
+      "id": "episode_000237",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_311",
+      "frames": 128
+    },
+    {
+      "id": "episode_000238",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_312",
+      "frames": 107
+    },
+    {
+      "id": "episode_000239",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_313",
+      "frames": 121
+    },
+    {
+      "id": "episode_000240",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_314",
+      "frames": 123
+    },
+    {
+      "id": "episode_000241",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_315",
+      "frames": 121
+    },
+    {
+      "id": "episode_000242",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_316",
+      "frames": 119
+    },
+    {
+      "id": "episode_000243",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_317",
+      "frames": 119
+    },
+    {
+      "id": "episode_000244",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_318",
+      "frames": 121
+    },
+    {
+      "id": "episode_000245",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_319",
+      "frames": 104
+    },
+    {
+      "id": "episode_000246",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_32",
+      "frames": 127
+    },
+    {
+      "id": "episode_000247",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_320",
+      "frames": 109
+    },
+    {
+      "id": "episode_000248",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_321",
+      "frames": 111
+    },
+    {
+      "id": "episode_000249",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_322",
+      "frames": 106
+    },
+    {
+      "id": "episode_000250",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_323",
+      "frames": 117
+    },
+    {
+      "id": "episode_000251",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_324",
+      "frames": 121
+    },
+    {
+      "id": "episode_000252",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_325",
+      "frames": 119
+    },
+    {
+      "id": "episode_000253",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_326",
+      "frames": 120
+    },
+    {
+      "id": "episode_000254",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_327",
+      "frames": 105
+    },
+    {
+      "id": "episode_000255",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_328",
+      "frames": 117
+    },
+    {
+      "id": "episode_000256",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_329",
+      "frames": 118
+    },
+    {
+      "id": "episode_000257",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_33",
+      "frames": 124
+    },
+    {
+      "id": "episode_000258",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_330",
+      "frames": 124
+    },
+    {
+      "id": "episode_000259",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_331",
+      "frames": 113
+    },
+    {
+      "id": "episode_000260",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_332",
+      "frames": 103
+    },
+    {
+      "id": "episode_000261",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_333",
+      "frames": 119
+    },
+    {
+      "id": "episode_000262",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_334",
+      "frames": 122
+    },
+    {
+      "id": "episode_000263",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_335",
+      "frames": 124
+    },
+    {
+      "id": "episode_000264",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_336",
+      "frames": 122
+    },
+    {
+      "id": "episode_000265",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_337",
+      "frames": 118
+    },
+    {
+      "id": "episode_000266",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_338",
+      "frames": 129
+    },
+    {
+      "id": "episode_000267",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_339",
+      "frames": 115
+    },
+    {
+      "id": "episode_000268",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_34",
+      "frames": 121
+    },
+    {
+      "id": "episode_000269",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_340",
+      "frames": 121
+    },
+    {
+      "id": "episode_000270",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_341",
+      "frames": 109
+    },
+    {
+      "id": "episode_000271",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_342",
+      "frames": 123
+    },
+    {
+      "id": "episode_000272",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_343",
+      "frames": 120
+    },
+    {
+      "id": "episode_000273",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_344",
+      "frames": 117
+    },
+    {
+      "id": "episode_000274",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_345",
+      "frames": 124
+    },
+    {
+      "id": "episode_000275",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_346",
+      "frames": 105
+    },
+    {
+      "id": "episode_000276",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_347",
+      "frames": 102
+    },
+    {
+      "id": "episode_000277",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_348",
+      "frames": 119
+    },
+    {
+      "id": "episode_000278",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_349",
+      "frames": 123
+    },
+    {
+      "id": "episode_000279",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_35",
+      "frames": 117
+    },
+    {
+      "id": "episode_000280",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_350",
+      "frames": 115
+    },
+    {
+      "id": "episode_000281",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_351",
+      "frames": 103
+    },
+    {
+      "id": "episode_000282",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_352",
+      "frames": 103
+    },
+    {
+      "id": "episode_000283",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_353",
+      "frames": 122
+    },
+    {
+      "id": "episode_000284",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_354",
+      "frames": 118
+    },
+    {
+      "id": "episode_000285",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_355",
+      "frames": 128
+    },
+    {
+      "id": "episode_000286",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_356",
+      "frames": 110
+    },
+    {
+      "id": "episode_000287",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_357",
+      "frames": 117
+    },
+    {
+      "id": "episode_000288",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_358",
+      "frames": 116
+    },
+    {
+      "id": "episode_000289",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_359",
+      "frames": 127
+    },
+    {
+      "id": "episode_000290",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_36",
+      "frames": 123
+    },
+    {
+      "id": "episode_000291",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_360",
+      "frames": 125
+    },
+    {
+      "id": "episode_000292",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_361",
+      "frames": 114
+    },
+    {
+      "id": "episode_000293",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_362",
+      "frames": 125
+    },
+    {
+      "id": "episode_000294",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_363",
+      "frames": 123
+    },
+    {
+      "id": "episode_000295",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_364",
+      "frames": 118
+    },
+    {
+      "id": "episode_000296",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_365",
+      "frames": 124
+    },
+    {
+      "id": "episode_000297",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_366",
+      "frames": 110
+    },
+    {
+      "id": "episode_000298",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_367",
+      "frames": 113
+    },
+    {
+      "id": "episode_000299",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_368",
+      "frames": 125
+    },
+    {
+      "id": "episode_000300",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_369",
+      "frames": 127
+    },
+    {
+      "id": "episode_000301",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_37",
+      "frames": 125
+    },
+    {
+      "id": "episode_000302",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_370",
+      "frames": 116
+    },
+    {
+      "id": "episode_000303",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_371",
+      "frames": 115
+    },
+    {
+      "id": "episode_000304",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_372",
+      "frames": 125
+    },
+    {
+      "id": "episode_000305",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_373",
+      "frames": 121
+    },
+    {
+      "id": "episode_000306",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_374",
+      "frames": 113
+    },
+    {
+      "id": "episode_000307",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_375",
+      "frames": 117
+    },
+    {
+      "id": "episode_000308",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_376",
+      "frames": 117
+    },
+    {
+      "id": "episode_000309",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_377",
+      "frames": 120
+    },
+    {
+      "id": "episode_000310",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_378",
+      "frames": 115
+    },
+    {
+      "id": "episode_000311",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_379",
+      "frames": 100
+    },
+    {
+      "id": "episode_000312",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_38",
+      "frames": 124
+    },
+    {
+      "id": "episode_000313",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_380",
+      "frames": 123
+    },
+    {
+      "id": "episode_000314",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_381",
+      "frames": 126
+    },
+    {
+      "id": "episode_000315",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_382",
+      "frames": 127
+    },
+    {
+      "id": "episode_000316",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_383",
+      "frames": 118
+    },
+    {
+      "id": "episode_000317",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_384",
+      "frames": 115
+    },
+    {
+      "id": "episode_000318",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_385",
+      "frames": 116
+    },
+    {
+      "id": "episode_000319",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_386",
+      "frames": 107
+    },
+    {
+      "id": "episode_000320",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_387",
+      "frames": 107
+    },
+    {
+      "id": "episode_000321",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_388",
+      "frames": 115
+    },
+    {
+      "id": "episode_000322",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_389",
+      "frames": 110
+    },
+    {
+      "id": "episode_000323",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_39",
+      "frames": 115
+    },
+    {
+      "id": "episode_000324",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_390",
+      "frames": 123
+    },
+    {
+      "id": "episode_000325",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_391",
+      "frames": 114
+    },
+    {
+      "id": "episode_000326",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_392",
+      "frames": 125
+    },
+    {
+      "id": "episode_000327",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_393",
+      "frames": 123
+    },
+    {
+      "id": "episode_000328",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_394",
+      "frames": 106
+    },
+    {
+      "id": "episode_000329",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_395",
+      "frames": 100
+    },
+    {
+      "id": "episode_000330",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_396",
+      "frames": 112
+    },
+    {
+      "id": "episode_000331",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_397",
+      "frames": 120
+    },
+    {
+      "id": "episode_000332",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_398",
+      "frames": 120
+    },
+    {
+      "id": "episode_000333",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_399",
+      "frames": 122
+    },
+    {
+      "id": "episode_000334",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_4",
+      "frames": 116
+    },
+    {
+      "id": "episode_000335",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_40",
+      "frames": 124
+    },
+    {
+      "id": "episode_000336",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_400",
+      "frames": 117
+    },
+    {
+      "id": "episode_000337",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_401",
+      "frames": 118
+    },
+    {
+      "id": "episode_000338",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_402",
+      "frames": 124
+    },
+    {
+      "id": "episode_000339",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_403",
+      "frames": 119
+    },
+    {
+      "id": "episode_000340",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_404",
+      "frames": 121
+    },
+    {
+      "id": "episode_000341",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_405",
+      "frames": 126
+    },
+    {
+      "id": "episode_000342",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_406",
+      "frames": 121
+    },
+    {
+      "id": "episode_000343",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_407",
+      "frames": 124
+    },
+    {
+      "id": "episode_000344",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_408",
+      "frames": 107
+    },
+    {
+      "id": "episode_000345",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_409",
+      "frames": 106
+    },
+    {
+      "id": "episode_000346",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_41",
+      "frames": 114
+    },
+    {
+      "id": "episode_000347",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_410",
+      "frames": 121
+    },
+    {
+      "id": "episode_000348",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_411",
+      "frames": 116
+    },
+    {
+      "id": "episode_000349",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_412",
+      "frames": 124
+    },
+    {
+      "id": "episode_000350",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_413",
+      "frames": 118
+    },
+    {
+      "id": "episode_000351",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_414",
+      "frames": 119
+    },
+    {
+      "id": "episode_000352",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_415",
+      "frames": 104
+    },
+    {
+      "id": "episode_000353",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_416",
+      "frames": 110
+    },
+    {
+      "id": "episode_000354",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_417",
+      "frames": 120
+    },
+    {
+      "id": "episode_000355",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_418",
+      "frames": 119
+    },
+    {
+      "id": "episode_000356",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_419",
+      "frames": 122
+    },
+    {
+      "id": "episode_000357",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_42",
+      "frames": 114
+    },
+    {
+      "id": "episode_000358",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_420",
+      "frames": 124
+    },
+    {
+      "id": "episode_000359",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_421",
+      "frames": 110
+    },
+    {
+      "id": "episode_000360",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_422",
+      "frames": 112
+    },
+    {
+      "id": "episode_000361",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_423",
+      "frames": 102
+    },
+    {
+      "id": "episode_000362",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_424",
+      "frames": 115
+    },
+    {
+      "id": "episode_000363",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_425",
+      "frames": 127
+    },
+    {
+      "id": "episode_000364",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_426",
+      "frames": 124
+    },
+    {
+      "id": "episode_000365",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_427",
+      "frames": 124
+    },
+    {
+      "id": "episode_000366",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_428",
+      "frames": 122
+    },
+    {
+      "id": "episode_000367",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_429",
+      "frames": 119
+    },
+    {
+      "id": "episode_000368",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_43",
+      "frames": 113
+    },
+    {
+      "id": "episode_000369",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_430",
+      "frames": 123
+    },
+    {
+      "id": "episode_000370",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_431",
+      "frames": 119
+    },
+    {
+      "id": "episode_000371",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_432",
+      "frames": 111
+    },
+    {
+      "id": "episode_000372",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_433",
+      "frames": 105
+    },
+    {
+      "id": "episode_000373",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_434",
+      "frames": 119
+    },
+    {
+      "id": "episode_000374",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_435",
+      "frames": 120
+    },
+    {
+      "id": "episode_000375",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_436",
+      "frames": 122
+    },
+    {
+      "id": "episode_000376",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_437",
+      "frames": 126
+    },
+    {
+      "id": "episode_000377",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_438",
+      "frames": 114
+    },
+    {
+      "id": "episode_000378",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_439",
+      "frames": 114
+    },
+    {
+      "id": "episode_000379",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_44",
+      "frames": 120
+    },
+    {
+      "id": "episode_000380",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_440",
+      "frames": 120
+    },
+    {
+      "id": "episode_000381",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_441",
+      "frames": 127
+    },
+    {
+      "id": "episode_000382",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_442",
+      "frames": 107
+    },
+    {
+      "id": "episode_000383",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_443",
+      "frames": 124
+    },
+    {
+      "id": "episode_000384",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_444",
+      "frames": 118
+    },
+    {
+      "id": "episode_000385",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_445",
+      "frames": 119
+    },
+    {
+      "id": "episode_000386",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_446",
+      "frames": 116
+    },
+    {
+      "id": "episode_000387",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_447",
+      "frames": 116
+    },
+    {
+      "id": "episode_000388",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_448",
+      "frames": 124
+    },
+    {
+      "id": "episode_000389",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_449",
+      "frames": 121
+    },
+    {
+      "id": "episode_000390",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_45",
+      "frames": 112
+    },
+    {
+      "id": "episode_000391",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_450",
+      "frames": 109
+    },
+    {
+      "id": "episode_000392",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_451",
+      "frames": 124
+    },
+    {
+      "id": "episode_000393",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_452",
+      "frames": 110
+    },
+    {
+      "id": "episode_000394",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_453",
+      "frames": 109
+    },
+    {
+      "id": "episode_000395",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_454",
+      "frames": 118
+    },
+    {
+      "id": "episode_000396",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_455",
+      "frames": 122
+    },
+    {
+      "id": "episode_000397",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_456",
+      "frames": 121
+    },
+    {
+      "id": "episode_000398",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_457",
+      "frames": 106
+    },
+    {
+      "id": "episode_000399",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_458",
+      "frames": 122
+    },
+    {
+      "id": "episode_000400",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_459",
+      "frames": 128
+    },
+    {
+      "id": "episode_000401",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_46",
+      "frames": 126
+    },
+    {
+      "id": "episode_000402",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_460",
+      "frames": 111
+    },
+    {
+      "id": "episode_000403",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_461",
+      "frames": 124
+    },
+    {
+      "id": "episode_000404",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_462",
+      "frames": 120
+    },
+    {
+      "id": "episode_000405",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_463",
+      "frames": 126
+    },
+    {
+      "id": "episode_000406",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_464",
+      "frames": 124
+    },
+    {
+      "id": "episode_000407",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_465",
+      "frames": 124
+    },
+    {
+      "id": "episode_000408",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_466",
+      "frames": 120
+    },
+    {
+      "id": "episode_000409",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_467",
+      "frames": 121
+    },
+    {
+      "id": "episode_000410",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_468",
+      "frames": 120
+    },
+    {
+      "id": "episode_000411",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_469",
+      "frames": 113
+    },
+    {
+      "id": "episode_000412",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_47",
+      "frames": 117
+    },
+    {
+      "id": "episode_000413",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_470",
+      "frames": 124
+    },
+    {
+      "id": "episode_000414",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_471",
+      "frames": 120
+    },
+    {
+      "id": "episode_000415",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_472",
+      "frames": 121
+    },
+    {
+      "id": "episode_000416",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_473",
+      "frames": 117
+    },
+    {
+      "id": "episode_000417",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_474",
+      "frames": 124
+    },
+    {
+      "id": "episode_000418",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_475",
+      "frames": 122
+    },
+    {
+      "id": "episode_000419",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_476",
+      "frames": 124
+    },
+    {
+      "id": "episode_000420",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_477",
+      "frames": 108
+    },
+    {
+      "id": "episode_000421",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_478",
+      "frames": 113
+    },
+    {
+      "id": "episode_000422",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_479",
+      "frames": 124
+    },
+    {
+      "id": "episode_000423",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_48",
+      "frames": 115
+    },
+    {
+      "id": "episode_000424",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_480",
+      "frames": 125
+    },
+    {
+      "id": "episode_000425",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_481",
+      "frames": 119
+    },
+    {
+      "id": "episode_000426",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_482",
+      "frames": 112
+    },
+    {
+      "id": "episode_000427",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_483",
+      "frames": 110
+    },
+    {
+      "id": "episode_000428",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_484",
+      "frames": 112
+    },
+    {
+      "id": "episode_000429",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_485",
+      "frames": 117
+    },
+    {
+      "id": "episode_000430",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_486",
+      "frames": 118
+    },
+    {
+      "id": "episode_000431",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_487",
+      "frames": 118
+    },
+    {
+      "id": "episode_000432",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_488",
+      "frames": 109
+    },
+    {
+      "id": "episode_000433",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_489",
+      "frames": 109
+    },
+    {
+      "id": "episode_000434",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_49",
+      "frames": 125
+    },
+    {
+      "id": "episode_000435",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_490",
+      "frames": 118
+    },
+    {
+      "id": "episode_000436",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_491",
+      "frames": 124
+    },
+    {
+      "id": "episode_000437",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_492",
+      "frames": 105
+    },
+    {
+      "id": "episode_000438",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_493",
+      "frames": 119
+    },
+    {
+      "id": "episode_000439",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_494",
+      "frames": 103
+    },
+    {
+      "id": "episode_000440",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_495",
+      "frames": 109
+    },
+    {
+      "id": "episode_000441",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_496",
+      "frames": 115
+    },
+    {
+      "id": "episode_000442",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_497",
+      "frames": 123
+    },
+    {
+      "id": "episode_000443",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_498",
+      "frames": 120
+    },
+    {
+      "id": "episode_000444",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_499",
+      "frames": 109
+    },
+    {
+      "id": "episode_000445",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_5",
+      "frames": 106
+    },
+    {
+      "id": "episode_000446",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_50",
+      "frames": 114
+    },
+    {
+      "id": "episode_000447",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_51",
+      "frames": 123
+    },
+    {
+      "id": "episode_000448",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_52",
+      "frames": 121
+    },
+    {
+      "id": "episode_000449",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_53",
+      "frames": 117
+    },
+    {
+      "id": "episode_000450",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_54",
+      "frames": 122
+    },
+    {
+      "id": "episode_000451",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_55",
+      "frames": 107
+    },
+    {
+      "id": "episode_000452",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_56",
+      "frames": 122
+    },
+    {
+      "id": "episode_000453",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_57",
+      "frames": 124
+    },
+    {
+      "id": "episode_000454",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_58",
+      "frames": 122
+    },
+    {
+      "id": "episode_000455",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_59",
+      "frames": 103
+    },
+    {
+      "id": "episode_000456",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_6",
+      "frames": 124
+    },
+    {
+      "id": "episode_000457",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_60",
+      "frames": 124
+    },
+    {
+      "id": "episode_000458",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_61",
+      "frames": 116
+    },
+    {
+      "id": "episode_000459",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_62",
+      "frames": 112
+    },
+    {
+      "id": "episode_000460",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_63",
+      "frames": 119
+    },
+    {
+      "id": "episode_000461",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_64",
+      "frames": 123
+    },
+    {
+      "id": "episode_000462",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_65",
+      "frames": 108
+    },
+    {
+      "id": "episode_000463",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_66",
+      "frames": 115
+    },
+    {
+      "id": "episode_000464",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_67",
+      "frames": 122
+    },
+    {
+      "id": "episode_000465",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_68",
+      "frames": 119
+    },
+    {
+      "id": "episode_000466",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_69",
+      "frames": 117
+    },
+    {
+      "id": "episode_000467",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_7",
+      "frames": 118
+    },
+    {
+      "id": "episode_000468",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_70",
+      "frames": 117
+    },
+    {
+      "id": "episode_000469",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_71",
+      "frames": 116
+    },
+    {
+      "id": "episode_000470",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_72",
+      "frames": 120
+    },
+    {
+      "id": "episode_000471",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_73",
+      "frames": 114
+    },
+    {
+      "id": "episode_000472",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_74",
+      "frames": 123
+    },
+    {
+      "id": "episode_000473",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_75",
+      "frames": 125
+    },
+    {
+      "id": "episode_000474",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_76",
+      "frames": 124
+    },
+    {
+      "id": "episode_000475",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_77",
+      "frames": 122
+    },
+    {
+      "id": "episode_000476",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_78",
+      "frames": 110
+    },
+    {
+      "id": "episode_000477",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_79",
+      "frames": 122
+    },
+    {
+      "id": "episode_000478",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_8",
+      "frames": 114
+    },
+    {
+      "id": "episode_000479",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_80",
+      "frames": 118
+    },
+    {
+      "id": "episode_000480",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_81",
+      "frames": 122
+    },
+    {
+      "id": "episode_000481",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_82",
+      "frames": 100
+    },
+    {
+      "id": "episode_000482",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_83",
+      "frames": 110
+    },
+    {
+      "id": "episode_000483",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_84",
+      "frames": 125
+    },
+    {
+      "id": "episode_000484",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_85",
+      "frames": 120
+    },
+    {
+      "id": "episode_000485",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_86",
+      "frames": 123
+    },
+    {
+      "id": "episode_000486",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_87",
+      "frames": 117
+    },
+    {
+      "id": "episode_000487",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_88",
+      "frames": 119
+    },
+    {
+      "id": "episode_000488",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_89",
+      "frames": 121
+    },
+    {
+      "id": "episode_000489",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_9",
+      "frames": 118
+    },
+    {
+      "id": "episode_000490",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_90",
+      "frames": 119
+    },
+    {
+      "id": "episode_000491",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_91",
+      "frames": 115
+    },
+    {
+      "id": "episode_000492",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_92",
+      "frames": 121
+    },
+    {
+      "id": "episode_000493",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_93",
+      "frames": 117
+    },
+    {
+      "id": "episode_000494",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_94",
+      "frames": 121
+    },
+    {
+      "id": "episode_000495",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_95",
+      "frames": 122
+    },
+    {
+      "id": "episode_000496",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_96",
+      "frames": 102
+    },
+    {
+      "id": "episode_000497",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_97",
+      "frames": 117
+    },
+    {
+      "id": "episode_000498",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_98",
+      "frames": 119
+    },
+    {
+      "id": "episode_000499",
+      "hdf5": "/home/vlabot/Scrivania/thesis/hdf5_data/v9.1_lights_2_frame_gripper_20261126_134743_054657/dataset.hdf5",
+      "demo": "demo_99",
+      "frames": 122
+    }
+  ],
+  "split": {
+    "train": [
+      "episode_000088",
+      "episode_000096",
+      "episode_000439",
+      "episode_000303",
+      "episode_000050",
+      "episode_000199",
+      "episode_000297",
+      "episode_000131",
+      "episode_000120",
+      "episode_000358",
+      "episode_000180",
+      "episode_000370",
+      "episode_000037",
+      "episode_000160",
+      "episode_000004",
+      "episode_000093",
+      "episode_000304",
+      "episode_000188",
+      "episode_000374",
+      "episode_000453",
+      "episode_000094",
+      "episode_000468",
+      "episode_000292",
+      "episode_000340",
+      "episode_000407",
+      "episode_000408",
+      "episode_000187",
+      "episode_000334",
+      "episode_000213",
+      "episode_000127",
+      "episode_000011",
+      "episode_000006",
+      "episode_000442",
+      "episode_000246",
+      "episode_000396",
+      "episode_000425",
+      "episode_000345",
+      "episode_000089",
+      "episode_000426",
+      "episode_000026",
+      "episode_000077",
+      "episode_000184",
+      "episode_000262",
+      "episode_000207",
+      "episode_000182",
+      "episode_000095",
+      "episode_000100",
+      "episode_000419",
+      "episode_000394",
+      "episode_000155",
+      "episode_000230",
+      "episode_000362",
+      "episode_000237",
+      "episode_000353",
+      "episode_000085",
+      "episode_000323",
+      "episode_000171",
+      "episode_000393",
+      "episode_000153",
+      "episode_000313",
+      "episode_000038",
+      "episode_000392",
+      "episode_000069",
+      "episode_000106",
+      "episode_000348",
+      "episode_000489",
+      "episode_000428",
+      "episode_000158",
+      "episode_000031",
+      "episode_000244",
+      "episode_000008",
+      "episode_000267",
+      "episode_000485",
+      "episode_000233",
+      "episode_000261",
+      "episode_000401",
+      "episode_000291",
+      "episode_000198",
+      "episode_000132",
+      "episode_000324",
+      "episode_000322",
+      "episode_000002",
+      "episode_000018",
+      "episode_000488",
+      "episode_000263",
+      "episode_000076",
+      "episode_000253",
+      "episode_000314",
+      "episode_000351",
+      "episode_000471",
+      "episode_000143",
+      "episode_000449",
+      "episode_000066",
+      "episode_000179",
+      "episode_000133",
+      "episode_000144",
+      "episode_000406",
+      "episode_000280",
+      "episode_000269",
+      "episode_000466",
+      "episode_000208",
+      "episode_000145",
+      "episode_000432",
+      "episode_000277",
+      "episode_000341",
+      "episode_000465",
+      "episode_000317",
+      "episode_000017",
+      "episode_000448",
+      "episode_000020",
+      "episode_000130",
+      "episode_000238",
+      "episode_000296",
+      "episode_000286",
+      "episode_000336",
+      "episode_000300",
+      "episode_000149",
+      "episode_000203",
+      "episode_000387",
+      "episode_000398",
+      "episode_000190",
+      "episode_000201",
+      "episode_000418",
+      "episode_000014",
+      "episode_000055",
+      "episode_000075",
+      "episode_000284",
+      "episode_000039",
+      "episode_000391",
+      "episode_000460",
+      "episode_000257",
+      "episode_000178",
+      "episode_000212",
+      "episode_000472",
+      "episode_000420",
+      "episode_000067",
+      "episode_000099",
+      "episode_000476",
+      "episode_000097",
+      "episode_000196",
+      "episode_000339",
+      "episode_000288",
+      "episode_000318",
+      "episode_000457",
+      "episode_000124",
+      "episode_000242",
+      "episode_000042",
+      "episode_000060",
+      "episode_000192",
+      "episode_000422",
+      "episode_000266",
+      "episode_000254",
+      "episode_000384",
+      "episode_000497",
+      "episode_000226",
+      "episode_000495",
+      "episode_000113",
+      "episode_000019",
+      "episode_000218",
+      "episode_000118",
+      "episode_000364",
+      "episode_000385",
+      "episode_000437",
+      "episode_000293",
+      "episode_000493",
+      "episode_000378",
+      "episode_000241",
+      "episode_000446",
+      "episode_000435",
+      "episode_000027",
+      "episode_000220",
+      "episode_000469",
+      "episode_000086",
+      "episode_000361",
+      "episode_000103",
+      "episode_000481",
+      "episode_000025",
+      "episode_000307",
+      "episode_000167",
+      "episode_000450",
+      "episode_000475",
+      "episode_000410",
+      "episode_000221",
+      "episode_000416",
+      "episode_000105",
+      "episode_000371",
+      "episode_000090",
+      "episode_000452",
+      "episode_000168",
+      "episode_000240",
+      "episode_000402",
+      "episode_000048",
+      "episode_000104",
+      "episode_000206",
+      "episode_000247",
+      "episode_000200",
+      "episode_000062",
+      "episode_000477",
+      "episode_000147",
+      "episode_000146",
+      "episode_000225",
+      "episode_000421",
+      "episode_000484",
+      "episode_000491",
+      "episode_000451",
+      "episode_000109",
+      "episode_000294",
+      "episode_000440",
+      "episode_000121",
+      "episode_000265",
+      "episode_000169",
+      "episode_000381",
+      "episode_000034",
+      "episode_000268",
+      "episode_000030",
+      "episode_000400",
+      "episode_000461",
+      "episode_000354",
+      "episode_000382",
+      "episode_000010",
+      "episode_000173",
+      "episode_000342",
+      "episode_000115",
+      "episode_000363",
+      "episode_000061",
+      "episode_000231",
+      "episode_000264",
+      "episode_000224",
+      "episode_000312",
+      "episode_000356",
+      "episode_000159",
+      "episode_000102",
+      "episode_000310",
+      "episode_000372",
+      "episode_000344",
+      "episode_000337",
+      "episode_000365",
+      "episode_000084",
+      "episode_000281",
+      "episode_000243",
+      "episode_000065",
+      "episode_000064",
+      "episode_000272",
+      "episode_000423",
+      "episode_000248",
+      "episode_000043",
+      "episode_000417",
+      "episode_000375",
+      "episode_000123",
+      "episode_000029",
+      "episode_000122",
+      "episode_000157",
+      "episode_000355",
+      "episode_000330",
+      "episode_000009",
+      "episode_000250",
+      "episode_000165",
+      "episode_000306",
+      "episode_000000",
+      "episode_000271",
+      "episode_000276",
+      "episode_000082",
+      "episode_000191",
+      "episode_000347",
+      "episode_000473",
+      "episode_000399",
+      "episode_000319",
+      "episode_000152",
+      "episode_000054",
+      "episode_000259",
+      "episode_000091",
+      "episode_000256",
+      "episode_000430",
+      "episode_000001",
+      "episode_000459",
+      "episode_000080",
+      "episode_000222",
+      "episode_000431",
+      "episode_000498",
+      "episode_000455",
+      "episode_000328",
+      "episode_000404",
+      "episode_000436",
+      "episode_000058",
+      "episode_000005",
+      "episode_000283",
+      "episode_000128",
+      "episode_000270",
+      "episode_000239",
+      "episode_000405",
+      "episode_000195",
+      "episode_000197",
+      "episode_000032",
+      "episode_000305",
+      "episode_000487",
+      "episode_000458",
+      "episode_000429",
+      "episode_000078",
+      "episode_000056",
+      "episode_000024",
+      "episode_000046",
+      "episode_000252",
+      "episode_000260",
+      "episode_000070",
+      "episode_000386",
+      "episode_000427",
+      "episode_000204",
+      "episode_000298",
+      "episode_000219",
+      "episode_000299",
+      "episode_000134",
+      "episode_000275",
+      "episode_000474",
+      "episode_000126",
+      "episode_000492",
+      "episode_000441",
+      "episode_000073",
+      "episode_000234",
+      "episode_000329",
+      "episode_000202",
+      "episode_000255",
+      "episode_000335",
+      "episode_000376",
+      "episode_000380",
+      "episode_000367",
+      "episode_000290",
+      "episode_000108",
+      "episode_000033",
+      "episode_000137",
+      "episode_000205",
+      "episode_000161",
+      "episode_000482",
+      "episode_000117",
+      "episode_000028",
+      "episode_000166",
+      "episode_000350",
+      "episode_000467",
+      "episode_000285",
+      "episode_000352",
+      "episode_000499",
+      "episode_000138",
+      "episode_000463",
+      "episode_000236",
+      "episode_000409",
+      "episode_000494",
+      "episode_000438",
+      "episode_000273",
+      "episode_000087",
+      "episode_000411",
+      "episode_000311",
+      "episode_000036",
+      "episode_000331",
+      "episode_000349",
+      "episode_000470",
+      "episode_000136",
+      "episode_000343",
+      "episode_000107",
+      "episode_000181",
+      "episode_000189",
+      "episode_000083",
+      "episode_000186",
+      "episode_000325",
+      "episode_000232",
+      "episode_000454",
+      "episode_000447",
+      "episode_000051",
+      "episode_000478",
+      "episode_000444",
+      "episode_000148",
+      "episode_000395",
+      "episode_000116",
+      "episode_000338",
+      "episode_000023",
+      "episode_000035",
+      "episode_000360",
+      "episode_000098",
+      "episode_000295",
+      "episode_000185",
+      "episode_000316",
+      "episode_000321",
+      "episode_000424",
+      "episode_000150",
+      "episode_000282",
+      "episode_000040",
+      "episode_000193",
+      "episode_000063",
+      "episode_000274",
+      "episode_000235",
+      "episode_000373",
+      "episode_000022",
+      "episode_000413",
+      "episode_000135",
+      "episode_000309",
+      "episode_000176",
+      "episode_000433",
+      "episode_000183",
+      "episode_000049",
+      "episode_000194",
+      "episode_000480",
+      "episode_000490",
+      "episode_000172",
+      "episode_000390",
+      "episode_000110",
+      "episode_000079",
+      "episode_000464",
+      "episode_000174",
+      "episode_000483",
+      "episode_000357",
+      "episode_000081",
+      "episode_000412",
+      "episode_000388",
+      "episode_000003",
+      "episode_000445",
+      "episode_000414",
+      "episode_000142",
+      "episode_000301",
+      "episode_000229",
+      "episode_000112",
+      "episode_000214",
+      "episode_000486",
+      "episode_000359",
+      "episode_000332",
+      "episode_000366",
+      "episode_000101",
+      "episode_000287",
+      "episode_000013",
+      "episode_000308",
+      "episode_000258",
+      "episode_000119",
+      "episode_000111",
+      "episode_000047",
+      "episode_000015",
+      "episode_000016",
+      "episode_000216",
+      "episode_000302",
+      "episode_000044",
+      "episode_000279",
+      "episode_000456",
+      "episode_000496",
+      "episode_000346",
+      "episode_000052",
+      "episode_000377",
+      "episode_000071",
+      "episode_000114",
+      "episode_000125",
+      "episode_000140",
+      "episode_000379",
+      "episode_000012",
+      "episode_000057",
+      "episode_000327"
+    ],
+    "val": [
+      "episode_000164",
+      "episode_000383",
+      "episode_000045",
+      "episode_000156",
+      "episode_000053",
+      "episode_000072",
+      "episode_000315",
+      "episode_000209",
+      "episode_000074",
+      "episode_000333",
+      "episode_000403",
+      "episode_000415",
+      "episode_000092",
+      "episode_000215",
+      "episode_000479",
+      "episode_000059",
+      "episode_000368",
+      "episode_000163",
+      "episode_000210",
+      "episode_000251",
+      "episode_000443",
+      "episode_000320",
+      "episode_000289",
+      "episode_000389",
+      "episode_000007",
+      "episode_000462",
+      "episode_000249",
+      "episode_000228",
+      "episode_000245",
+      "episode_000211",
+      "episode_000129",
+      "episode_000162",
+      "episode_000223",
+      "episode_000041",
+      "episode_000278",
+      "episode_000021",
+      "episode_000434",
+      "episode_000068",
+      "episode_000227",
+      "episode_000151",
+      "episode_000369",
+      "episode_000217",
+      "episode_000154",
+      "episode_000177",
+      "episode_000397",
+      "episode_000139",
+      "episode_000141",
+      "episode_000326",
+      "episode_000175",
+      "episode_000170"
+    ]
+  },
+  "folds": []
+}

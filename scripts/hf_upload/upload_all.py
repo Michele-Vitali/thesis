@@ -20,11 +20,11 @@ LORA_REPO = f"{HF_USERNAME}/prob3-openvla-lora"
 DATASET_REPO = f"{HF_USERNAME}/prob3-robot-datasets"
 
 # Project root: two levels above this script
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 
-LORA_ROOT = BASE_DIR / "adapters" / "openvla"
-HDF5_ROOT = BASE_DIR / "hdf5_data" / "ALTRO"
-RLDS_ROOT = BASE_DIR / "rlds_data" / "ALTRO"
+LORA_ROOT = BASE_DIR / "scripts" / "hf_upload" / "adapters"
+HDF5_ROOT = BASE_DIR / "scripts" / "hf_upload" / "hdf5"
+RLDS_ROOT = BASE_DIR / "scripts" / "hf_upload" / "rlds"
 
 # ============================================================
 # UPLOAD CONFIGURATION
@@ -104,7 +104,7 @@ def create_repositories(api: HfApi):
         api.create_repo(
             repo_id=upload["repo_id"],
             repo_type=upload["repo_type"],
-            private=True,
+            private=False,
             exist_ok=True,
         )
 
